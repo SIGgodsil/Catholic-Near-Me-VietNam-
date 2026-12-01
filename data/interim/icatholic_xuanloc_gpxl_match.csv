@@ -1,0 +1,339 @@
+﻿church_id,icath_name,icath_deanery,gpxl_post_id,gpxl_name,gpxl_deanery,gpxl_url,gpxl_modified,match,note,filled,mass_source
+icath:bau-ham-an-binh-xuan-loc,Bàu Hàm,An Bình,e1d84b6c-1003-455c-947f-87741f433844,Bàu Hàm,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-bau-ham-3365,2024-10-02,tên,,,icath
+icath:dau-giay-an-binh-xuan-loc,Dầu Giây,An Bình,62181f42-e761-4873-9c76-161beb2b1080,Dầu Giây,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-dau-giay-127,2024-10-02,tên,,patron,icath
+icath:hung-loc-an-binh-xuan-loc,Hưng Lộc,An Bình,565480a6-6841-4d9d-8c2c-1ae704671b60,Hưng Lộc,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-hung-loc-128,2024-10-02,tên,,patron,icath
+icath:loc-hoa-an-binh-xuan-loc,Lộc Hòa,An Bình,53f2b464-12b2-46a0-8bc1-4955a9c19526,Lộc Hòa,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-loc-hoa-131,2024-10-02,tên,,patron,icath
+icath:man-coi-an-binh-xuan-loc,Mân Côi,An Bình,8ac6a63f-e834-4364-ae55-825e34ece2d2,Mân Côi,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-man-coi-192,2024-10-02,tên,,patron,icath
+icath:minh-hoa-an-binh-xuan-loc,Minh Hòa,An Bình,4bde6144-b70f-4d17-a5aa-b5396554055a,Minh Hòa,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-minh-hoa-253,2024-10-02,tên,,patron,icath
+icath:minh-tin-an-binh-xuan-loc,Minh Tín,An Bình,5ce0e453-497b-4df7-92f5-42e3f320a493,Minh Tín,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-minh-tin-3410,2024-10-02,tên,,patron,icath
+icath:quang-tam-an-binh-xuan-loc,Quảng Tâm,An Bình,1c8c98ec-2daa-42ce-849f-11c99b0b6999,Quảng Tâm,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-quang-tam-132,2024-10-02,tên,,patron,icath
+icath:tam-an-an-binh-xuan-loc,Tâm An,An Bình,e2164bd4-8c42-45cd-bd83-6c02311d2a0b,Tâm An,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-tam-an-133,2024-11-08,tên,,patron mass,gpxl
+icath:tam-hoa-an-binh-xuan-loc,Tâm Hòa,An Bình,0a65df09-21c6-4b3e-b049-6f1eaadc371f,Tâm Hòa,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-tam-hoa-134,2024-11-08,tên,,patron,icath
+icath:thanh-binh-an-binh-xuan-loc,Thanh Bình,An Bình,405d5b6e-b258-474a-b294-86bdecb96694,Thanh Bình,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-binh-135,2024-10-02,tên,,patron,icath
+icath:xuan-duc-an-binh-xuan-loc,Xuân Đức,An Bình,ad4c383a-5a39-4c5d-b997-7d1c4d45cb5e,Xuân Đức,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-duc-193,2024-11-08,tên,,patron,icath
+icath:xuan-linh-an-binh-xuan-loc,Xuân Linh,An Bình,bc863191-2fca-49a3-8d0c-00e82b56604f,Xuân Linh,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-linh-4063,2024-10-02,tên,,patron,icath
+icath:xuan-long-an-binh-xuan-loc,Xuân Long,An Bình,1c2d1d11-075b-422e-a2b9-e65cad53f16e,Xuân Long,An Bình,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-long-194,2024-10-02,tên,,patron,icath
+icath:an-binh-bien-hoa-xuan-loc,An Bình,Biên Hòa,e25f561a-cfd6-4b54-b47d-c30b21b201e8,An Bình,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-an-binh-214,2024-10-02,tên,,patron,icath
+icath:ben-go-bien-hoa-xuan-loc,Bến Gỗ,Biên Hòa,a04a1d6f-afae-4956-ad6c-4644c945a0f4,Bến Gỗ,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-ben-go-196,2024-10-02,tên,,patron mass,gpxl
+icath:bien-hoa-bien-hoa-xuan-loc,Biên Hoà,Biên Hòa,27b519b2-cfac-46c4-8926-fec12d0c1c33,Biên Hòa,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-bien-hoa-10320,2024-12-09,tên,,patron,icath
+icath:binh-hai-bien-hoa-xuan-loc,Bình Hải,Biên Hòa,11aa0cf8-240a-4de2-adab-98bdbf1f4ce8,Bình Hải,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-hai-187,2024-10-02,tên,,patron,icath
+icath:di-an-bien-hoa-xuan-loc,Dĩ An,Biên Hòa,06665d10-eeaf-4a34-ba9d-d0bf52f50691,Dĩ An,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-di-an-277,2024-10-02,tên,,patron,icath
+icath:dong-hoa-bien-hoa-xuan-loc,Đông Hòa,Biên Hòa,716672ff-0421-4ec0-85b2-11fe258f1727,Đông Hoà,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-dong-hoa-198,2024-10-02,tên,,patron,icath
+icath:ghbl-an-hoa-bien-hoa-xuan-loc,GHBL. An Hoà,Biên Hòa,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-giuse-canh-bien-hoa-xuan-loc,GHBL. Giuse Cảnh,Biên Hòa,025da556-bf65-4da8-8d6b-5ef3bd654c38,Giuse Cảnh,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/ghbl-giuse-canh-24795,2024-10-02,tên,,,
+icath:ghbl-tan-tien-bien-hoa-xuan-loc,GHBL. Tân Tiến,Biên Hòa,,,,,,không thấy,0 ứng viên,,
+icath:hoa-an-bien-hoa-xuan-loc,Hóa An,Biên Hòa,dcbcd126-cdc5-4285-9d33-7e9534cbcfbb,Hóa An,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-hoa-an-24775,2024-10-02,tên,,,icath
+icath:nghia-son-bien-hoa-xuan-loc,Nghĩa Sơn,Biên Hòa,ca69e046-a209-4e3b-8c3b-1f43e340d7f9,Nghĩa Sơn,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-nghia-son-210,2024-10-02,tên,,patron,icath
+icath:phuc-hai-bien-hoa-xuan-loc,Phúc Hải,Biên Hòa,9fac1595-e128-4141-87ce-d875c27aa323,Phúc Hải,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuc-hai-211,2024-10-02,tên,,patron,icath
+icath:tan-trieu-bien-hoa-xuan-loc,Tân Triều,Biên Hòa,ed9e3991-4857-479f-b36e-ddadfacd3a61,Tân Triều,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-trieu-279,2024-10-02,tên,,patron,icath
+icath:tan-vinh-bien-hoa-xuan-loc,Tân Vinh,Biên Hòa,a09ba92a-f750-441e-b9e4-07e791e4a3fc,Tân Vinh,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-vinh-212,2024-10-02,tên,,patron,icath
+icath:thai-an-bien-hoa-xuan-loc,Thái An,Biên Hòa,e356333e-47f9-40a3-bf67-0a82b7c4c7a4,Thái An,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-thai-an-3584,2024-10-02,tên,,patron,icath
+icath:thai-hiep-bien-hoa-xuan-loc,Thái Hiệp,Biên Hòa,274b672a-16c3-4fe9-9c77-b6e0e25531e1,Thái Hiệp,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-thai-hiep-213,2024-10-02,tên,,patron,icath
+icath:thuan-hoa-bien-hoa-xuan-loc,Thuận Hòa,Biên Hòa,5e60347b-fb0d-4213-a6a2-d5481bc87631,Thuận Hòa,Biên Hòa,https://giaophanxuanloc.net/chi-tiet/giao-xu-thuan-hoa-195,2024-10-02,tên,,patron,icath
+icath:bach-lam-gia-kiem-xuan-loc,Bạch Lâm,Gia Kiệm,c0c22ce2-72e0-4285-a8f1-336183ce64fa,Bạch Lâm,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-bach-lam-215,2024-10-02,tên,,patron,icath
+icath:binh-loc-gia-kiem-xuan-loc,Bình Lộc,Gia Kiệm,100e5b9e-fd91-4e18-95d6-035fac9ce237,Bình Lộc,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-loc-216,2024-10-02,tên,,patron,icath
+icath:binh-minh-gia-kiem-xuan-loc,Bình Minh,Gia Kiệm,d44ae9f5-8967-4296-8621-a241b09c52ca,Bình Minh,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-minh-286,2024-10-02,tên,,patron,icath
+icath:cay-gao-gia-kiem-xuan-loc,Cây Gáo,Gia Kiệm,91f40d2f-856a-4579-b40f-1988ab3c90f6,Cây Gáo,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-cay-gao-24779,2024-10-02,tên,,patron,icath
+icath:doc-mo-gia-kiem-xuan-loc,Dốc Mơ,Gia Kiệm,38cbfff6-78b8-4450-8cb3-d36c07443d94,Dốc Mơ,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-doc-mo-218,2024-10-02,tên,,patron,icath
+icath:duc-huy-gia-kiem-xuan-loc,Đức Huy,Gia Kiệm,6907da16-a801-4dee-886a-e192c744034b,Đức Huy,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-duc-huy-289,2024-10-02,tên,,patron,icath
+icath:duc-me-fatima-gia-kiem-xuan-loc,Đức Mẹ Fatima,Gia Kiệm,10692bd9-ab2d-4712-9891-6421e9f998b1,Đức Mẹ Fatima,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-duc-me-fatima-24781,2024-10-02,tên,,,icath
+icath:duc-me-hang-cuu-giup-gia-kiem-xuan-loc,Đức Mẹ Hằng Cứu Giúp,Gia Kiệm,adc6cf66-d151-4cfd-a5e6-88beb912e31c,Đức Mẹ Hằng Cứu Giúp,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-duc-me-hang-cuu-giup-24782,2024-10-02,tên,,,icath
+icath:duc-me-vo-nhiem-nt-gia-kiem-xuan-loc,Đức Mẹ Vô Nhiễm NT,Gia Kiệm,3e31efe5-b2c7-4c71-86e4-3c3d2d277699,Đức Mẹ Vô Nhiễm,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-duc-me-vo-nhiem-3589,2024-10-02,tay,Vô Nhiễm NT = Vô Nhiễm,patron,
+icath:ghbl-kim-loc-gia-kiem-xuan-loc,GHBL. Kim Lộc,Gia Kiệm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-ninh-tin-gia-kiem-xuan-loc,GHBL. Ninh Tín,Gia Kiệm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-soklu-gia-kiem-xuan-loc,GHBL. Soklu,Gia Kiệm,dab744e8-2fa6-4486-97df-c766802688cc,Soklu,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/ghbl-soklu-24798,2024-10-02,tên,,,
+icath:ghbl-thanh-gioan-gia-kiem-xuan-loc,GHBL. Thánh Gioan,Gia Kiệm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-thanh-hoa-gia-kiem-xuan-loc,GHBL. Thanh Hoà,Gia Kiệm,,,,,,không ghép,giaophanxuanloc.net không có bài GHBL Thanh Hoà,,
+icath:gia-phat-gia-kiem-xuan-loc,Gia Phát,Gia Kiệm,741fc18b-2015-44f9-866f-089f25524b16,Gia Phát,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-phat-24783,2024-10-02,tên,,,icath
+icath:gia-ton-gia-kiem-xuan-loc,Gia Tôn,Gia Kiệm,ed026689-da07-4b68-8b2d-205ecf0aa1ec,Gia Tôn,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-ton-295,2024-10-02,tên,,patron,icath
+icath:gia-yen-gia-kiem-xuan-loc,Gia Yên,Gia Kiệm,5cec23b6-ff90-4225-bde2-7269fea3775b,Gia Yên,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-yen-267,2024-10-02,tên,,patron,icath
+icath:tin-nghia-gia-kiem-xuan-loc,Tín Nghĩa,Gia Kiệm,3d11e50e-759d-4f2b-a497-85646603769d,Tín Nghĩa,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-tin-nghia-274,2024-10-02,tên,,patron,icath
+icath:hung-binh-gia-kiem-xuan-loc,Hưng Bình,Gia Kiệm,94399bfa-12ef-46a8-823d-4fff75c37822,Hưng Bình,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-hung-binh-303,2024-10-02,tên,,patron,icath
+icath:kim-mai-gia-kiem-xuan-loc,Kim Mai,Gia Kiệm,,,,,,không thấy,0 ứng viên,,
+icath:kim-phat-gia-kiem-xuan-loc,Kim Phát,Gia Kiệm,,,,,,không thấy,0 ứng viên,,icath
+icath:kim-thuong-gia-kiem-xuan-loc,Kim Thượng,Gia Kiệm,405b1d26-b970-4284-83d7-39c5813a3c4f,Kim Thượng,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-kim-thuong-306,2024-10-02,tên,,patron,icath
+icath:lac-son-gia-kiem-xuan-loc,Lạc Sơn,Gia Kiệm,a43df18c-2c38-4eea-bf87-24d48ff73fc4,Lạc Sơn,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-lac-son-231,2024-10-02,tên,,patron,icath
+icath:loi-ha-gia-kiem-xuan-loc,Lợi Hà,Gia Kiệm,172213dc-0aec-4a5c-9460-53ae7c2e8ecd,Lợi Hà,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-loi-ha-312,2024-10-02,tên,,patron,icath
+icath:martino-gia-kiem-xuan-loc,Martinô,Gia Kiệm,e8011071-0861-42b0-8143-778a3854855a,Martinô,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-martino-233,2024-10-02,tên,,patron,icath
+icath:mau-tam-gia-kiem-xuan-loc,Mẫu Tâm,Gia Kiệm,cdbf375d-8d96-4190-b283-0ed2de82b190,Mẫu Tâm,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-mau-tam-26,2024-10-02,tên,,patron,icath
+icath:duc-long-gia-kiem-xuan-loc,Nhà Thờ Giáo xứ Đức Long,Gia Kiệm,f8873f00-b01a-46d5-8472-a8f0ad748b58,Đức Long,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-duc-long-219,2024-10-02,tên,,patron,icath
+icath:ninh-phat-gia-kiem-xuan-loc,Ninh Phát,Gia Kiệm,0ec0f387-d16d-4a84-bdab-94bfbf09fa39,Ninh Phát,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-ninh-phat-34,2024-10-02,tên,,patron,icath
+icath:phat-hai-gia-kiem-xuan-loc,Phát Hải,Gia Kiệm,46cdf106-b6bf-4046-be5d-461fbf725dd2,Phát Hải,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-phat-hai-254,2024-10-02,tên,,patron,icath
+icath:phat-loc-gia-kiem-xuan-loc,Phát Lộc,Gia Kiệm,ac5390d7-62d6-42d2-a989-8198054aa439,Phát Lộc,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-phat-loc-3594,2024-10-02,tên,,patron,icath
+icath:phuc-nhac-gia-kiem-xuan-loc,Phúc Nhạc,Gia Kiệm,36c61b95-fdfc-4da5-8379-37b26cf82085,Phúc Nhạc,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuc-nhac-271,2024-10-02,tên,,patron,icath
+icath:tan-yen-gia-kiem-xuan-loc,Tân Yên,Gia Kiệm,0a9cc3a0-4e8a-4576-bd83-3684aada83bf,Tân Yên,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-yen-272,2024-10-02,tên,,patron,icath
+icath:thanh-son-gia-kiem-xuan-loc,Thanh Sơn,Gia Kiệm,da7e80d2-a3f0-438d-bf7f-b907ecf73c56,Thanh Sơn,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-son-273,2024-10-02,tên,,patron,icath
+icath:tt-hanh-huong-duc-me-nui-cui,TT Hành Hương Đức Mẹ Núi Cúi,Gia Kiệm,,,,,,không thấy,0 ứng viên,,icath
+icath:vo-dong-gia-kiem-xuan-loc,Võ Dõng,Gia Kiệm,9310c931-668d-4617-97b6-b75f7e41dcfe,Võ Dõng,Gia Kiệm,https://giaophanxuanloc.net/chi-tiet/giao-xu-vo-dong-275,2024-10-02,tên,,patron,icath
+icath:binh-hoa-gia-ray-xuan-loc,Bình Hòa,Gia Ray,44956030-2855-4fda-a9e1-4f1d147fddba,Bình Hòa,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-hoa-3603,2024-10-02,tên,,patron,icath
+icath:cha-rang-gia-ray-xuan-loc,Chà Rang,Gia Ray,475a27d4-2abf-485c-8439-c66945eb48d7,Chà Rang,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-cha-rang-10277,2024-12-11,tên,,,icath
+icath:dong-tam-gia-ray-xuan-loc,Đồng Tâm,Gia Ray,2f045f4b-4219-41ab-8277-a9b410dec8a8,Đồng Tâm,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-dong-tam-3615,2024-10-02,tên,,patron,icath
+icath:ghbl-xuan-phuc-gia-ray-xuan-loc,GHBL. Xuân Phúc,Gia Ray,7a2334c5-8a5e-4541-b8e8-26e07c959313,Xuân Phúc,Gia Ray,https://giaophanxuanloc.net/chi-tiet/ghbl-xuan-phuc-24804,2024-10-02,tên,,,
+icath:ghbl-xuan-vinh-gia-ray-xuan-loc,GHBL. Xuân Vinh,Gia Ray,4c236391-f3b7-49ad-bae6-7de4365732ce,Xuân Vinh,Gia Ray,https://giaophanxuanloc.net/chi-tiet/ghbl-xuan-vinh-24805,2024-10-02,tên,,,
+icath:gia-lao-gia-ray-xuan-loc,Gia Lào,Gia Ray,697cdfc3-7cb1-4662-ae96-48aaa9b27338,Gia Lào,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-lao-3617,2024-10-02,tên,,patron,icath
+icath:gia-ray-gia-ray-xuan-loc,Gia Ray,Gia Ray,0ca6c71b-def7-457d-a85f-ad35e5b3db2c,Gia Ray,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-ray-3618,2024-10-02,tên,,patron,icath
+icath:xuan-bac-gia-ray-xuan-loc,Xuân Bắc,Gia Ray,382602b6-bc76-4553-9140-1a69614d871a,Xuân Bắc,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-bac-10266,2024-10-02,tên,,patron,icath
+icath:xuan-ton-gia-ray-xuan-loc,Xuân Tôn,Gia Ray,4ea484f1-7b03-44a8-bf51-0c81275d0f15,Xuân Tôn,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-ton-10265,2024-10-02,tên,,patron,icath
+icath:hiep-luc-gia-ray-xuan-loc,Hiệp Lực,Gia Ray,eb809c11-9fd4-4a35-ad77-265de9b0944d,Hiệp Lực,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-hiep-luc-3620,2024-10-02,tên,,patron,icath
+icath:lang-minh-gia-ray-xuan-loc,Lang Minh,Gia Ray,8dfa8c21-b54c-4a5b-8ddb-c24b7f078731,Lang Minh,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-lang-minh-3625,2024-10-02,tên,,patron,icath
+icath:long-thuan-gia-ray-xuan-loc,Long Thuận,Gia Ray,e44e94a6-c8a5-46ba-ba12-e41004007af3,Long Thuận,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-long-thuan-3626,2024-10-02,tên,,patron,icath
+icath:quang-xuan-gia-ray-xuan-loc,Quảng Xuân,Gia Ray,7c1cecaa-7381-4d66-a1bf-46ccf825f05c,Quảng Xuân,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-quang-xuan-3645,2024-10-02,tên,,patron,icath
+icath:russeykeo-gia-ray-xuan-loc,Russeykeo,Gia Ray,8a187273-f2b6-4123-b33c-c04bdcc23735,Russeykeo,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-russeykeo-3646,2024-10-02,tên,,patron,icath
+icath:suoi-cat-gia-ray-xuan-loc,Suối Cát,Gia Ray,192d283e-fdc1-4ff8-ae0a-70a5c7adc74d,Suối Cát,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-suoi-cat-3648,2024-10-02,tên,,patron,icath
+icath:tam-thai-gia-ray-xuan-loc,Tam Thái,Gia Ray,210022c8-a2db-4429-a2c9-23d7881cac39,Tam Thái,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-tam-thai-3653,2024-10-02,tên,,patron,icath
+icath:tan-huu-gia-ray-xuan-loc,Tân Hữu,Gia Ray,9bc18cff-c967-4563-be54-951530637152,Tân Hữu,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-huu-3650,2024-10-02,tên,,patron,icath
+icath:tan-ngai-gia-ray-xuan-loc,Tân Ngãi,Gia Ray,37af0054-6408-4bc3-a861-663869ed9467,Tân Ngãi,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-ngai-10276,2024-12-11,tên,,,icath
+icath:thai-thien-gia-ray-xuan-loc,Thái Thiện,Gia Ray,9285fa87-f847-4bb6-b61e-07e0a8f13a0c,Thái Thiện,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-thai-thien-10285,2024-10-02,tên,,patron,icath
+icath:thanh-gia-gia-ray-xuan-loc,Thánh Gia,Gia Ray,9160881d-3867-426f-bd85-a6bf67076c30,Thánh Gia,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-gia-10283,2024-12-11,tên,,patron,icath
+icath:tho-hoa-gia-ray-xuan-loc,Thọ Hòa,Gia Ray,b1ab6081-9ed1-41ca-b399-310ff9bdfc4b,Thọ Hòa,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-tho-hoa-10282,2024-12-11,tên,,patron,icath
+icath:tho-loc-gia-ray-xuan-loc,Thọ Lộc,Gia Ray,a23b7164-425a-43ea-968e-67d7b62b3350,Thọ Lộc,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-tho-loc-10280,2024-12-11,tên,,patron,icath
+icath:trang-tao-gia-ray-xuan-loc,Trảng Táo,Gia Ray,b1b5f564-9bb5-44f7-abc9-e40ae774ffd4,Trảng Táo,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-trang-tao-3621,2024-10-02,tên,,patron,icath
+icath:trung-ngai-gia-ray-xuan-loc,Trung Ngãi,Gia Ray,c1f89ae1-6843-46a1-b1d1-bc7552582412,Trung Ngãi,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-trung-ngai-10279,2024-12-11,tên,,patron,icath
+icath:xuan-hiep-gia-ray-xuan-loc,Xuân Hiệp,Gia Ray,b0d69ffe-0989-4e9b-be60-dac6e66b0f7c,Xuân Hiệp,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-hiep-10263,2024-10-02,tên,,,icath
+icath:xuan-kito-gia-ray-xuan-loc,Xuân Kitô,Gia Ray,f322a7c8-9342-44c8-b356-46e3b68af677,Xuân Kitô,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-kito-3701,2024-10-02,tên,,patron,icath
+icath:xuan-thanh-gia-ray-xuan-loc,Xuân Thành,Gia Ray,0e17249b-e2cb-4204-b0ba-49b46c288af8,Xuân Thành,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-thanh-10272,2024-12-11,tên,,patron,icath
+icath:xuan-thien-gia-ray-xuan-loc,Xuân Thiện,Gia Ray,1a380bea-78b0-40eb-85cf-cd915eec857e,Xuân Thiện,Gia Ray,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-thien-10273,2024-12-11,tên,,patron,icath
+icath:dai-an-hoa-thanh-xuan-loc,Đại An,Hòa Thanh,532e03bc-9cf7-40c9-9451-b93f7118812a,Đại An,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-dai-an-3627,2024-10-02,tên,,patron,icath
+icath:dan-vien-xito-thanh-mau-vinh-phuoc,Đan viện Xitô Thánh Mẫu Vĩnh Phước,Hòa Thanh,,,,,,không thấy,0 ứng viên,,
+icath:dong-vinh-hoa-thanh-xuan-loc,Đông Vinh,Hòa Thanh,859a2c21-eded-4871-8ec2-cdbd09748d46,Đông Vinh,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-dong-vinh-3629,2024-10-02,tên,,patron,icath
+icath:ghbl-hoa-duc-hoa-thanh-xuan-loc,GHBL. Hoà Đức,Hòa Thanh,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-me-len-troi-ii-hoa-thanh-xuan-loc,GHBL. Mẹ Lên Trời II,Hòa Thanh,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-tri-an-hoa-thanh-xuan-loc,GHBL. Trị An,Hòa Thanh,b44a09b0-c21c-4f76-838f-8adeccf9e405,Trị An,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/ghbl-tri-an-3628,2024-10-02,tên,,,
+icath:ghbl-vinh-duc-hoa-thanh-xuan-loc,GHBL. Vinh Đức,Hòa Thanh,,,,,,không thấy,0 ứng viên,,
+icath:go-xoai-hoa-thanh-xuan-loc,Gò Xoài,Hòa Thanh,403ec7a6-a9ec-4bf7-946a-77050d01975d,Gò Xoài,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-go-xoai-3630,2024-10-02,tên,,patron,icath
+icath:hoa-binh-hoa-thanh-xuan-loc,Hòa Bình,Hòa Thanh,b5d82333-033f-4598-ae6e-9f5807ad7d98,Hòa Bình,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-hoa-binh-3631,2024-10-02,tên,,patron,icath
+icath:lai-on-hoa-thanh-xuan-loc,Lai Ổn,Hòa Thanh,5b4433fe-2e26-4487-9562-ddcca24bd98c,Lai Ổn,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-lai-on-3632,2024-10-02,tên,,patron,icath
+icath:lo-duc-hoa-thanh-xuan-loc,Lộ Đức,Hòa Thanh,c6c39fc9-e9e0-49fb-89a4-c78c9e10201e,Lộ Đức,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-lo-duc-3633,2024-10-02,tên,,patron,icath
+icath:ngoc-dong-hoa-thanh-xuan-loc,Ngọc Đồng,Hòa Thanh,8b6c8bf5-c427-45c7-9a74-bb63d19cd1ba,Ngọc Đồng,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-ngoc-dong-3635,2024-10-02,tên,,patron,icath
+icath:ngo-xa-hoa-thanh-xuan-loc,Ngô Xá,Hòa Thanh,525fac2e-dc1e-4ab0-a090-7e0689ccfe76,Ngô Xá,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-ngo-xa-3634,2024-10-02,tên,,patron,icath
+icath:ngu-phuc-hoa-thanh-xuan-loc,Ngũ Phúc,Hòa Thanh,f9ff751c-07e7-4933-aee9-2f2e1a387fde,Ngũ Phúc,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-ngu-phuc-3636,2024-10-02,tên,,patron,icath
+icath:sai-quat-hoa-thanh-xuan-loc,Sài Quất,Hòa Thanh,3ae6efaa-8097-42c4-a354-a6c50b71da6f,Sài Quất,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-sai-quat-3637,2024-10-02,tên,,patron,icath
+icath:suoi-sao-hoa-thanh-xuan-loc,Suối Sao,Hòa Thanh,,,,,,không thấy,0 ứng viên,,icath
+icath:thai-hoa-hoa-thanh-xuan-loc,Thái Hòa,Hòa Thanh,be09a85d-b1e5-4c0f-b184-8dd5cf6e1930,Thái Hòa,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thai-hoa-3639,2024-10-02,tên,,patron,icath
+icath:thanh-hoa-hoa-thanh-xuan-loc,Thanh Hóa,Hòa Thanh,424dbbb2-49d8-485b-a08d-89e933f285fe,Thanh Hóa,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-hoa-3638,2024-10-02,tay,cùng hạt Hòa Thanh,patron,icath
+icath:tien-chu-hoa-thanh-xuan-loc,Tiên Chu,Hòa Thanh,50e9aa76-8cf9-4070-bcef-862e2db2ceb5,Tiên Chu,Hòa Thanh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tien-chu-3640,2024-10-02,tên,,patron,icath
+icath:truong-cao-dang-hoa-binh-xuan-loc,Trường Cao đẳng Hòa Bình Xuân Lộc,Hòa Thanh,,,,,,không thấy,0 ứng viên,,icath
+icath:ba-dong-ho-nai-xuan-loc,Ba Đông,Hố Nai,52a620a4-e61a-4ae8-90f3-94c4a63aef2d,Ba Đông,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-ba-dong-278,2024-10-02,tên,,patron,icath
+icath:bac-hai-ho-nai-xuan-loc,Bắc Hải,Hố Nai,0d19e28c-7a27-4e8c-8ebf-ee5077a9818f,Bắc Hải,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bac-hai-280,2024-10-02,tên,,patron,icath
+icath:dai-lo-ho-nai-xuan-loc,Đại Lộ,Hố Nai,4ffe0ae5-9f95-4b5d-9d4c-6ad4245507d8,Đại Lộ,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-dai-lo-281,2024-10-02,tên,,patron,icath
+icath:den-thanh-martin-ho-nai-xuan-loc,Đền thánh Martin,Hố Nai,,,,,,không thấy,0 ứng viên,,icath
+icath:ghbl-du-sinh-ho-nai-xuan-loc,GHBL. Du Sinh,Hố Nai,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-dai-loc-ho-nai-xuan-loc,GHBL. Đại Lộc,Hố Nai,46dfd605-9645-42d9-8bfe-d4865e16d75f,Đại Lộc,Hố Nai,https://giaophanxuanloc.net/chi-tiet/ghbl-dai-loc-24785,2024-10-02,tên,,,
+icath:ghbl-ha-phat-ho-nai-xuan-loc,GHBL. Hà Phát,Hố Nai,8f92da9d-9d21-498f-839e-da1b33c5801a,Hà Phát,Hố Nai,https://giaophanxuanloc.net/chi-tiet/ghbl-ha-phat-24794,2024-10-02,tên,,,icath
+icath:gia-coc-ho-nai-xuan-loc,Gia Cốc,Hố Nai,ad0cb090-bbfa-4297-aa70-cea7fa740c02,Gia Cốc,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-coc-282,2024-10-02,tên,,patron,icath
+icath:ha-noi-ho-nai-xuan-loc,Hà Nội,Hố Nai,2c27e8d0-631c-40fd-85ae-4a8b139284d6,Hà Nội,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-ha-noi-284,2024-10-02,tên,,patron,icath
+icath:hai-duong-ho-nai-xuan-loc,Hải Dương,Hố Nai,e836e411-2e99-4735-8003-6aa97da149f8,Hải Dương,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-hai-duong-285,2024-10-02,tên,,patron,icath
+icath:hoa-hiep-ho-nai-xuan-loc,Hòa Hiệp,Hố Nai,60b2c01d-4ab6-4fb1-b3c6-cd6b0201cad4,Hoà Hiệp,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-hoa-hiep-287,2024-10-02,tên,,patron,icath
+icath:ke-sat-ho-nai-xuan-loc,Kẻ Sặt,Hố Nai,3556fc85-98e2-418e-8a2a-3364744e4b42,Kẻ Sặt,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-ke-sat-288,2024-10-02,tên,,patron,icath
+icath:kim-bich-ho-nai-xuan-loc,Kim Bích,Hố Nai,ab754923-6719-4950-b6bd-aa7fded1c834,Kim Bích,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-kim-bich-290,2024-10-02,tên,,patron,icath
+icath:loc-lam-ho-nai-xuan-loc,Lộc Lâm,Hố Nai,1096b671-b0cb-4ff0-a61d-951d558878e9,Lộc Lâm,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-loc-lam-293,2024-10-02,tên,,patron,icath
+icath:nam-hai-ho-nai-xuan-loc,Nam Hải,Hố Nai,4582cfcf-197f-4571-ba90-e8235dd175e4,Nam Hải,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-nam-hai-294,2024-10-02,tên,,patron,icath
+icath:phu-tao-ho-nai-xuan-loc,Phú Tảo,Hố Nai,0f0e4f80-79ab-41a6-9398-bc7028f17080,Phú Tảo,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-tao-296,2024-10-02,tên,,patron,icath
+icath:phuc-lam-ho-nai-xuan-loc,Phúc Lâm,Hố Nai,442d047a-2b2a-4938-80c1-f6329f44e441,Phúc Lâm,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuc-lam-297,2024-10-02,tên,,patron,icath
+icath:tay-hai-ho-nai-xuan-loc,Tây Hải,Hố Nai,16630eea-aa0f-4cb2-a9f5-27bb8d9f9369,Tây Hải,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-tay-hai-299,2024-10-02,tên,,patron,icath
+icath:thanh-tam-ho-nai-xuan-loc,Thánh Tâm,Hố Nai,c4fc6f16-3c74-4c8c-b4c1-7edcf29b710d,Thánh Tâm,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-tam-3683,2024-10-02,tên,,patron,icath
+icath:trung-nghia-ho-nai-xuan-loc,Trung Nghĩa,Hố Nai,1f1b6b20-2f4b-4694-b113-827df53c2250,Trung Nghĩa,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-trung-nghia-300,2024-10-02,tên,,patron,icath
+icath:xuan-tra-ho-nai-xuan-loc,Xuân Trà,Hố Nai,23e4ea30-e971-4ef2-af06-5e5c7a3bb8f5,Xuân Trà,Hố Nai,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-tra-3684,2024-10-02,tên,,patron,icath
+icath:an-loc-long-khanh-xuan-loc,An Lộc,Long Khánh,a8f9935b-bd6a-4c58-80f4-4a7d75c6d7d3,An Lộc,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-an-loc-3599,2024-10-02,tên,,patron,icath
+icath:bao-quang-long-khanh-xuan-loc,Bảo Quang,Long Khánh,a76888db-c30c-49e4-9ae0-2959eea00063,Bảo Quang,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bao-quang-10275,2024-12-11,tên,,,icath
+icath:bao-thi-long-khanh-xuan-loc,Bảo Thị,Long Khánh,04547c5a-e758-4785-827d-a08a29a98563,Bảo Thị,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bao-thi-3601,2025-02-13,tên,,patron,icath
+icath:bao-vinh-long-khanh-xuan-loc,Bảo Vinh,Long Khánh,ced6b4c7-e981-4c57-bef4-efd5a1ee54c2,Bảo Vinh,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bao-vinh-3602,2025-02-13,tên,,patron,icath
+icath:bau-coi-long-khanh-xuan-loc,Bàu Cối,Long Khánh,951b7d0a-bfbb-4a3e-8a64-ee1da0bdf4a7,Bàu Cối,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bau-coi-3600,2024-10-02,tên,,patron,icath
+icath:binh-khanh-long-khanh-xuan-loc,Bình Khánh,Long Khánh,184c3651-7e02-47d9-b14a-891c1273115a,Bình Khánh,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-khanh-3597,2024-10-02,tên,,patron,icath
+icath:cap-rang-long-khanh-xuan-loc,Cáp Rang,Long Khánh,0d48a56f-7332-45c0-b019-fbdaa8a738d8,Cáp Rang,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-cap-rang-3604,2024-10-02,tên,,patron,icath
+icath:cam-tan-long-khanh-xuan-loc,Cẩm Tân,Long Khánh,fc0075fe-777d-4753-9ea4-0d66f3d1a128,Cẩm Tân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-cam-tan-3598,2024-10-02,tên,,patron,icath
+icath:chinh-toa-xuan-loc-long-khanh-xuan-loc,Chính Tòa Xuân Lộc,Long Khánh,67fede62-9618-448e-993c-dfa422cd2517,Chính Tòa,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-chinh-toa-10284,2024-12-11,tay,"Chính Tòa, hạt Long Khánh",patron,icath
+icath:duyen-lang-long-khanh-xuan-loc,Duyên Lãng,Long Khánh,18fafd5e-6247-464b-bf6e-063160a6a0e3,Duyên Lãng,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-duyen-lang-3616,2024-10-02,tên,,patron,icath
+icath:dcv-thanh-giuse-xuan-loc,ĐCV Thánh Giuse Xuân Lộc,Long Khánh,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-bao-toan-long-khanh-xuan-loc,GHBL. Bảo Toàn,Long Khánh,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-thanh-daminh-uy-long-khanh-xuan-loc,GHBL. Thánh Đaminh Uý,Long Khánh,85794435-9c03-4123-86d3-18422e86eb8d,Đaminh Úy,Long Khánh,https://giaophanxuanloc.net/chi-tiet/ghbl-daminh-uy-24799,2024-10-02,tay,"Đaminh Úy, hạt Long Khánh",,
+icath:ghbl-thien-phuc-long-khanh-xuan-loc,GHBL. Thiên Phúc,Long Khánh,b28c1ce4-c73e-48a5-a5e5-eeff1d682ed4,Thiên Phúc,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-phuc-3605,2024-10-02,tên,,mass,gpxl
+icath:ghbl-xuan-nam-long-khanh-xuan-loc,GHBL. Xuân Nam,Long Khánh,61092a10-8f96-4f51-89f9-a3a29b11bd0d,Xuân Nam,Long Khánh,https://giaophanxuanloc.net/chi-tiet/ghbl-xuan-nam-24803,2024-10-02,tên,,,
+icath:gia-vinh-long-khanh-xuan-loc,Gia Vinh,Long Khánh,d030f483-ee00-47d5-95ba-a0c9e0f40719,Gia Vinh,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-vinh-3624,2024-10-02,tên,,patron,icath
+icath:xuan-tay-long-khanh-xuan-loc,Xuân Tây,Long Khánh,8112512e-2ffe-409a-8cb5-ae913bf54e97,Xuân Tây,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-tay-10271,2024-12-11,tên,,patron,icath
+icath:hang-gon-long-khanh-xuan-loc,Hàng Gòn,Long Khánh,2e8caa50-c11f-4c57-a11c-fabdc981f036,Hàng Gòn,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-hang-gon-3619,2024-10-02,tên,,patron,icath
+icath:hoan-quan-long-khanh-xuan-loc,Hoàn Quân,Long Khánh,1a73f831-42af-4d0a-8d55-7d9548c1955f,Hoàn Quân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-hoan-quan-3622,2024-10-02,tên,,patron,icath
+icath:hong-an-long-khanh-xuan-loc,Hồng Ân,Long Khánh,944ae33d-190d-4dd5-bcbb-bbcf30a59f4a,Hồng Ân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-hong-an-3623,2024-10-02,tên,,patron,icath
+icath:nam-ha-long-khanh-xuan-loc,Nam Hà,Long Khánh,fd111323-8cd4-460a-bce9-e7f962f1382b,Nam Hà,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-nam-ha-3642,2024-10-02,tên,,patron,icath
+icath:nui-do-long-khanh-xuan-loc,Núi Đỏ,Long Khánh,7bc82318-5ec8-460a-aee9-8287898d4690,Núi Đỏ,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-nui-do-3643,2024-10-02,tên,,patron,icath
+icath:nui-tung-long-khanh-xuan-loc,Núi Tung,Long Khánh,770868d3-be68-4aa4-8567-b21ebaf67166,Núi Tung,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-nui-tung-3644,2024-10-02,tên,,patron mass,gpxl
+icath:phu-xuan-long-khanh-xuan-loc,Phú Xuân,Long Khánh,09c39a16-73c6-4ab5-9ee4-9222acd0246d,Phú Xuân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-xuan-24766,2024-12-09,tên,,,icath
+icath:suoi-ca-long-khanh-xuan-loc,Suối Cả,Long Khánh,09b11b3d-38ca-4dac-9cf2-5c64f23890d8,Suối Cả,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-suoi-ca-3647,2024-10-02,tên,,patron,icath
+icath:suoi-tre-long-khanh-xuan-loc,Suối Tre,Long Khánh,27ef6b30-79ef-4b8c-a512-7cf8ebb3cfca,Suối Tre,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-suoi-tre-3649,2024-10-02,tên,,patron,icath
+icath:tan-phu-long-khanh-xuan-loc,Tân Phú,Long Khánh,9df6853f-cb0c-4b1e-a9e5-70855989cd48,Tân Phú,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-phu-3651,2024-10-02,tên,,patron,icath
+icath:tan-xuan-long-khanh-xuan-loc,Tân Xuân,Long Khánh,bbde1b5d-24dc-486f-be6d-07cc16003a78,Tân Xuân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-xuan-3652,2024-10-02,tên,,patron,icath
+icath:thai-xuan-long-khanh-xuan-loc,Thái Xuân,Long Khánh,fbd09fe1-0c98-40ea-9cae-f9005a74e436,Thái Xuân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thai-xuan-3686,2024-10-02,tên,,patron,icath
+icath:thien-duc-long-khanh-xuan-loc,Thiên Đức,Long Khánh,a1fef3ac-7928-43e0-9112-05468f6c2b75,Thiên Đức,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-duc-3688,2024-10-02,tên,,patron,icath
+icath:thua-an-long-khanh-xuan-loc,Thừa Ân,Long Khánh,5b54c192-8aa9-47d8-94dd-a696cfdb4d2b,Thừa Ân,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thua-an-10278,2026-04-04,tên,,,icath
+icath:thua-duc-long-khanh-xuan-loc,Thừa Đức,Long Khánh,e2492e82-3d1c-4486-8184-3eec36723196,Thừa Đức,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thua-duc-10281,2024-12-11,tên,,patron,icath
+icath:xuan-bao-long-khanh-xuan-loc,Xuân Bảo,Long Khánh,1ff1bd97-cc4a-4c0a-9f5b-962c75a1aa4a,Xuân Bảo,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-bao-10270,2024-12-11,tên,,patron,icath
+icath:xuan-binh-long-khanh-xuan-loc,Xuân Bình,Long Khánh,d0ab427c-c871-49ea-abf4-849d49cad081,Xuân Bình,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-binh-3697,2024-10-02,tên,,patron,icath
+icath:xuan-dong-long-khanh-xuan-loc,Xuân Đông,Long Khánh,d78538d3-b170-4b2d-9e7f-5e89d17bc750,Xuân Đông,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-dong-3698,2024-10-02,tên,,patron,icath
+icath:xuan-duong-long-khanh-xuan-loc,Xuân Đường,Long Khánh,e3e4ecf2-bf9c-43c4-b0e7-7005233183c5,Xuân Đường,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-duong-3699,2024-10-02,tên,,patron,icath
+icath:xuan-khanh-long-khanh-xuan-loc,Xuân Khánh,Long Khánh,4d2c9792-248d-45f0-9634-9d672aeee7f3,Xuân Khánh,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-khanh-3700,2024-10-02,tên,,patron,icath
+icath:xuan-my-long-khanh-xuan-loc,Xuân Mỹ,Long Khánh,33bd609f-10f4-4280-9def-67f7e8a01862,Xuân Mỹ,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-my-10264,2024-10-02,tên,,patron,icath
+icath:xuan-nhan-long-khanh-xuan-loc,Xuân Nhạn,Long Khánh,e91d7a22-abe0-4b59-882d-10b5f8e535e8,Xuân Nhạn,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-nhan-10262,2024-10-02,tên,,patron,icath
+icath:xuan-que-long-khanh-xuan-loc,Xuân Quế,Long Khánh,b768728e-2ac9-4ed2-8b20-6eb10525d7a2,Xuân Quế,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-que-3705,2024-10-02,tên,,patron,icath
+icath:xuan-trieu-long-khanh-xuan-loc,Xuân Triệu,Long Khánh,dbd62ed5-6cc4-4eff-8a7a-bbcae0a80abe,Xuân Triệu,Long Khánh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-trieu-3606,2024-10-02,tên,,patron,icath
+icath:bac-ai-long-thanh-xuan-loc,Bác Ái,Long Thành,bd5b6aea-8a48-48b8-a231-d5d8de1d8a63,Bác Ái,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-bac-ai-3655,2024-10-02,tên,,patron,icath
+icath:binh-son-long-thanh-xuan-loc,Bình Sơn,Long Thành,ec060c52-0d6f-42ea-9afd-1518a033e90f,Bình Sơn,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-son-3656,2024-10-02,tên,,patron,icath
+icath:cam-duong-long-thanh-xuan-loc,Cẩm Đường,Long Thành,b1990598-4033-4602-9940-5db237672314,Cẩm Đường,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-cam-duong-3657,2024-10-02,tên,,patron,icath
+icath:dan-vien-xito-thanh-mau-an-phuoc,Đan viện Xitô Thánh Mẫu An Phước,Long Thành,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-hien-phu-long-thanh-xuan-loc,GHBL. Hiền Phú,Long Thành,,,,,,không thấy,0 ứng viên,,
+icath:hien-duc-long-thanh-xuan-loc,Hiền Đức,Long Thành,258cd338-7a35-4176-8645-81c2e7f47e57,Hiền Đức,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-hien-duc-3658,2024-10-02,tên,,patron,icath
+icath:hien-hoa-long-thanh-xuan-loc,Hiền Hòa,Long Thành,88fb7620-9541-4171-8b8f-bef13a128619,Hiền Hòa,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-hien-hoa-3659,2024-10-02,tên,,patron,icath
+icath:hien-phuoc-long-thanh-xuan-loc,Hiền Phước,Long Thành,ae2e4872-9c52-4f83-bd28-6d8936446e8d,Hiền Phước,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-hien-phuoc-24786,2024-10-02,tên,,,icath
+icath:lien-kim-son-long-thanh-xuan-loc,Liên Kim Sơn,Long Thành,4410bd7f-7b31-4556-8a74-6bb7bbc7b30d,Liên Kim Sơn,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-lien-kim-son-3660,2024-10-02,tên,,patron,icath
+icath:long-duc-long-thanh-xuan-loc,Long Đức,Long Thành,b09b960a-a7fc-47be-a1b0-53ba43cc91a3,Long Đức,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-long-duc-3661,2024-10-02,tên,,patron,icath
+icath:long-phuoc-long-thanh-xuan-loc,Long Phước,Long Thành,bec40251-6556-4ef1-810b-ab00b0d9a622,Long Phước,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-long-phuoc-3662,2024-10-02,tên,,patron founded mass,gpxl
+icath:long-thanh-long-thanh-xuan-loc,Long Thành,Long Thành,6a5801b7-ac55-46bc-ab31-246d5ab64ccc,Long Thành,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-long-thanh-3663,2024-10-02,tên,,patron,icath
+icath:minh-long-long-thanh-xuan-loc,Minh Long,Long Thành,dd0f37a7-928a-47c0-b982-63380255c349,Minh Long,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-minh-long-3664,2024-10-02,tên,,patron,icath
+icath:phaolo-long-thanh-xuan-loc,Phaolô,Long Thành,a3433e5a-b82a-4b79-917b-0fe3f36cd1d9,Thánh Phaolô,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-phaolo-3670,2024-10-02,tay,"Thánh Phaolô, hạt Long Thành",patron,icath
+icath:phuoc-binh-long-thanh-xuan-loc,Phước Bình,Long Thành,4776cb49-be27-419a-aed2-5ef2a97841a0,Phước Bình,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuoc-binh-3665,2024-10-02,tên,,patron,icath
+icath:si-phuoc-long-thanh-xuan-loc,Sĩ Phước,Long Thành,6bf50b66-5020-4aab-8749-3708e0d5d0a1,Sỹ Phước,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-sy-phuoc-3666,2024-10-02,tên,,patron founded,icath
+icath:tan-cang-long-thanh-xuan-loc,Tân Cang,Long Thành,9d40e65f-3c60-40e5-9bd2-65f12373f4f0,Tân Cang,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-cang-3667,2024-10-02,tên,,patron,icath
+icath:tan-hiep-long-thanh-xuan-loc,Tân Hiệp,Long Thành,635d153f-88e6-489e-a214-26a57e01d4d8,Tân Hiệp,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-hiep-3668,2024-10-02,tên,,patron,icath
+icath:thai-lac-long-thanh-xuan-loc,Thái Lạc,Long Thành,951bbdd0-fc3c-4537-9347-d6ff963a29d3,Thái Lạc,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thai-lac-3669,2024-10-02,tên,,patron,icath
+icath:thanh-duc-long-thanh-xuan-loc,Thành Đức,Long Thành,efd7e992-0e19-4a11-8871-91184c1f0d3e,Thành Đức,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-duc-24787,2024-10-02,tên,,patron,icath
+icath:thanh-linh-long-thanh-xuan-loc,Thánh Linh,Long Thành,dfa0ed29-2b96-434c-9bda-926dd91bcc29,Thánh Linh,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-linh-3675,2024-10-02,tên,,patron,icath
+icath:thanh-tam-long-thanh-xuan-loc,Thành Tâm,Long Thành,0cb71dbe-9515-4c18-90a2-b3db6afadb1e,Thành Tâm,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-tam-3672,2024-10-02,tên,,patron,icath
+icath:thanh-tin-long-thanh-xuan-loc,Thành Tín,Long Thành,e09a6a0c-3ae0-4699-a3e8-f0599cb0c8a2,Thành Tín,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-tin-3681,2024-10-02,tên,,patron,icath
+icath:thien-an-phuoc-tan-long-thanh-xuan-loc,Thiên An,Long Thành,7cc22378-0451-4327-afcb-70d7925bc89e,Thiên An,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-an-3673,2024-10-02,tên,,patron mass,gpxl
+icath:thien-an-long-thanh-xuan-loc,Thiên Ân,Long Thành,a40fa0d8-7337-4f3c-98d2-5f3a7f42b840,Thiên Ân,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-an-3674,2024-10-02,tên,,patron,icath
+icath:thien-binh-long-thanh-xuan-loc,Thiên Bình,Long Thành,4cea7f52-f197-49cf-8410-b563b99dc1fd,Thiên Bình,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-binh-24792,2024-10-02,tên,,patron,icath
+icath:thien-long-long-thanh-xuan-loc,Thiên Long,Long Thành,7386662f-ce55-4ef7-8fde-89b9ff114581,Thiên Long,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-long-3677,2024-10-02,tên,,patron,icath
+icath:thien-loc-long-thanh-xuan-loc,Thiên Lộc,Long Thành,674fbca4-fe81-4797-a5c9-5743bc918e92,Thiên Lộc,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-loc-3678,2024-10-02,tên,,patron,icath
+icath:thien-phu-long-thanh-xuan-loc,Thiên Phú,Long Thành,49b487b5-5655-4d66-8c83-aa4cc5486ec5,Thiên Phú,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-phu-24790,2024-10-02,tên,,,icath
+icath:thien-phuoc-long-thanh-xuan-loc,Thiên Phước,Long Thành,565dbf38-b044-4980-b0f1-b49f6ca51c39,Thiên Phước,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-phuoc-24791,2024-10-02,tên,,patron,icath
+icath:truyen-tin-long-thanh-xuan-loc,Truyền Tin,Long Thành,69298109-5d5e-458e-885e-3df5f2fa8575,Truyền Tin,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-truyen-tin-3680,2024-10-02,tên,,patron,icath
+icath:van-hai-long-thanh-xuan-loc,Văn Hải,Long Thành,763dd6c8-e3de-40ad-9003-14a1bd47b2a1,Văn Hải,Long Thành,https://giaophanxuanloc.net/chi-tiet/giao-xu-van-hai-24789,2024-10-02,tên,,patron,icath
+icath:bac-hoa-phu-thinh-xuan-loc,Bắc Hòa,Phú Thịnh,a2967944-be7a-454f-b8af-903841b10be3,Bắc Hoà,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bac-hoa-3405,2024-10-02,tên,,patron,icath
+icath:bui-chu-phu-thinh-xuan-loc,Bùi Chu,Phú Thịnh,306dd2dd-75b4-4a01-a689-fdc3bff8d221,Bùi Chu,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-chu-3406,2024-10-02,tên,,patron,icath
+icath:bui-de-phu-thinh-xuan-loc,Bùi Đệ,Phú Thịnh,14e40239-b6fe-4db1-8a2a-c7724d6c0d23,Bùi Đệ,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-de-3407,2024-10-02,tên,,patron,icath
+icath:dong-phat-phu-thinh-xuan-loc,Đồng Phát,Phú Thịnh,1aad0271-9b31-4f92-ac64-ea326c514e87,Đồng Phát,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-dong-phat-3408,2024-10-02,tên,,patron,icath
+icath:an-chu-phu-thinh-xuan-loc,GHBL An Chu,Phú Thịnh,c06615b5-6fa3-4314-a215-40405d1b2269,An Chu,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/ghbl-an-chu-24793,2024-10-02,tên,,,
+icath:ghbl-bui-an-phu-thinh-xuan-loc,GHBL. Bùi An,Phú Thịnh,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-xuan-phuoc-phu-thinh-xuan-loc,GHBL. Xuân Phước,Phú Thịnh,,,,,,không thấy,0 ứng viên,,
+icath:giang-dien-phu-thinh-xuan-loc,Giang Điền,Phú Thịnh,01ead584-7cc8-4c11-a1ea-8505911d45f0,Giang Điền,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-giang-dien-3409,2024-10-02,tên,,patron,icath
+icath:hieu-liem-phu-thinh-xuan-loc,Hiếu Liêm,Phú Thịnh,b9aef351-d612-4802-9918-8a9f90d7e4ca,Hiếu Liêm,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-hieu-liem-3422,2024-10-02,tên,,patron,icath
+icath:phu-ly-phu-thinh-xuan-loc,Phú Lý,Phú Thịnh,afbd6e60-ae53-434f-8785-944fc7dea650,Phú Lý,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-ly-3411,2024-10-02,tên,,patron,icath
+icath:phu-son-phu-thinh-xuan-loc,Phú Sơn,Phú Thịnh,bb493a92-a06a-460f-804b-dd8ebc3a3fad,Phú Sơn,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-son-3412,2024-10-02,tên,,patron,icath
+icath:quang-bien-phu-thinh-xuan-loc,Quảng Biên,Phú Thịnh,a6c73ba9-281d-4576-a38c-d91d6d77a55f,Quảng Biên,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-quang-bien-3413,2024-10-02,tên,,patron,icath
+icath:tan-bac-phu-thinh-xuan-loc,Tân Bắc,Phú Thịnh,6bad7376-b6e0-4693-aa69-2088bc720128,Tân Bắc,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-bac-3414,2024-10-02,tên,,patron,icath
+icath:tan-binh-phu-thinh-xuan-loc,Tân Bình,Phú Thịnh,217b7f1a-cdcf-4481-b80b-629074938ffd,Tân Bình,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-binh-3415,2024-10-02,tên,,patron,icath
+icath:tan-huong-phu-thinh-xuan-loc,Tân Hương,Phú Thịnh,82229608-619e-45ff-a162-9092d91715e1,Tân Hương,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-huong-3416,2024-10-02,tên,,patron,icath
+icath:tan-thanh-phu-thinh-xuan-loc,Tân Thành,Phú Thịnh,48d4213e-194e-4d23-b620-c9ac398df738,Tân Thành,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-thanh-3418,2024-10-02,tên,,patron,icath
+icath:thach-an-phu-thinh-xuan-loc,Thạch An,Phú Thịnh,e791c5bf-ba9f-44e7-b449-7f26efe2bb01,Thạch An,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thach-an-3420,2024-10-02,tên,,patron,icath
+icath:thien-an-phu-thinh-xuan-loc,Thiện An,Phú Thịnh,4ae74e21-44ec-470e-a8c4-ad71ce85ca8e,Thiện An,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-an-3421,2024-10-02,tên,,patron,icath
+icath:thinh-an-phu-thinh-xuan-loc,Thịnh An,Phú Thịnh,,,,,,không thấy,0 ứng viên,,icath
+icath:thuan-an-phu-thinh-xuan-loc,Thuận An,Phú Thịnh,2269a873-15e1-4cd4-b8f7-78bc968f4184,Thuận An,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-thuan-an-3423,2024-10-02,tên,,patron,icath
+icath:tra-co-phu-thinh-xuan-loc,Trà Cổ,Phú Thịnh,c148c64a-02d2-4169-97b1-f5c110baeb24,Trà Cổ,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-tra-co-3424,2024-10-02,tên,,patron,icath
+icath:vuon-ngo-phu-thinh-xuan-loc,Vườn Ngô,Phú Thịnh,8244c8ef-2d94-43a4-bf38-036247b5fe64,Vườn Ngô,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-vuon-ngo-3425,2024-10-02,tên,,patron,icath
+icath:xuan-an-phu-thinh-xuan-loc,Xuân An,Phú Thịnh,a7a1e4f5-4e0b-495f-8dfe-ccdfa3217073,Xuân An,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-an-3426,2024-10-02,tên,,patron,icath
+icath:xuan-thinh-phu-thinh-xuan-loc,Xuân Thịnh,Phú Thịnh,a4bfd420-a8f3-4541-8332-37550a1fa2cd,Xuân Thịnh,Phú Thịnh,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-thinh-3427,2024-10-02,tên,,patron,icath
+icath:bac-minh-phuoc-ly-xuan-loc,Bắc Minh,Phước Lý,e47139f9-2b06-4bb9-86c5-c1544e744bdf,Bắc Minh,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-bac-minh-3434,2024-10-02,tên,,patron,icath
+icath:bac-than-phuoc-ly-xuan-loc,Bắc Thần,Phước Lý,77c98264-6c3b-44a9-a866-5b5fea5d3c3e,Bắc Thần,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-bac-than-3435,2024-10-02,tên,,patron,icath
+icath:dai-dien-phuoc-ly-xuan-loc,Đại Điền,Phước Lý,f30537c5-604e-4d07-ace7-e3d7fed70d3d,Đại Điền,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-dai-dien-3436,2024-11-27,tên,,patron,icath
+icath:dan-vien-xito-thanh-mau-khiet-tam-phuoc-ly,Đan viện Thánh Mẫu Khiết Tâm Phước Lý,Phước Lý,,,,,,không thấy,0 ứng viên,,icath
+icath:ghbl-long-tho-phuoc-ly-xuan-loc,GHBL. Long Thọ,Phước Lý,4ae5e65a-a0e7-49fd-8726-8e63d627639c,Long Thọ,Phước Lý,https://giaophanxuanloc.net/chi-tiet/ghbl-long-tho-24797,2024-10-02,tên,,,
+icath:ghbl-my-phuoc-phuoc-ly-xuan-loc,GHBL. Mỹ Phước,Phước Lý,c294a7ee-7555-4613-b207-342a28be09c8,Mỹ Phước,Phước Lý,https://giaophanxuanloc.net/chi-tiet/ghbl-my-phuoc-24796,2024-10-02,tên,,,
+icath:my-hoi-phuoc-ly-xuan-loc,Mỹ Hội,Phước Lý,74932711-4940-4e04-881d-a5643c92fe60,Mỹ Hội,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-my-hoi-3437,2024-10-02,tên,,patron,icath
+icath:nghia-hiep-phuoc-ly-xuan-loc,Nghĩa Hiệp,Phước Lý,c2c88adc-fcb1-48db-a633-1848186dcf6a,Nghĩa Hiệp,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-nghia-hiep-3438,2024-10-02,tên,,patron,icath
+icath:nghia-my-phuoc-ly-xuan-loc,Nghĩa Mỹ,Phước Lý,c2c373a9-26b9-42fd-88c6-58f1b6b87afb,Nghĩa Mỹ,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-nghia-my-3439,2024-10-02,tên,,patron,icath
+icath:nghia-yen-phuoc-ly-xuan-loc,Nghĩa Yên,Phước Lý,29999282-a48d-41a0-aa27-995d8e85699a,Nghĩa Yên,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-nghia-yen-3440,2024-10-02,tên,,patron,icath
+icath:phuoc-khanh-phuoc-ly-xuan-loc,Phước Khánh,Phước Lý,f2b9506b-034b-4982-8b5b-a26753cee953,Phước Khánh,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuoc-khanh-3441,2024-10-02,tên,,patron,icath
+icath:phuoc-ly-phuoc-ly-xuan-loc,Phước Lý,Phước Lý,7c87e275-1009-49c6-ae17-15b797076182,Phước Lý,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuoc-ly-3447,2024-10-02,tên,,patron,icath
+icath:tan-tuong-phuoc-ly-xuan-loc,Tân Tường,Phước Lý,b359f570-c2ab-42a8-b7c8-e3176db4bd59,Tân Tường,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-tuong-3442,2024-10-02,tên,,patron,icath
+icath:thi-cau-phuoc-ly-xuan-loc,Thị Cầu,Phước Lý,c50375cc-bfa4-4d32-816f-8d686d322982,Thị Cầu,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-thi-cau-3443,2024-10-02,tên,,patron,icath
+icath:thiet-nham-phuoc-ly-xuan-loc,Thiết Nham,Phước Lý,2277362a-4e46-4caa-b5be-e06fb1094853,Thiết Nham,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-thiet-nham-3444,2024-10-02,tên,,patron,icath
+icath:vinh-phuoc-phuoc-ly-xuan-loc,Vĩnh Phước,Phước Lý,2de97b62-f695-4cfd-9533-27783a4491dc,Vĩnh Phước,Phước Lý,https://giaophanxuanloc.net/chi-tiet/giao-xu-vinh-phuoc-3446,2024-10-02,tên,,patron,icath
+icath:an-lam-phuong-lam-xuan-loc,An Lâm,Phương Lâm,fbd69336-1268-4adb-9b07-6f29af01a8b8,An Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-an-lam-3449,2024-10-02,tên,,patron,icath
+icath:bich-lam-phuong-lam-xuan-loc,Bích Lâm,Phương Lâm,2ea50b52-fdea-4d2a-8cfd-c67566f0f16d,Bích Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-bich-lam-3450,2024-10-02,tên,,patron,icath
+icath:binh-lam-phuong-lam-xuan-loc,Bình Lâm,Phương Lâm,e3985e85-4995-457c-a2d6-21e62bb1e800,Bình Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-lam-3451,2024-10-02,tên,,patron,icath
+icath:daklua-phuong-lam-xuan-loc,Đaklua,Phương Lâm,2e8ed1fa-659a-4b12-8a1a-f2af743a4189,Đắc Lua,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-dac-lua-3452,2024-10-02,tay,Đaklua = Đắc Lua,patron,icath
+icath:dong-hiep-phuong-lam-xuan-loc,Đồng Hiệp,Phương Lâm,e4d515d1-d5e6-45b4-96b5-370b71465ccd,Đồng Hiệp,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-dong-hiep-3453,2024-10-02,tên,,patron,icath
+icath:ghbl-bau-chim-phuong-lam-xuan-loc,GHBL. Bàu Chim,Phương Lâm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-bau-may-phuong-lam-xuan-loc,GHBL. Bàu Mây,Phương Lâm,05f2206c-cb24-46a8-a6e0-50d5ea596d51,Bàu Mây,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/ghbl-bau-may-10290,2024-10-02,tên,,,
+icath:ghbl-bui-lam-phuong-lam-xuan-loc,GHBL. Bùi Lâm,Phương Lâm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-dong-lam-phuong-lam-xuan-loc,GHBL. Đồng Lâm,Phương Lâm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-son-lam-phuong-lam-xuan-loc,GHBL. Sơn Lâm,Phương Lâm,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-tan-lam-phuong-lam-xuan-loc,GHBL. Tân Lâm,Phương Lâm,06f2e4a0-03c3-451c-ac5c-eb96cdfa9047,Tân Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/ghbl-tan-lam-10293,2024-10-02,tên,,,
+icath:giang-lam-phuong-lam-xuan-loc,Giang Lâm,Phương Lâm,80e9a6e6-29ec-4174-b11e-85b5c03599ba,Giang Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-giang-lam-3454,2024-10-02,tên,,patron,icath
+icath:hoa-lam-phuong-lam-xuan-loc,Hòa Lâm,Phương Lâm,c9e178b6-9c53-4307-9051-baaaecb5a264,Hòa Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-hoa-lam-10292,2024-10-02,tên,,,icath
+icath:kim-lam-phuong-lam-xuan-loc,Kim Lâm,Phương Lâm,09c21c28-6cbe-4226-98f8-fe2f67263cc6,Kim Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-kim-lam-3455,2024-10-02,tên,,,icath
+icath:mai-lam-phuong-lam-xuan-loc,Mai Lâm,Phương Lâm,2f8d0bf1-ab92-4809-93c7-cf3afe3ecbc0,Mai Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-mai-lam-10291,2024-10-02,tên,,patron,icath
+icath:ngoc-lam-phuong-lam-xuan-loc,Ngọc Lâm,Phương Lâm,1753024e-5cf6-4bf8-af48-fe98d39519a6,Ngọc Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-ngoc-lam-3456,2024-10-02,tên,,patron,icath
+icath:phu-lam-phuong-lam-xuan-loc,Phú Lâm,Phương Lâm,ee4da7a6-584f-40dd-9e53-6d0a9af7beae,Phú Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-lam-3457,2024-10-02,tên,,patron,icath
+icath:phuong-lam-phuong-lam-xuan-loc,Phương Lâm,Phương Lâm,a5f77345-73cb-4404-a7d8-2cd06d4d3d87,Phương Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-phuong-lam-3458,2024-10-02,tên,,patron,icath
+icath:quang-lam-phuong-lam-xuan-loc,Quang Lâm,Phương Lâm,eef2f975-0e6a-4162-b9f8-5b1ab842dfae,Quang Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-quang-lam-3460,2024-10-02,tên,,patron,icath
+icath:ta-lai-phuong-lam-xuan-loc,Tà Lài,Phương Lâm,8a516729-9d61-4000-ace0-2084d3938218,Tà Lài,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-ta-lai-3462,2024-10-02,tên,,patron,icath
+icath:thach-lam-phuong-lam-xuan-loc,Thạch Lâm,Phương Lâm,21240b83-6529-4965-b8c7-43218f13c0b9,Thạch Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-thach-lam-3461,2024-10-02,tên,,patron,icath
+icath:tho-lam-phuong-lam-xuan-loc,Thọ Lâm,Phương Lâm,99ee9c0b-aece-47b4-a04b-c28b17701328,Thọ Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-tho-lam-3463,2024-10-02,tên,,patron,icath
+icath:tien-lam-phuong-lam-xuan-loc,Tiên Lâm,Phương Lâm,7326310d-c33f-4e1c-89ba-9b6d9d49a8bf,Tiên Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-tien-lam-3468,2024-10-02,tên,,,icath
+icath:tinh-lam-phuong-lam-xuan-loc,Tịnh Lâm,Phương Lâm,0e6449fc-7f1c-4dce-bf15-6c640ef41363,Tịnh Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-tinh-lam-3466,2024-10-02,tên,,patron,icath
+icath:truc-lam-phuong-lam-xuan-loc,Trúc Lâm,Phương Lâm,82a58b39-a4c4-4f6c-8d98-cf511ec73e1c,Trúc Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-truc-lam-3464,2024-10-02,tên,,patron mass,gpxl
+icath:van-lam-phuong-lam-xuan-loc,Văn Lâm,Phương Lâm,217d703d-2bd5-48d7-9614-6ee41dc1e7ea,Văn Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-van-lam-3465,2024-10-02,tên,,patron,icath
+icath:vinh-lam-phuong-lam-xuan-loc,Vinh Lâm,Phương Lâm,f27ce18f-58e1-4d25-9915-a9894dc01893,Vinh Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/ghbl-vinh-lam-10294,2024-10-02,tên,,,icath
+icath:xuan-lam-phuong-lam-xuan-loc,Xuân Lâm,Phương Lâm,f4a1cb7c-d7ea-4bed-8625-8e5e268144a6,Xuân Lâm,Phương Lâm,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-lam-3467,2024-10-02,tên,,patron,icath
+icath:binh-an-tan-mai-xuan-loc,Bình An,Tân Mai,996d7de4-7d9b-4381-ab53-ca5c70f542cd,Bình An,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-binh-an-3475,2024-10-02,tên,,patron,icath
+icath:bui-duc-tan-mai-xuan-loc,Bùi Đức,Tân Mai,3e8a15b5-54c0-4e3a-a674-368a009846c7,Bùi Đức,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-duc-3476,2024-10-02,tên,,patron,icath
+icath:bui-hiep-tan-mai-xuan-loc,Bùi Hiệp,Tân Mai,232ad931-2a29-47bb-a946-8aecd5271d86,Bùi Hiệp,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-hiep-3477,2024-10-02,tên,,patron,icath
+icath:bui-hung-tan-mai-xuan-loc,Bùi Hưng,Tân Mai,969587fa-f40f-4d7b-89a8-e0894004f42b,Bùi Hưng,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-hung-3478,2024-10-02,tên,,patron,icath
+icath:bui-thai-tan-mai-xuan-loc,Bùi Thái,Tân Mai,bffcd2c3-e230-4d3a-8c30-bcdf7da6c82c,Bùi Thái,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-thai-3479,2024-10-02,tên,,patron,icath
+icath:bui-thuong-tan-mai-xuan-loc,Bùi Thượng,Tân Mai,2a2295fa-9c7c-4d40-a559-73f0a26380de,Bùi Thượng,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-thuong-3480,2024-10-02,tên,,patron,icath
+icath:bui-vinh-tan-mai-xuan-loc,Bùi Vĩnh,Tân Mai,59eb8444-0710-4604-8902-77d687358635,Bùi Vĩnh,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-bui-vinh-3481,2024-10-02,tên,,patron,icath
+icath:da-minh-tan-mai-xuan-loc,Đa Minh,Tân Mai,eee8d553-a505-497a-92ea-3925faca8267,Đa Minh,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-da-minh-3482,2024-10-02,tên,,patron,icath
+icath:ghbl-suoi-linh-tan-mai-xuan-loc,GHBL. Suối Linh,Tân Mai,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-xuan-phan-tan-mai-xuan-loc,GHBL. Xuân Phan,Tân Mai,,,,,,không thấy,0 ứng viên,,
+icath:gia-vien-tan-mai-xuan-loc,Gia Viên,Tân Mai,7bef2fb7-54f7-4678-9dbe-cee481acb466,Gia Viên,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-vien-3483,2024-10-02,tên,,patron,icath
+icath:long-binh-tan-mai-xuan-loc,Long Bình,Tân Mai,8c217c62-e9c4-496b-91dc-5e30f98b6a8a,Long Bình,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-long-binh-3487,2024-10-02,tên,,,icath
+icath:micae-tan-mai-xuan-loc,Micae,Tân Mai,1f8f5f1f-3bba-47d5-b557-d2d15fcc3545,Micae,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-micae-3486,2024-10-02,tên,,patron,icath
+icath:phanxico-tan-mai-xuan-loc,Phanxicô,Tân Mai,9e4f7553-bacd-4439-bec3-594ba93e2ffe,Phanxicô,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-ho-biet-lap-phanxico-3492,2024-10-02,tên,,patron,icath
+icath:tan-loc-tan-mai-xuan-loc,Tân Lộc,Tân Mai,fbd8fd1c-d532-479c-91d2-7ffc6efc078b,Tân Lộc,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-loc-3488,2024-10-02,tên,,patron,icath
+icath:tan-mai-tan-mai-xuan-loc,Tân Mai,Tân Mai,198425b8-192f-44bc-92f7-53914f876eea,Tân Mai,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-tan-mai-3489,2024-10-02,tên,,patron,icath
+icath:thanh-giuse-tan-mai-xuan-loc,Thánh Giuse,Tân Mai,dff34c90-fb81-42e2-b7bb-fb9a8cc9e861,Thánh Giuse,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-giuse-3484,2024-10-02,tên,,patron,icath
+icath:thien-trieu-tan-mai-xuan-loc,Thiên Triều,Tân Mai,0f11e334-84e8-4a3c-9587-9c77e9ee14a6,Thiên Triều,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-thien-trieu-3490,2024-10-02,tên,,patron,icath
+icath:trinh-vuong-tan-mai-xuan-loc,Trinh Vương,Tân Mai,ef240138-658d-4d12-97f0-566022426cdc,Trinh Vương,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-trinh-vuong-3491,2024-10-02,tên,,patron,icath
+icath:xuan-hoa-tan-mai-xuan-loc,Xuân Hòa,Tân Mai,6573a3e0-cc57-446e-bad6-52e1ca8ba35b,Xuân Hòa,Tân Mai,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-hoa-3485,2024-10-02,tên,,patron,icath
+icath:dankar-tuc-trung-xuan-loc,ĐanKar,Túc Trưng,6869d9f0-2e2d-4757-9c54-5f8d79cf1999,Dankar,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-dankar-3493,2024-10-02,tên,,patron,icath
+icath:dinh-quan-tuc-trung-xuan-loc,Định Quán,Túc Trưng,cc2c86b9-f823-4b2d-9a9b-6db92e8b1416,Định Quán,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-dinh-quan-3494,2024-10-02,tên,,patron,icath
+icath:duc-thang-tuc-trung-xuan-loc,Đức Thắng,Túc Trưng,2322fa67-6e21-4cfb-a2f8-4c88a53b0d40,Đức Thắng,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-duc-thang-3496,2024-10-02,tên,,patron,icath
+icath:ghbl-an-nho-tuc-trung-xuan-loc,GHBL. An Nho,Túc Trưng,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-la-binh-tuc-trung-xuan-loc,GHBL. La Bình,Túc Trưng,,,,,,không thấy,0 ứng viên,,
+icath:ghbl-xuan-minh-tuc-trung-xuan-loc,GHBL. Xuân Minh,Túc Trưng,ef4c7c29-80ea-42c2-b9e3-93ebff017790,Xuân Minh,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/ghbl-xuan-minh-24802,2024-10-02,tên,,,
+icath:ghbl-xuan-trung-tuc-trung-xuan-loc,GHBL. Xuân Trung,Túc Trưng,6a7dcb20-c319-4cd4-b534-d18690302e64,Xuân Trung,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-trung-3510,2024-10-02,tên,,patron mass,gpxl
+icath:gia-canh-tuc-trung-xuan-loc,Gia Canh,Túc Trưng,8654140d-a84b-4f27-b29b-5ed8da65b043,Gia Canh,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-gia-canh-3497,2024-10-02,tên,,patron,icath
+icath:ghbl-vinh-son-tuc-trung-xuan-loc,Thánh Vinh Sơn,Túc Trưng,47d8ada0-cd89-40e3-a06c-1d6b733bdcd8,Vinhsơn,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/ghbl-vinhson-24801,2024-10-02,tay,"GHBL Vinhsơn, hạt Túc Trưng",patron,icath
+icath:xuan-phu-tuc-trung-xuan-loc,Xuân Phú,Túc Trưng,3258fbf8-0b3a-4e1d-85ae-5c2e6abc736a,Xuân Phú,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-phu-3503,2024-10-02,tên,,patron,icath
+icath:hiep-nhat-tuc-trung-xuan-loc,Hiệp Nhất,Túc Trưng,56680a2f-9cb9-40c5-8b7e-27ff30a6973f,Hiệp Nhất,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-hiep-nhat-3498,2024-10-02,tên,,patron,icath
+icath:la-nga-tuc-trung-xuan-loc,La Ngà,Túc Trưng,f1d1952f-2eab-4b4d-8cb0-8286594a9262,La Ngà,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-la-nga-3499,2024-10-02,tên,,patron,icath
+icath:na-goa-tuc-trung-xuan-loc,Na Goa,Túc Trưng,ef02ba0e-3a38-4d68-b7ce-768f34982b1e,Nagoa,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-nagoa-3500,2024-10-02,tên,,patron,icath
+icath:ngoc-thanh-tuc-trung-xuan-loc,Ngọc Thanh,Túc Trưng,75ea0a99-928c-4551-aed6-353894626d8f,Ngọc Thanh,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-ngoc-thanh-3501,2024-10-02,tên,,patron,icath
+icath:phu-dong-chua-cuu-the-tuc-trung-xuan-loc,Phú Dòng - Chúa Cứu Thế,Túc Trưng,f6477fbc-bcee-44a4-94f8-45b3dd066754,Phú Dòng,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-dong-3505,2024-10-02,tên,,patron,icath
+icath:phu-hoa-tuc-trung-xuan-loc,Phú Hòa,Túc Trưng,dd9880a3-6ed5-48a9-acdb-478cb09c104e,Phú hoà,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-hoa-3506,2024-10-02,tên,,patron,icath
+icath:phu-thien-tuc-trung-xuan-loc,Phú Thiện,Túc Trưng,f210ad84-d8b5-4442-b60d-4cfdca997e0e,Phú Thiện,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-phu-thien-3507,2024-10-02,tên,,patron,icath
+icath:suoi-nho-tuc-trung-xuan-loc,Suối Nho,Túc Trưng,60111e8e-bb24-4e9c-9646-2732e29d5931,Suối Nho,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-suoi-nho-3508,2024-10-02,tên,,patron,icath
+icath:tam-phu-tuc-trung-xuan-loc,Tam Phú,Túc Trưng,5fcfc22d-d925-4e3d-9521-58a5dd3adc3b,Tam Phú,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-tam-phu-3509,2024-10-02,tên,,patron,icath
+icath:thanh-mau-tuc-trung-xuan-loc,Thánh Mẫu,Túc Trưng,a5a68e93-7908-419c-90b4-aee5b979f05d,Thánh Mẫu,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-thanh-mau-3511,2024-10-02,tên,,patron,icath
+icath:thong-nhat-tuc-trung-xuan-loc,Thống Nhất,Túc Trưng,3b9e139e-2791-48fe-a84d-3e898c94d3cf,Thống Nhất,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-thong-nhat-3512,2024-10-02,tên,,patron,icath
+icath:tuc-trung-tuc-trung-xuan-loc,Túc Trưng,Túc Trưng,69f8fb1a-4853-47fa-a758-0543d8ad94cc,Túc Trưng,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-tuc-trung-3513,2024-10-02,tên,,patron,icath
+icath:vinh-an-tuc-trung-xuan-loc,Vĩnh An,Túc Trưng,43c11725-c8d4-4500-9443-2596b5949c1a,Vĩnh An,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-vinh-an-3514,2024-10-02,tên,,patron,icath
+icath:xuan-dung-tuc-trung-xuan-loc,Xuân Dưng,Túc Trưng,1059161b-ca47-4066-b3c2-31237e3576a8,Xuân Dưng,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-dung-3502,2024-10-02,tên,,patron,icath
+icath:xuan-hoa-tuc-trung-xuan-loc,Xuân hoa,Túc Trưng,0cb99a3d-3b4d-4fb0-8726-b625d9bb1053,Xuân Hoa,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-hoa-3495,2024-10-02,tên,,patron,icath
+icath:xuan-kien-tuc-trung-xuan-loc,Xuân Kiên,Túc Trưng,e24d0cdd-01e1-4b48-8774-8e7af93f83b2,Xuân Kiên,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-kien-3515,2024-10-02,tên,,patron,icath
+icath:xuan-son-tuc-trung-xuan-loc,Xuân Sơn,Túc Trưng,bb42039c-3b87-46b9-ba76-568c587f852b,Xuân Sơn,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-son-3516,2024-10-02,tên,,patron,icath
+icath:xuan-thanh-tuc-trung-xuan-loc,Xuân Thanh,Túc Trưng,87f91e40-c567-4b31-bd63-b7813d6f5f24,Xuân Thanh,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-thanh-3504,2024-10-02,tên,,,
+icath:xuan-truong-tuc-trung-xuan-loc,Xuân Trường,Túc Trưng,88824fd1-7e48-482f-9770-4ec7fd2200b1,Xuân Trường,Túc Trưng,https://giaophanxuanloc.net/chi-tiet/giao-xu-xuan-truong-3517,2024-10-02,tên,,patron,icath
+icath:cong-doan-bac-ai-phu-dong,Cộng Đoàn Bác Ái Phú Dòng,,,,,,,không thấy,0 ứng viên,,
+icath:dong-da-minh-duc-me-rat-thanh-man-coi-monteils-tinh-dong-viet-nam,Dòng Đa Minh Đức Mẹ Rất Thánh Mân Côi Monteils - Tỉnh Dòng Việt Nam,,,,,,,không thấy,0 ứng viên,,
+icath:dong-nu-ty-chua-giesu-linh-muc,Dòng Nữ Tỳ Chúa Giêsu Linh Mục,,,,,,,không thấy,0 ứng viên,,
+icath:dong-nu-ty-thanh-the-viet-nam,Dòng Nữ Tỳ Thánh Thể Việt Nam,,,,,,,không thấy,0 ứng viên,,
+icath:dai-chung-vien-thanh-giuse-xuan-loc,Đại Chủng Viện Thánh Giuse Xuân Lộc,,,,,,,không thấy,0 ứng viên,,
+icath:dan-vien-bien-duc-thien-binh,Đan Viện Biển Đức Thiên Bình,,,,,,,không thấy,0 ứng viên,,
+icath:tu-vien-cat-minh-xuan-loc,Đan viện Cát Minh Xuân Lộc,,,,,,,không thấy,0 ứng viên,,
+icath:dan-vien-duc-maria-thanh-linh-nu-da-minh-chiem-niem,Đan viện Đức Maria Thánh Linh (nữ Đa Minh chiêm niệm),,,,,,,không thấy,0 ứng viên,,
+icath:hoi-dong-da-minh-man-coi-du-tinh-duc-me-la-vang,Hội Dòng Đa Minh Mân Côi - Dự Tỉnh Đức Mẹ La Vang,,,,,,,không thấy,0 ứng viên,,
+icath:hoi-dong-men-thanh-gia-xuan-loc,Hội dòng Mến Thánh Giá Xuân Lộc,,,,,,,không thấy,0 ứng viên,,
+icath:hoi-dong-nu-da-minh-thanh-catarina-xiena-tam-hiep,"Hội Dòng Nữ Đa Minh Thánh Catarina Xiêna, Tam Hiệp",,,,,,,không thấy,0 ứng viên,,
+icath:hoi-dong-nu-da-minh-thanh-catarina-xiena-thanh-tam,"Hội Dòng Nữ Đa Minh Thánh Catarina Xiêna, Thánh Tâm",,,,,,,không thấy,0 ứng viên,,
+icath:toa-giam-muc-xuan-loc,Tòa Giám Mục Xuân Lộc,,,,,,,không thấy,0 ứng viên,,

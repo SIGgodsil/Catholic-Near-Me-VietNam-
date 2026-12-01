@@ -1,0 +1,30 @@
+﻿"THỐNG KÊ DỮ LIỆU CÒN THIẾU – ĐỊA CHỈ, TỌA ĐỘ, NGÀY & GIỜ LỄ",,,,,,,,,
+Nguồn: sheet gpmytho_churches_enriched (dòng 2–897). 'Dòng số' = số dòng trên sheet nguồn.,,,,,,,,,
+,,,,,,,,,
+Trường dữ liệu,Cột nguồn,Số dòng thiếu,Số nhà thờ bị thiếu,,,,,,
+Địa chỉ,D,0,0,,,,,,
+Tọa độ (vĩ độ / kinh độ),"G, H",0,0,,,,,,
+Ngày lễ (day_of_week),I,18,18,,,,,,
+Giờ lễ (mass_time),J,18,18,,,,,,
+Tổng số nhà thờ trong dữ liệu,,106,,,,,,,
+,,,,,,,,,
+CHI TIẾT CÁC DÒNG THIẾU DỮ LIỆU,,,,,,,,,
+STT,Dòng số,Mã nhà thờ,Tên nhà thờ,Giáo hạt,Địa chỉ,Tọa độ,Ngày lễ,Giờ lễ,Link tra giờ lễ
+1,111,gpmt:giao-xu-hoa-dinh,Nhà thờ Hoà Định,Mỹ Tho,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-hoa-dinh-hinh-thanh-va-phat-trien
+2,112,gpmt:giao-xu-hoa-binh,Nhà thờ Hoà Bình,Mỹ Tho,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/qua-trinh-hinh-thanh-va-phat-trien-gx-hoa-binh
+3,137,gpmt:giao-xu-thoi-son,Nhà thờ Thới Sơn,Mỹ Tho,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/giao-xu-thoi-son
+4,138,gpmt:giao-xu-thanh-giuse---go-cong,Nhà thờ Thánh Giuse - Gò Công,Mỹ Tho,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/giao-xu-thanh-giuse---go-cong
+5,274,gpmt:giao-xu-ca-rang,Nhà thờ Cả Ràng,Tân An,Có,Có,Thiếu,Thiếu,0
+6,275,gpmt:giao-xu-dong-hoa,Nhà thờ Đông Hoà,Tân An,Có,Có,Thiếu,Thiếu,0
+7,276,gpmt:giao-xu-than-can,Nhà thờ Thận Cần,Tân An,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-than-can-hinh-thanh-va-phat-trien
+8,277,gpmt:giao-xu-xoai-mut,Nhà thờ Xoài Mút,Cái Bè,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-xoai-mut-hinh-thanh-va-phat-trien
+9,278,gpmt:giao-xu-vinh-huu,Nhà thờ Vĩnh Hựu,Cái Bè,Có,Có,Thiếu,Thiếu,0
+10,485,gpmt:giao-xu-my-loi,Nhà thờ Mỹ Lợi,Cái Bè,Có,Có,Thiếu,Thiếu,0
+11,486,gpmt:giao-xu-tram-mu,Nhà thờ Tràm Mù,Cái Bè,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/qua-trinh-hinh-thanh-va-phat-trien-gx-tram-mu
+12,664,gpmt:giao-xu-duc-hue,Nhà thờ Đức Huệ,Đức Hòa,Có,Có,Thiếu,Thiếu,0
+13,665,gpmt:giao-xu-giong-vay-oc,Nhà thờ Giồng Vảy Ốc,Đức Hòa,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-giong-vay-oc-hinh-thanh-va-phat-trien
+14,673,gpmt:giao-xu-thien-phuoc,Nhà thờ Thiên Phước,Cao Lãnh,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-thien-phuoc-hinh-thanh-va-phat-trien
+15,682,gpmt:giao-xu-tan-an-pcao-lanh,Nhà thờ Tân An (P.Cao Lãnh),Cao Lãnh,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-tan-an-p-tan-an--hinh-thanh-va-phat-trien
+16,774,gpmt:giao-xu-tan-thuan-dong,Nhà thờ Tân Thuận Đông,Cao Lãnh,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-tan-thuan-dong-hinh-thanh-va-phat-trien
+17,775,gpmt:giao-xu-thanh-tam-xa-tram-chim,Nhà thờ Thánh Tâm (Xã Tràm Chim),Cao Lãnh,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-thanh-tam-xa-tram-chim-hinh-thanh-va-phat-trien
+18,801,gpmt:giao-xu-thanh-anre,Nhà thờ Thánh Anrê,Cù Lao Tây,Có,Có,Thiếu,Thiếu,https://giaophanmytho.net/chi-tiet/gx-thanh-anre-hinh-thanh-va-phat-trien

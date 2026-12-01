@@ -16,6 +16,13 @@
 //   node scripts/gpm/gmaps_coords.mjs --profile <GPM_PROFILE_ID>             # mở profile GPM Login qua API cục bộ
 //   node scripts/gpm/gmaps_coords.mjs --write-only                           # chỉ ghi lại CSV từ cache
 //
+// Chế độ --query-mode name (dùng cho data/interim/missing_coords_all.csv, xem scripts/gmaps_missing_coords.py):
+//   chỉ tìm đúng display_name. Nếu CSV có cột ref_lat, ref_lng, ref_radius_km (tâm + bán kính giáo hạt) thì
+//   bản đồ mở quanh tâm đó để Google ưu tiên kết quả gần, và chỉ nhận kết quả khi tên khớp VÀ marker nằm trong
+//   bán kính (ngoài vùng -> gmaps_status can_kiem_tra, ghi chú ngoai_vung_<km>km, không điền tọa độ).
+//   node scripts/gpm/gmaps_coords.mjs --profile <GPM_PROFILE_ID> --query-mode name \
+//        --csv data/interim/missing_coords_all.csv --cache data/interim/missing_coords_all_gmaps_cache.json
+//
 // Kết quả từng nhà thờ được lưu ngay vào data/interim/gmaps_coords_cache.json (dừng giữa chừng không mất).
 // Cuối cùng ghi latitude, longitude + các cột gmaps_* vào chính file CSV (có bản sao .bak trước lần ghi đầu).
 // Lưu ý: điều khoản Google Maps không cho phép thu thập dữ liệu tự động; dùng ít, chậm, và tự chịu trách nhiệm.
@@ -26,7 +33,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
   haversineM, locationMatches, nameMatches, norm, parseAddress, parseCameraFromUrl, parseCoordText, parseCsv,
-  parsePinFromUrl, pixelOffset, toCsv,
+  parsePinFromUrl, parseRef, pixelOffset, refCheck, searchUrl, toCsv,
 } from "./lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -41,6 +48,8 @@ const { values: args } = parseArgs({
     only: { type: "string" },
     retry: { type: "boolean", default: false }, // chạy lại cả những nhà thờ trước đó chưa khớp / lỗi
     "write-only": { type: "boolean", default: false },
+    // full: thử "<tên>, <đường>" -> "<tên>, <quận/phường>" -> "<tên>"; name: chỉ tìm đúng display_name
+    "query-mode": { type: "string", default: "full" },
     "min-delay": { type: "string", default: "4" },
     "max-delay": { type: "string", default: "9" },
   },
@@ -121,16 +130,26 @@ async function placeInfo(page) {
   return { url: page.url(), pin: parsePinFromUrl(page.url()), name, address };
 }
 
+/**
+ * Vị trí có khớp không. Có vùng tham chiếu (tâm + bán kính giáo hạt): marker phải nằm trong vùng,
+ * và nằm trong vùng là đủ (nhiều nhà thờ không có địa chỉ). Không có vùng: so địa chỉ như cũ.
+ */
+function locationOk(church, pin, addressText) {
+  const rc = refCheck(church.ref, pin);
+  if (rc) return { loc: rc.inside, refNote: rc.inside ? "" : `ngoai_vung_${rc.km}km` };
+  return { loc: locationMatches(church.parts, addressText), refNote: "" };
+}
+
 function judge(church, place) {
   const nameOk = nameMatches(church.display_name, place.name);
-  const loc = locationMatches(church.parts, place.address);
+  const { loc, refNote } = locationOk(church, place.pin, place.address);
   const match = nameOk && loc ? "khop" : nameOk ? "chi_ten" : loc ? "chi_dia_chi" : "khong_khop";
-  return { ...place, match, loc };
+  return { ...place, match, loc, refNote };
 }
 
 /** Một lần tìm. Trả về địa điểm tốt nhất của lần tìm này, hoặc {missing: "not_found"|"timeout"}. */
 async function runQuery(page, church, query) {
-  await page.goto(`https://www.google.com/maps/search/${encodeURIComponent(query)}?hl=vi`, { waitUntil: "domcontentloaded", timeout: 45000 });
+  await page.goto(searchUrl(query, church.ref), { waitUntil: "domcontentloaded", timeout: 45000 });
   guardBlocked(page.url());
 
   const state = await waitFor(async () => {
@@ -155,7 +174,7 @@ async function runQuery(page, church, query) {
     );
     const scored = cards.map((c, i) => {
       const nameOk = nameMatches(church.display_name, c.name);
-      const loc = locationMatches(church.parts, c.text);
+      const { loc } = locationOk(church, parsePinFromUrl(c.href), c.text); // href thẻ kết quả có !3d..!4d..
       return { ...c, i, score: (nameOk ? 1 : 0) + (loc ? 2 : 0) };
     });
     scored.sort((a, b) => b.score - a.score || a.i - b.i);
@@ -246,6 +265,7 @@ async function rightClickMarker(page, pin) {
 function queriesFor(church) {
   const { streetPart, street, district, ward } = church.parts;
   const name = church.display_name;
+  if (args["query-mode"] === "name") return [name];
   const qs = [];
   if (street && norm(street).length >= 3) qs.push(`${name}, ${streetPart}`);
   if (district || ward) qs.push(`${name}, ${district || ward}`);
@@ -276,7 +296,7 @@ async function geocodeChurch(page, church) {
     gmaps_pin: `${best.pin.lat}, ${best.pin.lng}`,
     gmaps_rightclick: "",
     gmaps_drift_m: "",
-    gmaps_note: best.note ?? "",
+    gmaps_note: [best.note, best.refNote].filter(Boolean).join(";"),
   };
   if (best.match !== "khop") return { ...out, gmaps_status: "can_kiem_tra" }; // không điền lat/lng khi chưa chắc
 
@@ -327,10 +347,14 @@ function writeCsv(header, records, cache) {
 async function main() {
   const { header, records } = parseCsv(readFileSync(args.csv, "utf8"));
 
+  // cột địa chỉ mang tiền tố theo nguồn: tgpsg_, gpmt_, icath_ ...
+  const addrCol = header.find((c) => /_parish_address$/.test(c)) ?? "tgpsg_parish_address";
   const churches = new Map(); // church_id -> {church_id, display_name, address, parts}
   for (const r of records) {
     if (r.church_id && !churches.has(r.church_id)) {
-      churches.set(r.church_id, { church_id: r.church_id, display_name: r.display_name, parts: parseAddress(r.tgpsg_parish_address) });
+      churches.set(r.church_id, {
+        church_id: r.church_id, display_name: r.display_name, parts: parseAddress(r[addrCol]), ref: parseRef(r),
+      });
     }
   }
 

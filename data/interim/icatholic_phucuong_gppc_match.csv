@@ -1,0 +1,131 @@
+﻿church_id,icath_name,icath_deanery,gppc_id,gppc_name,gppc_deanery,gppc_url,match,note,filled,mass_source
+icath:an-tay-phu-cuong,An Tây,Bến Cát,516d9cf8-deb1-45fc-8c33-d83d9a3778a7,An Tây,Bến Cát,https://giaophanphucuong.org/nha-tho/516d9cf8-deb1-45fc-8c33-d83d9a3778a7,tên,,icath_parish_address latlng,
+icath:ben-cat-ben-cat-phu-cuong,Bến Cát,Bến Cát,edd8d59e-7e77-4bdd-a559-8991474189c9,Bến Cát,Bến Cát,https://giaophanphucuong.org/nha-tho/edd8d59e-7e77-4bdd-a559-8991474189c9,tên,,phone,icath
+icath:cay-truong-ben-cat-phu-cuong,Cây Trường,Bến Cát,5db57d68-55f8-461c-8d03-ff30eececf89,Cây Trường,Bến Cát,https://giaophanphucuong.org/nha-tho/5db57d68-55f8-461c-8d03-ff30eececf89,tên,,phone,icath
+icath:dau-tieng-ben-cat-phu-cuong,Dầu Tiếng,Bến Cát,036c751b-a7fb-4a5d-8eda-19eee7ebe156,Dầu Tiếng,Bến Cát,https://giaophanphucuong.org/nha-tho/036c751b-a7fb-4a5d-8eda-19eee7ebe156,tên,,phone,icath
+icath:hung-hoa-ben-cat-phu-cuong,Hưng Hòa,Bến Cát,51c65d17-4488-49b6-8be1-cba9c64cf9e0,Hưng Hòa,Bến Cát,https://giaophanphucuong.org/nha-tho/51c65d17-4488-49b6-8be1-cba9c64cf9e0,tên,,phone,icath
+icath:lai-khe-ben-cat-phu-cuong,Lai Khê,Bến Cát,c79ee9e0-a04e-462e-86c7-50009ba9e0dc,Lai Khê,Bến Cát,https://giaophanphucuong.org/nha-tho/c79ee9e0-a04e-462e-86c7-50009ba9e0dc,tên,,phone,icath
+icath:lai-uyen-ben-cat-phu-cuong,Lai Uyên,Bến Cát,2ff60088-dd82-4eea-a0c9-b1bdfcddec7f,Lai Uyên,Bến Cát,https://giaophanphucuong.org/nha-tho/2ff60088-dd82-4eea-a0c9-b1bdfcddec7f,tên,,phone,icath
+icath:minh-thanh-ben-cat-phu-cuong,Minh Thạnh,Bến Cát,c4b3ee38-04b5-42e2-8cb2-d6591b40911f,Minh Thạnh,Bến Cát,https://giaophanphucuong.org/nha-tho/c4b3ee38-04b5-42e2-8cb2-d6591b40911f,tên,,phone,icath
+icath:rach-kien-ben-cat-phu-cuong,Rạch Kiến,Bến Cát,a42bf722-7ffc-4b93-94f2-2f4c6306928b,Rạch Kiến,Bến Cát,https://giaophanphucuong.org/nha-tho/a42bf722-7ffc-4b93-94f2-2f4c6306928b,tên,,phone,icath
+icath:thi-tinh-ben-cat-phu-cuong,Thị Tính (Long Hòa),Bến Cát,a63b105f-8624-4061-92a3-fe039cdf27c9,Long Hòa,Bến Cát,https://giaophanphucuong.org/nha-tho/a63b105f-8624-4061-92a3-fe039cdf27c9,tên,,phone,icath
+icath:thoi-hoa-ben-cat-phu-cuong,Thới Hòa,Bến Cát,582948e1-937f-4b11-b9a2-259a08603194,Thới Hòa,Bến Cát,https://giaophanphucuong.org/nha-tho/582948e1-937f-4b11-b9a2-259a08603194,tên,,phone,icath
+icath:an-khuong-binh-long-phu-cuong,An Khương,Bình Long,5c03fcc6-0ebc-4703-b03f-c626efc8a757,An Khương,Bình Long,https://giaophanphucuong.org/nha-tho/5c03fcc6-0ebc-4703-b03f-c626efc8a757,tên,,phone,icath
+icath:binh-long-binh-long-phu-cuong,Bình Long,Bình Long,18f0b21e-9e2f-494a-908c-972ef6108d6b,Bình Long,Bình Long,https://giaophanphucuong.org/nha-tho/18f0b21e-9e2f-494a-908c-972ef6108d6b,tên,,phone,icath
+icath:chon-thanh-binh-long-phu-cuong,Chơn Thành,Bình Long,0fef85ce-b7b4-4d49-aa83-2dac46ee82fb,Chơn Thành,Bình Long,https://giaophanphucuong.org/nha-tho/0fef85ce-b7b4-4d49-aa83-2dac46ee82fb,tên,,phone,icath
+icath:loc-hiep-binh-long-phu-cuong,Lộc Hiệp,Bình Long,76c51a56-534d-4a67-a619-d40755089add,Lộc Hiệp,Bình Long,https://giaophanphucuong.org/nha-tho/76c51a56-534d-4a67-a619-d40755089add,tên,,phone,icath
+icath:loc-ninh-binh-long-phu-cuong,Lộc Ninh,Bình Long,93074ca0-6b42-45f4-98e2-f78f0bd7b377,Lộc Ninh,Bình Long,https://giaophanphucuong.org/nha-tho/93074ca0-6b42-45f4-98e2-f78f0bd7b377,tên,,phone,icath
+icath:loc-quang-binh-long-phu-cuong,Lộc Quang,Bình Long,4a78192e-ea9d-4f47-a47e-88f3d847191f,Lộc Quang,Bình Long,https://giaophanphucuong.org/nha-tho/4a78192e-ea9d-4f47-a47e-88f3d847191f,tên,,phone,icath
+icath:loc-tan-binh-long-phu-cuong,Lộc Tấn,Bình Long,ab6859b2-8901-4b9e-a6b7-37b81de5e24c,Lộc Tấn,Bình Long,https://giaophanphucuong.org/nha-tho/ab6859b2-8901-4b9e-a6b7-37b81de5e24c,tên,,phone,icath
+icath:loc-thanh-binh-long-phu-cuong,Lộc Thạnh,Bình Long,b18269ff-8711-4dff-92e5-a5dbd8a6b191,Lộc Thạnh,Bình Long,https://giaophanphucuong.org/nha-tho/b18269ff-8711-4dff-92e5-a5dbd8a6b191,tên,,,icath
+icath:loc-thien-binh-long-phu-cuong,Lộc Thiện,Bình Long,985ee4a5-d01c-4997-b977-afd37d5743cc,Lộc Thiện,Bình Long,https://giaophanphucuong.org/nha-tho/985ee4a5-d01c-4997-b977-afd37d5743cc,tên,,,icath
+icath:minh-duc-binh-long-phu-cuong,Minh Đức,Bình Long,9027dc77-78cb-40b4-b87d-6db790bf6df2,Minh Đức,Bình Long,https://giaophanphucuong.org/nha-tho/9027dc77-78cb-40b4-b87d-6db790bf6df2,tên,,,icath
+icath:minh-hung-binh-long-phu-cuong,Minh Hưng,Bình Long,13b43a66-5659-41de-8183-645fc99745ff,Minh Hưng,Bình Long,https://giaophanphucuong.org/nha-tho/13b43a66-5659-41de-8183-645fc99745ff,tên,,phone,icath
+icath:minh-lap-binh-long-phu-cuong,Minh Lập,Bình Long,e0481e75-a728-461c-a4dd-8213c088012d,Minh Lập,Bình Long,https://giaophanphucuong.org/nha-tho/e0481e75-a728-461c-a4dd-8213c088012d,tên,,phone,icath
+icath:minh-long-binh-long-phu-cuong,Minh Long,Bình Long,42f9cf52-d124-4a4c-adee-9308655fd5d2,Minh Long,Bình Long,https://giaophanphucuong.org/nha-tho/42f9cf52-d124-4a4c-adee-9308655fd5d2,tên,,phone,icath
+icath:my-hung-binh-long-phu-cuong,Mỹ Hưng,Bình Long,cab1dd3f-382a-4bde-b75e-e0c107bf1b4f,Mỹ Hưng,Bình Long,https://giaophanphucuong.org/nha-tho/cab1dd3f-382a-4bde-b75e-e0c107bf1b4f,tên,,phone,icath
+icath:nha-bich-binh-long-phu-cuong,Nha Bích,Bình Long,28cd8f6f-9fe1-4c23-acad-c40aae448c65,Nha Bích,Bình Long,https://giaophanphucuong.org/nha-tho/28cd8f6f-9fe1-4c23-acad-c40aae448c65,tên,,phone,icath
+icath:phu-luong-binh-long-phu-cuong,Phú Lương,Bình Long,d797a5c7-a81a-4caa-ac9c-fb7a7821d92d,Phú Lương,Bình Long,https://giaophanphucuong.org/nha-tho/d797a5c7-a81a-4caa-ac9c-fb7a7821d92d,tên,,phone,icath
+icath:phuoc-an-binh-long-phu-cuong,Phước An,Bình Long,9aac5fb8-0611-4f48-80bc-1a2688a88918,Phước An,Bình Long,https://giaophanphucuong.org/nha-tho/9aac5fb8-0611-4f48-80bc-1a2688a88918,tên,,phone,icath
+icath:quan-loi-binh-long-phu-cuong,Quản Lợi,Bình Long,c11ceb3e-605b-4076-9e65-c911ccebe1d2,Quản Lợi,Bình Long,https://giaophanphucuong.org/nha-tho/c11ceb3e-605b-4076-9e65-c911ccebe1d2,tên,,phone,icath
+icath:tan-chau-binh-long-phu-cuong,Tân Châu,Bình Long,2a84db1b-b3a1-414c-a153-4a7082b4a703,Tân Châu,Bình Long,https://giaophanphucuong.org/nha-tho/2a84db1b-b3a1-414c-a153-4a7082b4a703,tên,,phone,icath
+icath:tan-hiep-binh-long-phu-cuong,Tân Hiệp,Bình Long,a3e59799-d6f2-4180-996f-435d95b4e01c,Tân Hiệp,Bình Long,https://giaophanphucuong.org/nha-tho/a3e59799-d6f2-4180-996f-435d95b4e01c,tên,,icath_parish_address phone latlng mass,gppc
+icath:tan-khai-binh-long-phu-cuong,Tân Khai,Bình Long,3a8bc74b-37f0-4c83-92bd-fb7a04285590,Tân Khai,Bình Long,https://giaophanphucuong.org/nha-tho/3a8bc74b-37f0-4c83-92bd-fb7a04285590,tên,,phone,icath
+icath:tan-thanh-binh-long-phu-cuong,Tân Thành,Bình Long,ffa60cb5-3096-469d-a305-66e4d815f7f3,Tân Thành,Bình Long,https://giaophanphucuong.org/nha-tho/ffa60cb5-3096-469d-a305-66e4d815f7f3,tên,,phone,icath
+icath:thanh-an-binh-long-phu-cuong,Thanh An,Bình Long,3a3c3ef4-9d1a-4e80-95d0-6603925c3d30,Thanh An,Bình Long,https://giaophanphucuong.org/nha-tho/3a3c3ef4-9d1a-4e80-95d0-6603925c3d30,tên,,phone,icath
+icath:tich-thien-binh-long-phu-cuong,Tích Thiện,Bình Long,bf308281-243e-4166-a2c7-983ee3e60d05,Tích Thiện,Bình Long,https://giaophanphucuong.org/nha-tho/bf308281-243e-4166-a2c7-983ee3e60d05,tên,,phone,icath
+icath:bac-doan-cu-chi-phu-cuong,Bắc Đoàn,Củ Chi,98a603d4-ca9f-4a46-8ff1-a6dfcf90bcfb,Bắc Đoàn,Củ Chi,https://giaophanphucuong.org/nha-tho/98a603d4-ca9f-4a46-8ff1-a6dfcf90bcfb,tên,,phone,icath
+icath:bac-ha-cu-chi-phu-cuong,Bắc Hà,Củ Chi,a3c28436-c19d-4c6c-baba-1ab3d3848fb4,Bắc Hà,Củ Chi,https://giaophanphucuong.org/nha-tho/a3c28436-c19d-4c6c-baba-1ab3d3848fb4,tên,,phone,icath
+icath:binh-nguyen-cu-chi-phu-cuong,Bình Nguyên,Củ Chi,c182693b-84d8-4280-bd4c-83ba07f3aa3d,Bình Nguyên,Củ Chi,https://giaophanphucuong.org/nha-tho/c182693b-84d8-4280-bd4c-83ba07f3aa3d,tên,,phone,icath
+icath:cu-chi-cu-chi-phu-cuong,Củ Chi,Củ Chi,6d3a3517-ff06-4491-ad65-8085e764c414,Củ Chi,Củ Chi,https://giaophanphucuong.org/nha-tho/6d3a3517-ff06-4491-ad65-8085e764c414,tên,,phone,icath
+icath:lo-6-cu-chi-phu-cuong,Hiệp Nhất (Lô 6),Củ Chi,799fce04-a2e4-4036-89a0-0a5c4b8b7c41,Hiệp Nhất,Củ Chi,https://giaophanphucuong.org/nha-tho/799fce04-a2e4-4036-89a0-0a5c4b8b7c41,tên,,phone,icath
+icath:my-khanh-cu-chi-phu-cuong,Mỹ Khánh,Củ Chi,53145f82-af41-479f-aca9-883ad4064ad8,Mỹ Khánh,Củ Chi,https://giaophanphucuong.org/nha-tho/53145f82-af41-479f-aca9-883ad4064ad8,tên,,phone,icath
+icath:phu-hoa-dong-cu-chi-phu-cuong,Phú Hòa Đông,Củ Chi,d30c0ddb-68a0-4504-9d33-16357480c687,Phú Hòa Đông,Củ Chi,https://giaophanphucuong.org/nha-tho/d30c0ddb-68a0-4504-9d33-16357480c687,tên,,phone,icath
+icath:son-loc-cu-chi-phu-cuong,Sơn Lộc,Củ Chi,a8857715-cd17-4505-987e-068028aee44a,Sơn Lộc,Củ Chi,https://giaophanphucuong.org/nha-tho/a8857715-cd17-4505-987e-068028aee44a,tên,,phone,icath
+icath:tan-qui-cu-chi-phu-cuong,Tân Qui,Củ Chi,5d1df1fc-1aec-47fd-a205-1900bc18ea6d,Tân Qui,Củ Chi,https://giaophanphucuong.org/nha-tho/5d1df1fc-1aec-47fd-a205-1900bc18ea6d,tên,,phone,icath
+icath:tan-thanh-dong-cu-chi-phu-cuong,Tân Thạnh Đông,Củ Chi,411aa981-0520-46ae-9c06-c30004d3f095,Tân Thạnh Đông,Củ Chi,https://giaophanphucuong.org/nha-tho/411aa981-0520-46ae-9c06-c30004d3f095,tên,,phone,icath
+icath:tan-thong-cu-chi-phu-cuong,Tân Thông,Củ Chi,b85ccfa7-8031-4d25-a13a-47b82fb0d678,Tân Thông,Củ Chi,https://giaophanphucuong.org/nha-tho/b85ccfa7-8031-4d25-a13a-47b82fb0d678,tên,,phone,icath
+icath:tha-la-cu-chi-phu-cuong,Tha La,Củ Chi,8ee70165-662b-450b-bfc1-1f5b9bd05db7,Tha La,Củ Chi,https://giaophanphucuong.org/nha-tho/8ee70165-662b-450b-bfc1-1f5b9bd05db7,tên,,phone,icath
+icath:trang-bang-cu-chi-phu-cuong,Trảng Bàng,Củ Chi,9e9bd93e-8097-48df-81a7-75f978c2264d,Trảng Bàng,Củ Chi,https://giaophanphucuong.org/nha-tho/9e9bd93e-8097-48df-81a7-75f978c2264d,tên,,phone,icath
+icath:bien-ha-lac-an-phu-cuong,Biên Hà,Lạc An,fa205f55-cbe5-413a-9e3f-36db1a4fa12b,Biên Hà,Lạc An,https://giaophanphucuong.org/nha-tho/fa205f55-cbe5-413a-9e3f-36db1a4fa12b,tên,,,icath
+icath:canh-lam-lac-an-phu-cuong,Cảnh Lâm,Lạc An,e47bdb48-04b1-4f0c-b761-3200ccb7afe0,Cảnh Lâm,Lạc An,https://giaophanphucuong.org/nha-tho/e47bdb48-04b1-4f0c-b761-3200ccb7afe0,tên,,phone,icath
+icath:hieu-liem-lac-an-phu-cuong,Hiếu Liêm,Lạc An,d582c344-92a2-4d6f-8cb5-5011cea4f2ee,Hiếu Liêm,Lạc An,https://giaophanphucuong.org/nha-tho/d582c344-92a2-4d6f-8cb5-5011cea4f2ee,tên,,phone,icath
+icath:hoang-chau-lac-an-phu-cuong,Hoàng Châu,Lạc An,1f027694-82b2-4cf9-9db5-a3c95985f76c,Hoàng Châu,Lạc An,https://giaophanphucuong.org/nha-tho/1f027694-82b2-4cf9-9db5-a3c95985f76c,tên,,phone,icath
+icath:hoi-nghia-lac-an-phu-cuong,Hội Nghĩa,Lạc An,392170db-f706-4238-92fb-f4b8a87c4832,Hội Nghĩa,Lạc An,https://giaophanphucuong.org/nha-tho/392170db-f706-4238-92fb-f4b8a87c4832,tên,,phone,icath
+icath:luc-dien-lac-an-phu-cuong,Lực Điền,Lạc An,944426aa-4ce4-4820-a4f3-49c6f82140e9,Lực Điền,Lạc An,https://giaophanphucuong.org/nha-tho/944426aa-4ce4-4820-a4f3-49c6f82140e9,tên,,phone,icath
+icath:my-van-lac-an-phu-cuong,Mỹ Vân,Lạc An,5c919bed-fbae-458e-bf09-f0981dcf86a4,Mỹ Vân,Lạc An,https://giaophanphucuong.org/nha-tho/5c919bed-fbae-458e-bf09-f0981dcf86a4,tên,,phone,icath
+icath:ngoc-dong-lac-an-phu-cuong,Ngọc Đồng,Lạc An,988025d3-493b-4fdf-8076-934be3469d9a,Ngọc Đồng,Lạc An,https://giaophanphucuong.org/nha-tho/988025d3-493b-4fdf-8076-934be3469d9a,tên,,phone,icath
+icath:tan-kim-bang-lac-an-phu-cuong,Tân Kim Bảng,Lạc An,bcec75d0-e8f2-4d25-8f34-7b3052ee9f16,Tân Kim Bảng,Lạc An,https://giaophanphucuong.org/nha-tho/bcec75d0-e8f2-4d25-8f34-7b3052ee9f16,tên,,phone,icath
+icath:tan-lap-lac-an-phu-cuong,Tân Lập,Lạc An,7cd97c48-9aee-4be8-a756-770ab0d5cbcf,Tân Lập,Lạc An,https://giaophanphucuong.org/nha-tho/7cd97c48-9aee-4be8-a756-770ab0d5cbcf,tên,,phone,icath
+icath:thuong-phuc-lac-an-phu-cuong,Thượng Phúc,Lạc An,1ca5660a-f03e-47d7-bd34-8655bc5910cf,Thượng Phúc,Lạc An,https://giaophanphucuong.org/nha-tho/1ca5660a-f03e-47d7-bd34-8655bc5910cf,tên,,phone,icath
+icath:vong-phan-lac-an-phu-cuong,Võng Phan,Lạc An,833cccb0-39f8-439f-9ce3-3de2eb792ff2,Võng Phan,Lạc An,https://giaophanphucuong.org/nha-tho/833cccb0-39f8-439f-9ce3-3de2eb792ff2,tên,,phone,icath
+icath:an-phu-phu-cuong-phu-cuong,An Phú,Phú Cường,87778664-3714-46b6-bdfd-bc573bf4ebf8,An Phú,Phú Cường,https://giaophanphucuong.org/nha-tho/87778664-3714-46b6-bdfd-bc573bf4ebf8,tên,,phone,icath
+icath:ba-lua-phu-cuong-phu-cuong,Bà Lụa,Phú Cường,39206042-db68-464f-b8df-98c3185933f6,Bà Lụa,Phú Cường,https://giaophanphucuong.org/nha-tho/39206042-db68-464f-b8df-98c3185933f6,tên,,phone,icath
+icath:ba-tra-phu-cuong-phu-cuong,Bà Trà,Phú Cường,b6151b76-619e-421f-9ad4-29781f726a1e,Bà Trà,Phú Cường,https://giaophanphucuong.org/nha-tho/b6151b76-619e-421f-9ad4-29781f726a1e,tên,,phone,icath
+icath:ben-san-phu-cuong-phu-cuong,Bến Sắn,Phú Cường,6322382c-32aa-4b79-8ca0-5d49a45e9ad5,Bến Sắn,Phú Cường,https://giaophanphucuong.org/nha-tho/6322382c-32aa-4b79-8ca0-5d49a45e9ad5,tên,,phone,icath
+icath:binh-hoa-phu-cuong-phu-cuong,Bình Hòa,Phú Cường,a34f81e1-5573-4ccd-866e-bd8cd4173696,Bình Hòa,Phú Cường,https://giaophanphucuong.org/nha-tho/a34f81e1-5573-4ccd-866e-bd8cd4173696,tên,,phone,icath
+icath:binh-son-phu-cuong-phu-cuong,Bình Sơn,Phú Cường,40222d33-77a3-4441-a777-85dc86783730,Bình Sơn,Phú Cường,https://giaophanphucuong.org/nha-tho/40222d33-77a3-4441-a777-85dc86783730,tên,,phone,icath
+icath:bung-thanh-tam-phu-cuong-phu-cuong,Búng (Thánh Tâm),Phú Cường,0b15e3e5-62b7-4abf-88b5-4def5a8e4c60,Búng,Phú Cường,https://giaophanphucuong.org/nha-tho/0b15e3e5-62b7-4abf-88b5-4def5a8e4c60,tên,,phone,icath
+icath:chanh-thien-phu-cuong-phu-cuong,Chánh Thiện,Phú Cường,6d5c4a57-5dd3-47e5-82a4-4d9d5b409750,Chánh Thiện,Phú Cường,https://giaophanphucuong.org/nha-tho/6d5c4a57-5dd3-47e5-82a4-4d9d5b409750,tên,,phone,icath
+icath:chinh-toa-phu-cuong-phu-cuong-phu-cuong,Chính Tòa Phú Cường,Phú Cường,95822600-6471-4d06-a212-ff39f1002fc2,Chánh Toà Phú Cường,Phú Cường,https://giaophanphucuong.org/nha-tho/95822600-6471-4d06-a212-ff39f1002fc2,tay,"Chính Tòa = Chánh Toà, cùng 394 CMT8",,icath
+icath:gx-thanh-giuse-phu-cuong,Thánh Giuse,Phú Cường,7c55c7dc-9335-46fb-9fa8-e510fe46117c,Thánh Giuse,Phú Cường,https://giaophanphucuong.org/nha-tho/7c55c7dc-9335-46fb-9fa8-e510fe46117c,tên,,,icath
+icath:lai-thieu-phu-cuong-phu-cuong,Lái Thiêu,Phú Cường,4c6753a3-d5bb-49e0-8d47-90d6ef72a6fa,Lái Thiêu,Phú Cường,https://giaophanphucuong.org/nha-tho/4c6753a3-d5bb-49e0-8d47-90d6ef72a6fa,tên,,phone,icath
+icath:my-hao-phu-cuong-phu-cuong,Mỹ Hảo,Phú Cường,e5a6cecf-0089-4d9d-82e4-993a6485dc73,Mỹ Hảo,Phú Cường,https://giaophanphucuong.org/nha-tho/e5a6cecf-0089-4d9d-82e4-993a6485dc73,tên,,phone,icath
+icath:phu-long-phu-cuong-phu-cuong,Phú Long,Phú Cường,43cd97df-6599-4d75-a890-c06eb0434a13,Phú Long,Phú Cường,https://giaophanphucuong.org/nha-tho/43cd97df-6599-4d75-a890-c06eb0434a13,tên,,phone,icath
+icath:phu-loi-phu-cuong-phu-cuong,Phú Lợi,Phú Cường,2b77c0a5-9f5c-4144-8be3-72aaa8ab6b82,Phú Lợi,Phú Cường,https://giaophanphucuong.org/nha-tho/2b77c0a5-9f5c-4144-8be3-72aaa8ab6b82,tên,,phone,icath
+icath:vinh-son-phu-cuong-phu-cuong,Vinh Sơn,Phú Cường,fa2a040d-7a3a-4afc-afa6-ea63f794dad1,Vinh Sơn BD,Phú Cường,https://giaophanphucuong.org/nha-tho/fa2a040d-7a3a-4afc-afa6-ea63f794dad1,tay,"Vinh Sơn BD, cùng 79 Khu 6",phone,icath
+icath:an-linh-phuoc-thanh-phu-cuong,An Linh,Phước Thành,45ab1f5e-9bb3-4d72-8190-ea8b8f040f86,An Linh,Phước Thành,https://giaophanphucuong.org/nha-tho/45ab1f5e-9bb3-4d72-8190-ea8b8f040f86,tên,,phone,icath
+icath:bao-ao-phuoc-thanh-phu-cuong,Bào Ao,Phước Thành,43bfb7d7-5827-41ca-81bb-aef5bd1c1eb5,Bàu Ao,Phước Thành,https://giaophanphucuong.org/nha-tho/43bfb7d7-5827-41ca-81bb-aef5bd1c1eb5,tay,"i-catholic gõ nhầm Bào Ao = Bàu Ao, cùng khu phố 4",phone,icath
+icath:cay-cam-phuoc-thanh-phu-cuong,Cây Cam,Phước Thành,c4d1e017-f864-482a-b76e-82d4443b8be8,Cây Cam,Phước Thành,https://giaophanphucuong.org/nha-tho/c4d1e017-f864-482a-b76e-82d4443b8be8,tên,,phone,icath
+icath:kinh-nhuong-phuoc-thanh-phu-cuong,Kỉnh Nhượng,Phước Thành,93258e0e-a788-43aa-9c6e-d789eefa709f,Kỉnh Nhượng,Phước Thành,https://giaophanphucuong.org/nha-tho/93258e0e-a788-43aa-9c6e-d789eefa709f,tên,,phone,icath
+icath:le-trang-phuoc-thanh-phu-cuong,Lễ Trang,Phước Thành,3d5f19c8-c725-40c2-a87e-a55d98d03cab,Lễ Trang,Phước Thành,https://giaophanphucuong.org/nha-tho/3d5f19c8-c725-40c2-a87e-a55d98d03cab,tên,,phone,icath
+icath:nuoc-vang-phuoc-thanh-phu-cuong,Nước Vàng,Phước Thành,d3a7fbed-7416-4886-926f-f2a4d17af6f2,Nước Vàng,Phước Thành,https://giaophanphucuong.org/nha-tho/d3a7fbed-7416-4886-926f-f2a4d17af6f2,tên,,phone,icath
+icath:phuoc-vinh-phuoc-thanh-phu-cuong,Phước Vĩnh,Phước Thành,bba70c26-d365-4f56-902b-01829a7fdc27,Phước Vĩnh,Phước Thành,https://giaophanphucuong.org/nha-tho/bba70c26-d365-4f56-902b-01829a7fdc27,tên,,phone,icath
+icath:tan-hiep-phuoc-thanh-phu-cuong,Tân Hiệp,Phước Thành,3bf64f53-b6b5-42b3-806b-ce92b5bacebe,Tân Hiệp (Phú Giáo),Phước Thành,https://giaophanphucuong.org/nha-tho/3bf64f53-b6b5-42b3-806b-ce92b5bacebe,tên,,phone,icath
+icath:vinh-hoa-phuoc-thanh-phu-cuong,Vĩnh Hòa,Phước Thành,68238eaf-cdf5-434e-a731-337fa026785a,Vĩnh Hòa,Phước Thành,https://giaophanphucuong.org/nha-tho/68238eaf-cdf5-434e-a731-337fa026785a,tên,,phone,icath
+icath:ben-truong-tay-ninh-phu-cuong,Bến Trường,Tây Ninh,f9998f1f-8c86-4521-8d84-def610e3bcfb,Bến Trường,Tây Ninh,https://giaophanphucuong.org/nha-tho/f9998f1f-8c86-4521-8d84-def610e3bcfb,tên,,phone,icath
+icath:cao-xa-tay-ninh-phu-cuong,Cao Xá,Tây Ninh,2c2f71e1-dce3-4ad8-9557-3a44a2bb400f,Cao Xá,Tây Ninh,https://giaophanphucuong.org/nha-tho/2c2f71e1-dce3-4ad8-9557-3a44a2bb400f,tên,,phone,icath
+icath:go-dau-tay-ninh-phu-cuong,Gò Dầu,Tây Ninh,f9fa3164-091a-4afb-b964-2ad68e88a4d4,Gò Dầu,Tây Ninh,https://giaophanphucuong.org/nha-tho/f9fa3164-091a-4afb-b964-2ad68e88a4d4,tên,,phone,icath
+icath:hao-duoc-tay-ninh-phu-cuong,Hảo Đước,Tây Ninh,c25f0317-5b6f-44e6-9c4a-78a8dc059067,Hảo Đước,Tây Ninh,https://giaophanphucuong.org/nha-tho/c25f0317-5b6f-44e6-9c4a-78a8dc059067,tên,,phone,icath
+icath:hiep-thanh-tay-ninh-phu-cuong,Hiệp Thạnh,Tây Ninh,794247c0-0ed7-4d77-bf4e-3455043e749a,Hiệp Thạnh,Tây Ninh,https://giaophanphucuong.org/nha-tho/794247c0-0ed7-4d77-bf4e-3455043e749a,tên,,phone,icath
+icath:hoa-binh-tay-ninh-phu-cuong,Hòa Bình,Tây Ninh,3647533d-2a55-4ace-a477-50ef48794424,Thánh Mẫu Hoà Bình,Tây Ninh,https://giaophanphucuong.org/nha-tho/3647533d-2a55-4ace-a477-50ef48794424,tay,"Thánh Mẫu Hoà Bình, cùng Thành Đông",phone,icath
+icath:hoa-thanh-tay-ninh-phu-cuong,Hòa Thạnh,Tây Ninh,e21b1c70-0e6d-48d9-889f-8f91ec64d70c,Hoà Thạnh,Tây Ninh,https://giaophanphucuong.org/nha-tho/e21b1c70-0e6d-48d9-889f-8f91ec64d70c,tên,,phone,icath
+icath:kien-long-tay-ninh-phu-cuong,Kiên Long,Tây Ninh,cfab6a81-d412-4900-be3f-bc7fa550c9e3,Kiên Long,Tây Ninh,https://giaophanphucuong.org/nha-tho/cfab6a81-d412-4900-be3f-bc7fa550c9e3,tên,,phone,icath
+icath:long-binh-tay-ninh-phu-cuong,Long Bình,Tây Ninh,68f9f094-df82-427b-aa3b-b747bead642e,Long Bình (Tây Ninh),Tây Ninh,https://giaophanphucuong.org/nha-tho/68f9f094-df82-427b-aa3b-b747bead642e,tên,,icath_parish_address latlng mass,gppc
+icath:phong-coc-tay-ninh-phu-cuong,Phong Cốc,Tây Ninh,a0b795ea-84d9-4fdf-a3cd-aa09c5b0786d,Phong Cốc,Tây Ninh,https://giaophanphucuong.org/nha-tho/a0b795ea-84d9-4fdf-a3cd-aa09c5b0786d,tên,,phone,icath
+icath:phu-ninh-tay-ninh-phu-cuong,Phú Ninh,Tây Ninh,d96367bc-cff4-4c71-904b-9fdbf53477e1,Phú Ninh,Tây Ninh,https://giaophanphucuong.org/nha-tho/d96367bc-cff4-4c71-904b-9fdbf53477e1,tên,,phone,icath
+icath:phuoc-dien-tay-ninh-phu-cuong,Phước Điền,Tây Ninh,16946cc8-27f7-4b03-bca0-e727762766b6,Phước Điền,Tây Ninh,https://giaophanphucuong.org/nha-tho/16946cc8-27f7-4b03-bca0-e727762766b6,tên,,phone,icath
+icath:phuoc-minh-tay-ninh-phu-cuong,Phước Minh,Tây Ninh,ddc6814c-3ff7-4f42-ab33-3e115c9b0f44,Phước Minh,Tây Ninh,https://giaophanphucuong.org/nha-tho/ddc6814c-3ff7-4f42-ab33-3e115c9b0f44,tên,,phone,icath
+icath:suoi-day-tay-ninh-phu-cuong,Suối Dây,Tây Ninh,ba2d285e-7696-4cd0-9016-45ede80f0293,Suối Dây,Tây Ninh,https://giaophanphucuong.org/nha-tho/ba2d285e-7696-4cd0-9016-45ede80f0293,tên,,phone,icath
+icath:suoi-da-tay-ninh-phu-cuong,Suối Đá,Tây Ninh,cddb71f4-3eb7-4e04-a31e-a099f4d0fe70,Suối Đá,Tây Ninh,https://giaophanphucuong.org/nha-tho/cddb71f4-3eb7-4e04-a31e-a099f4d0fe70,tên,,phone,icath
+icath:tan-nghia-tay-ninh-phu-cuong,Tân Nghĩa,Tây Ninh,79c4c037-8843-4052-8e63-bfc5e40104d8,Tân Nghĩa,Tây Ninh,https://giaophanphucuong.org/nha-tho/79c4c037-8843-4052-8e63-bfc5e40104d8,tên,,phone,icath
+icath:tay-ninh-tay-ninh-phu-cuong,Tây Ninh,Tây Ninh,dd4ee22f-0bc4-43c3-8ea0-67c348ffdde5,Tây Ninh,Tây Ninh,https://giaophanphucuong.org/nha-tho/dd4ee22f-0bc4-43c3-8ea0-67c348ffdde5,tên,,phone,icath
+icath:thanh-linh-tay-ninh-phu-cuong,Thánh Linh,Tây Ninh,4934da89-0ac9-40ad-8a4f-8d70acca1585,Thánh Linh,Tây Ninh,https://giaophanphucuong.org/nha-tho/4934da89-0ac9-40ad-8a4f-8d70acca1585,tên,,phone,icath
+icath:thanh-mau-tay-ninh-phu-cuong,Thánh Mẫu,Tây Ninh,11e7d95e-fa7b-4e6c-8afe-29543621c5de,Thánh Mẫu (Mỏ Công),Tây Ninh,https://giaophanphucuong.org/nha-tho/11e7d95e-fa7b-4e6c-8afe-29543621c5de,tên,,phone,icath
+icath:thanh-tuan-tay-ninh-phu-cuong,Thánh Tuân,Tây Ninh,6d412e14-e97b-4e92-be28-9fb0818a9e1f,Thánh Tuân,Tây Ninh,https://giaophanphucuong.org/nha-tho/6d412e14-e97b-4e92-be28-9fb0818a9e1f,tên,,phone,icath
+icath:vinh-son-tay-ninh-phu-cuong,Vinh Sơn,Tây Ninh,c2c3c1c6-55d9-439b-b8af-9477192b3ed4,Vinh Sơn (Tây Ninh),Tây Ninh,https://giaophanphucuong.org/nha-tho/c2c3c1c6-55d9-439b-b8af-9477192b3ed4,tay,"Vinh Sơn (Tây Ninh), cùng KP 1 Châu Thành",phone,icath
+icath:dong-con-duc-me-nam-vang-phu-cuong,Dòng Con Đức Mẹ Nam Vang - Phú Cường,,,,,,không thấy,0 ứng viên,,
+icath:dong-hien-si-duc-maria-vo-nhiem,Dòng Hiến Sĩ Đức Maria Vô Nhiễm - OMI,,,,,,không thấy,0 ứng viên,,icath
+icath:dong-nu-tu-duc-maria,Dòng Nữ Tu Đức Maria,,,,,,không thấy,0 ứng viên,,
+icath:dong-nu-tu-thanh-gia,Dòng Nữ Tu Thánh Giá,,,,,,không thấy,0 ứng viên,,
+icath:dan-vien-phu-cuong,Đan viện Cát Minh Thánh Giuse Phú Cường,,,,,,không thấy,0 ứng viên,,
+icath:hoi-dong-nu-da-minh-duc-me-man-coi-phu-cuong,"Hội Dòng Nữ Đa Minh Đức Mẹ Mân Côi, Phú Cường",,,,,,không thấy,0 ứng viên,,
+icath:thien-an-phu-cuong,Thiên Ân,,b4a42dfb-b885-4fb5-95d6-9c3618cbe7b9,Thiên Ân,Tây Ninh,https://giaophanphucuong.org/nha-tho/b4a42dfb-b885-4fb5-95d6-9c3618cbe7b9,tên (khác hạt),,icath_parish_address deanery_name latlng,
+icath:tinh-dong-thua-sai-duc-tin-viet-nam-m-f,Tỉnh dòng Thừa sai Đức tin Việt Nam (M.F.),,,,,,không thấy,0 ứng viên,,
+icath:toa-giam-muc-phu-cuong,Tòa Giám Mục Phú Cường,,6b7af2a3-0ede-4639-aab2-7bc77f6811b5,Toà Giám Mục,Phú Cường,https://giaophanphucuong.org/nha-tho/6b7af2a3-0ede-4639-aab2-7bc77f6811b5,tay,cùng 104 Lạc Long Quân,deanery_name,
+icath:trung-tam-muc-vu-giao-phan-phu-cuong,Trung Tâm Mục Vụ Giáo Phận Phú Cường,,7175c7c7-80f3-4965-b92b-adda490dde48,Trung Tâm Mục Vụ Giáo Phận,Phú Cường,https://giaophanphucuong.org/nha-tho/7175c7c7-80f3-4965-b92b-adda490dde48,tay,cùng 104 Lạc Long Quân,phone deanery_name,
+gppc:7766e5a6-1fa3-465d-92e0-662caf1e854a,,,7766e5a6-1fa3-465d-92e0-662caf1e854a,Tam Lập,Phước Thành,https://giaophanphucuong.org/nha-tho/7766e5a6-1fa3-465d-92e0-662caf1e854a,chỉ gppc,thêm mới,,
+gppc:d3d33d97-98c5-480a-bb43-1aa35a726616,,,d3d33d97-98c5-480a-bb43-1aa35a726616,Phước Hoà,Phước Thành,https://giaophanphucuong.org/nha-tho/d3d33d97-98c5-480a-bb43-1aa35a726616,chỉ gppc,thêm mới,,
+gppc:2d42407d-d402-4acb-b921-71bc3772ba6f,,,2d42407d-d402-4acb-b921-71bc3772ba6f,Tân An,Phú Cường,https://giaophanphucuong.org/nha-tho/2d42407d-d402-4acb-b921-71bc3772ba6f,chỉ gppc,thêm mới,,
+gppc:f4b3a19c-f317-4479-ae89-9306e56a14b4,,,f4b3a19c-f317-4479-ae89-9306e56a14b4,Uyên Hưng,Phú Cường,https://giaophanphucuong.org/nha-tho/f4b3a19c-f317-4479-ae89-9306e56a14b4,chỉ gppc,thêm mới,,
+gppc:9aa505d5-168d-4b33-8e22-92b9a5a8c1ac,,,9aa505d5-168d-4b33-8e22-92b9a5a8c1ac,Tân Hội,Tây Ninh,https://giaophanphucuong.org/nha-tho/9aa505d5-168d-4b33-8e22-92b9a5a8c1ac,chỉ gppc,thêm mới,,gppc
+gppc:6c0ed221-5dce-4690-be52-b9ad4170fb7b,,,6c0ed221-5dce-4690-be52-b9ad4170fb7b,Thánh Phaolô,Bến Cát,https://giaophanphucuong.org/nha-tho/6c0ed221-5dce-4690-be52-b9ad4170fb7b,chỉ gppc,thêm mới,,gppc
+gppc:b7327a22-315e-45c5-aec5-4db784d4424f,,,b7327a22-315e-45c5-aec5-4db784d4424f,Minh Tân,Bến Cát,https://giaophanphucuong.org/nha-tho/b7327a22-315e-45c5-aec5-4db784d4424f,chỉ gppc,thêm mới,,gppc
+gppc:e02f7dc1-911a-4814-a331-54e2a2df93c3,,,e02f7dc1-911a-4814-a331-54e2a2df93c3,Minh Hoà,Bến Cát,https://giaophanphucuong.org/nha-tho/e02f7dc1-911a-4814-a331-54e2a2df93c3,chỉ gppc,thêm mới,,gppc
+gppc:f6fd9565-1932-4980-bdce-dfc5688f75a2,,,f6fd9565-1932-4980-bdce-dfc5688f75a2,Tân Định,Bến Cát,https://giaophanphucuong.org/nha-tho/f6fd9565-1932-4980-bdce-dfc5688f75a2,chỉ gppc,thêm mới,,gppc
+gppc:fbf7e6e5-8f8b-47ec-a836-22af8c8a3aec,,,fbf7e6e5-8f8b-47ec-a836-22af8c8a3aec,Long Tân,Bến Cát,https://giaophanphucuong.org/nha-tho/fbf7e6e5-8f8b-47ec-a836-22af8c8a3aec,chỉ gppc,thêm mới,,
+gppc:579f6e58-15ac-4715-bf36-5134958376f8,,,579f6e58-15ac-4715-bf36-5134958376f8,Đồng Tâm,Bình Long,https://giaophanphucuong.org/nha-tho/579f6e58-15ac-4715-bf36-5134958376f8,chỉ gppc,thêm mới,,gppc
+gppc:8cc6ca44-39ae-4fa1-a244-2ef4d168b049,,,8cc6ca44-39ae-4fa1-a244-2ef4d168b049,Tân Hưng,Bình Long,https://giaophanphucuong.org/nha-tho/8cc6ca44-39ae-4fa1-a244-2ef4d168b049,chỉ gppc,thêm mới,,gppc
+gppc:a2b56f80-485a-4525-a98f-a2e3e9e749b2,,,a2b56f80-485a-4525-a98f-a2e3e9e749b2,Tân Quan,Bình Long,https://giaophanphucuong.org/nha-tho/a2b56f80-485a-4525-a98f-a2e3e9e749b2,chỉ gppc,thêm mới,,gppc
+gppc:b64076b0-8bb1-4c1a-bee0-16cb7d9c6200,,,b64076b0-8bb1-4c1a-bee0-16cb7d9c6200,Lộc An,Bình Long,https://giaophanphucuong.org/nha-tho/b64076b0-8bb1-4c1a-bee0-16cb7d9c6200,chỉ gppc,thêm mới,,
+gppc:f88f834b-3c10-4a3e-9923-1bcb6c3e919c,,,f88f834b-3c10-4a3e-9923-1bcb6c3e919c,Lộc Hoà,Bình Long,https://giaophanphucuong.org/nha-tho/f88f834b-3c10-4a3e-9923-1bcb6c3e919c,chỉ gppc,thêm mới,,gppc

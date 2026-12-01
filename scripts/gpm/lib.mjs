@@ -168,3 +168,25 @@ export function haversineM(a, b) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+
+/** Vùng tham chiếu từ dòng CSV (ref_lat, ref_lng, ref_radius_km) -> {lat, lng, radiusM} hoặc null. */
+export function parseRef(rec) {
+  const lat = Number(rec?.ref_lat);
+  const lng = Number(rec?.ref_lng);
+  const km = Number(rec?.ref_radius_km);
+  if (!rec?.ref_lat || !rec?.ref_lng || !rec?.ref_radius_km || ![lat, lng, km].every(Number.isFinite)) return null;
+  return { lat, lng, radiusM: km * 1000 };
+}
+
+/** Khoảng cách (km, làm tròn 1 số) từ điểm tới tâm vùng, và điểm có nằm trong vùng không. */
+export function refCheck(ref, pt) {
+  if (!ref || !pt) return null;
+  const d = haversineM(ref, pt);
+  return { km: Math.round(d / 100) / 10, inside: d <= ref.radiusM };
+}
+
+/** URL tìm kiếm Google Maps; có vùng tham chiếu thì đặt bản đồ quanh tâm vùng để Google ưu tiên kết quả gần. */
+export function searchUrl(query, ref, zoom = 12) {
+  const at = ref ? `/@${ref.lat},${ref.lng},${zoom}z` : "";
+  return `https://www.google.com/maps/search/${encodeURIComponent(query)}${at}?hl=vi`;
+}
