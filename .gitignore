@@ -33,3 +33,13 @@ data/interim/google_places_cache.json
 scripts/gpm/node_modules/
 data/interim/gmaps_coords_cache.json
 *.csv.bak
+
+# HTML gốc các scraper giáo phận / i-catholic / giaoduong (tạo lại bằng scripts/scrape_*.py, enrich_giaoduong.py)
+data/raw/*/html/
+data/raw/icatholic/*/html/
+
+# Cache Google Maps thô: điều khoản Google hạn chế lưu lâu dài, không đưa lên repo
+data/interim/*gmaps_cache.json
+
+# Chỗ cất tạm CSV cũ (cá nhân)
+data/interim/.nore/

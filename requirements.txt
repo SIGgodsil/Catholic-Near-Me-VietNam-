@@ -6,3 +6,5 @@ rapidfuzz==3.14.6
 pytest==9.1.1
 # Chỉ để chạy scripts/scrape_tgpsaigon.py, web không cần
 scrapling[fetchers]==0.5.1
+# Chỉ để xuất dataset sang Excel (scripts/export_xlsx.py)
+openpyxl==3.1.5

@@ -26,3 +26,41 @@ export function telHref(phone) {
   const digits = String(phone).replace(/[^\d+]/g, "");
   return digits.length >= 6 ? `tel:${digits}` : null;
 }
+
+// Không truyền origin: Google Maps tự dùng vị trí thật của người dùng (đúng cả khi họ chỉ ghim một vị trí để xem).
+// Trên điện thoại link này mở thẳng app Google Maps.
+export function directionsUrl(lat, lon) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+}
+
+export function churchUrl(slug) {
+  return `/nha-tho/${encodeURIComponent(slug)}`;
+}
+
+// "05:30" -> "5:30" cho dễ đọc; giữ nguyên nếu không đúng dạng.
+export function shortTime(t) {
+  return String(t).replace(/^0(\d):/, "$1:");
+}
+
+// 45 -> "45 phút", 60 -> "1 giờ", 107 -> "1 giờ 47 phút"
+function formatDuration(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (!h) return `${m} phút`;
+  return m ? `${h} giờ ${m} phút` : `${h} giờ`;
+}
+
+// "Lễ lúc 17:30, còn 45 phút" / "Lễ lúc 0:30 (ngày mai), còn 1 giờ 30 phút"
+export function nextMassText(m) {
+  const when = m.minutes_until === 0 ? "bắt đầu ngay bây giờ" : `còn ${formatDuration(m.minutes_until)}`;
+  return `Lễ lúc ${shortTime(m.time)}${m.tomorrow ? " (ngày mai)" : ""}, ${when}`;
+}
+
+export const LITURGY_NOTE = "Giờ lễ có thể thay đổi theo lịch phụng vụ, nên xem lại thông báo của giáo xứ.";
+
+// Tên giáo xứ chỉ đáng hiện khi khác tên nhà thờ ("Nhà thờ Tân Định" / "Tân Định" là một).
+export function parishIfDifferent(c) {
+  if (!c.parish_name) return null;
+  const strip = (s) => String(s || "").toLowerCase().replace(/^(nhà thờ|giáo xứ|giáo họ)\s+/u, "").trim();
+  return strip(c.parish_name) === strip(c.name) ? null : c.parish_name;
+}

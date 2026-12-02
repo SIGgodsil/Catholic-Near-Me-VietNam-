@@ -1,0 +1,19 @@
+﻿church_id,display_name,deanery_name,gd_slug,gd_name,gd_match
+gpmt:giao-xu-hoa-dinh,Nhà thờ Hoà Định,Mỹ Tho,nha-tho-hoa-dinh-my-tho,Nhà Thờ Giáo Xứ Hòa Định,ten+toa-do (1.1 km)
+gpmt:giao-xu-hoa-binh,Nhà thờ Hoà Bình,Mỹ Tho,nha-tho-hoa-binh-my-tho,Nhà Thờ Giáo Xứ Hòa Bình,ten+toa-do (0.0 km)
+gpmt:giao-xu-thoi-son,Nhà thờ Thới Sơn,Mỹ Tho,,,
+gpmt:giao-xu-thanh-giuse---go-cong,Nhà thờ Thánh Giuse - Gò Công,Mỹ Tho,,,
+gpmt:giao-xu-ca-rang,Nhà thờ Cả Ràng,Tân An,,,
+gpmt:giao-xu-dong-hoa,Nhà thờ Đông Hoà,Tân An,,,
+gpmt:giao-xu-than-can,Nhà thờ Thận Cần,Tân An,,,
+gpmt:giao-xu-xoai-mut,Nhà thờ Xoài Mút,Cái Bè,nha-tho-xoai-mut-my-tho,Nhà Thờ Giáo Xứ Xoài Mút,ten+toa-do (0.0 km)
+gpmt:giao-xu-vinh-huu,Nhà thờ Vĩnh Hựu,Cái Bè,nha-tho-vinh-huu-my-tho,Nhà Thờ Giáo Xứ Vĩnh Hựu,ten+toa-do (2.9 km)
+gpmt:giao-xu-my-loi,Nhà thờ Mỹ Lợi,Cái Bè,,,
+gpmt:giao-xu-tram-mu,Nhà thờ Tràm Mù,Cái Bè,nha-tho-tram-mu-my-tho,Nhà Thờ Giáo Xứ Trảm Mù,ten+toa-do (0.0 km)
+gpmt:giao-xu-duc-hue,Nhà thờ Đức Huệ,Đức Hòa,,,
+gpmt:giao-xu-giong-vay-oc,Nhà thờ Giồng Vảy Ốc,Đức Hòa,,,
+gpmt:giao-xu-thien-phuoc,Nhà thờ Thiên Phước,Cao Lãnh,nha-tho-thien-phuoc-my-tho,Nhà Thờ Giáo Xứ Thiên Phước,ten+toa-do (0.0 km)
+gpmt:giao-xu-tan-an-pcao-lanh,Nhà thờ Tân An (P.Cao Lãnh),Cao Lãnh,,,
+gpmt:giao-xu-tan-thuan-dong,Nhà thờ Tân Thuận Đông,Cao Lãnh,,,
+gpmt:giao-xu-thanh-tam-xa-tram-chim,Nhà thờ Thánh Tâm (Xã Tràm Chim),Cao Lãnh,,,
+gpmt:giao-xu-thanh-anre,Nhà thờ Thánh Anrê,Cù Lao Tây,nha-tho-thanh-anre-my-tho,Nhà Thờ Giáo Xứ Thánh Anrê,ten+toa-do (0.0 km)

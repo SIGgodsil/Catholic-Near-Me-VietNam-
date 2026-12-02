@@ -1,5 +1,7 @@
-// Cửa sổ chat. Chỉ hỏi đáp trên dataset; gửi kèm vị trí nếu người dùng đã định vị, không điều khiển bản đồ.
-import { esc, safeUrl } from "./format.js";
+// Cửa sổ chat. Chỉ hỏi đáp trên dataset; gửi kèm vị trí nếu có (trang chủ: vị trí người dùng,
+// trang chi tiết: vị trí nhà thờ đang xem), không điều khiển bản đồ.
+// Khung chat được dựng bằng JS để trang chủ và trang chi tiết không phải lặp markup.
+import { esc, formatDistance, safeUrl } from "./format.js";
 import { state } from "./state.js";
 
 const SESSION_KEY = "cnm-chat-session";
@@ -11,6 +13,41 @@ const EXAMPLES = [
   "Lễ sáng Chúa Nhật ở Gò Vấp",
   "Nhà thờ trên đường Lê Văn Sỹ",
 ];
+
+const CHAT_MARKUP = `
+  <button id="chat-fab" class="chat-fab fx-ripple" type="button" aria-controls="chat-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 6v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>
+    <span>Hỏi giờ lễ</span>
+  </button>
+  <section id="chat-panel" class="chat-panel" aria-label="Trợ lý giờ lễ" hidden>
+    <header class="chat-header">
+      <div class="chat-title">
+        <span class="chat-title-main">Trợ lý giờ lễ</span>
+        <span id="chat-subtitle" class="chat-title-sub">Trả lời dựa trên dữ liệu có sẵn</span>
+      </div>
+      <button id="chat-reset" class="chat-icon-btn chat-icon-btn--reset" type="button" title="Bắt đầu hội thoại mới" aria-label="Bắt đầu hội thoại mới">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+      </button>
+      <button id="chat-minimize" class="chat-icon-btn" type="button" title="Thu nhỏ" aria-label="Thu nhỏ cửa sổ chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z"/></svg>
+      </button>
+      <button id="chat-close" class="chat-icon-btn chat-icon-btn--close" type="button" title="Đóng" aria-label="Đóng cửa sổ chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </header>
+    <div class="chat-body">
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <label for="chat-input" class="sr-only">Câu hỏi</label>
+        <textarea id="chat-input" rows="1" maxlength="500" placeholder="Hỏi về giờ lễ, nhà thờ…"></textarea>
+        <button id="chat-send" class="btn btn-primary chat-send fx-ripple" type="submit" aria-label="Gửi câu hỏi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>`;
+
+if (!document.getElementById("chat-panel")) document.body.insertAdjacentHTML("beforeend", CHAT_MARKUP);
 
 const els = {
   fab: document.getElementById("chat-fab"),
@@ -114,10 +151,10 @@ function addMessage(role, html, extraClass = "") {
 }
 
 function welcome() {
-  const chips = EXAMPLES.map((q) => `<button type="button" class="chat-chip">${esc(q)}</button>`).join("");
+  const chips = EXAMPLES.map((q) => `<button type="button" class="chat-chip fx-ripple">${esc(q)}</button>`).join("");
   addMessage(
     "bot",
-    `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở TP.HCM. Câu trả lời chỉ dựa trên dữ liệu có sẵn.</p>
+    `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 7 giáo phận miền Nam. Câu trả lời chỉ dựa trên dữ liệu có sẵn.</p>
      <p>Bạn có thể hỏi:</p><div class="chat-chips">${chips}</div>`,
   );
 }
@@ -127,12 +164,31 @@ els.log.addEventListener("click", (e) => {
   if (chip && !busy) ask(chip.textContent);
 });
 
+// Bán kính cho câu hỏi "gần tôi": trang chủ lấy từ thanh trượt; trang chi tiết lấy lựa chọn đã lưu
+// (lần tìm gần nhất trong phiên, nếu không có thì lựa chọn nhớ trong localStorage).
+function currentRadiusKm() {
+  if (state.radiusKm) return state.radiusKm;
+  try {
+    const last = JSON.parse(sessionStorage.getItem("lastLocation") || "null");
+    if (last?.radiusKm > 0) return last.radiusKm;
+    const saved = Number(localStorage.getItem("radiusKm"));
+    if (saved > 0) return saved;
+  } catch {
+    // Storage bị chặn: để server dùng bán kính mặc định.
+  }
+  return null;
+}
+
 function updateSubtitle() {
   const loc = state.location;
+  const radius = currentRadiusKm();
   els.subtitle.textContent = loc
-    ? `Đang dùng vị trí: ${loc.label || "vị trí của bạn"}`
+    ? `${loc.chatLabel || "Đang dùng vị trí"}: ${loc.label || "vị trí của bạn"}` +
+      (radius ? `, bán kính ${formatDistance(radius)}` : "")
     : "Trả lời dựa trên dữ liệu có sẵn";
 }
+
+document.addEventListener("chat:context", updateSubtitle);
 
 // ---------- Gửi câu hỏi ----------
 
@@ -164,6 +220,8 @@ async function ask(question) {
 
   const body = { message: text, session_id: sessionId };
   if (state.location) Object.assign(body, { lat: state.location.lat, lon: state.location.lon });
+  const radius = currentRadiusKm();
+  if (radius) body.radius_km = radius;
 
   try {
     const res = await fetch("/api/chat", {
@@ -219,6 +277,9 @@ els.input.addEventListener("input", autosize);
 
 function open() {
   els.panel.hidden = false;
+  els.panel.classList.remove("is-opening");
+  void els.panel.offsetWidth;
+  els.panel.classList.add("is-opening");
   els.panel.classList.remove("is-minimized");
   els.fab.hidden = true;
   els.fab.setAttribute("aria-expanded", "true");
@@ -264,3 +325,12 @@ els.panel.querySelector(".chat-header").addEventListener("dblclick", toggleMinim
 els.panel.addEventListener("keydown", (e) => {
   if (e.key === "Escape") close();
 });
+
+// API công khai: mở cửa sổ chat và tự gửi câu hỏi (chip "Câu hỏi thường gặp" ở trang chi tiết).
+export function askInChat(question) {
+  if (els.panel.hidden) open();
+  if (els.panel.classList.contains("is-minimized")) toggleMinimize();
+  ask(question);
+}
+
+document.addEventListener("chat:ask", (e) => askInChat(e.detail?.question || ""));

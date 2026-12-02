@@ -1,0 +1,5 @@
+﻿parish_code,parish_name,field,value,note
+tan-chau-long-xuyen-long-xuyen,Tân Châu,address,"Ấp Long Thạnh A, Phường Tân Châu, Tỉnh An Giang","i-catholic ghi nhầm Tỉnh Tây Ninh; GX Tân Châu thuộc hạt Long Xuyên, An Giang (kiểm tra 2026-11-29)"
+tan-chau-long-xuyen-long-xuyen,Tân Châu,latitude,,"tọa độ i-catholic (11.5495, 106.1728) nằm ở Tân Châu, Tây Ninh; xóa để geocode lại"
+tan-chau-long-xuyen-long-xuyen,Tân Châu,longitude,,xem dòng trên
+daminh-k10-tan-hiep-long-xuyen,Đaminh (K.10),exclude,yes,"trùng GX Đa Minh (Kinh 10, Tân Hiệp): Google Maps đặt Đaminh K10 cách Đa Minh 97 m; mục này không có địa chỉ, giờ lễ"

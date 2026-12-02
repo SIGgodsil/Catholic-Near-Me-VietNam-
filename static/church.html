@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Các chỗ đánh dấu bằng hai ngoặc nhọn được server thay bằng dữ liệu thật (đã escape) để link chia sẻ có xem trước. -->
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Catholic Near Me">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{URL}}">
+  {{OG_IMAGE}}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 2h4v6h6v4h-6v10h-4V12H4V8h6z' fill='%231F3A5F'/%3E%3C/svg%3E">
+  <!-- Đường dẫn tuyệt đối: trang này được phục vụ ở /nha-tho/<slug>. -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/church.css">
+</head>
+<body class="page-church">
+  <header class="topbar topbar--slim">
+    <a id="back-link" class="back-link" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+      <span>Về bản đồ</span>
+    </a>
+    <a class="brand" href="/" aria-label="Catholic Near Me, về trang chủ">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z"/></svg>
+      <span class="brand-text"><span class="brand-name">Catholic Near Me</span></span>
+    </a>
+  </header>
+
+  <main id="church" class="church" aria-busy="true">
+    <!-- Khung xương khi đang tải -->
+    <div class="skeleton" aria-hidden="true">
+      <div class="sk sk-cover"></div>
+      <div class="sk sk-title"></div>
+      <div class="sk sk-line"></div>
+      <div class="sk sk-line sk-short"></div>
+      <div class="sk sk-block"></div>
+    </div>
+    <p class="sr-only" role="status">Đang tải thông tin nhà thờ…</p>
+  </main>
+
+  <script type="module" src="/js/church.js"></script>
+  <script type="module" src="/js/chat.js"></script>
+</body>
+</html>

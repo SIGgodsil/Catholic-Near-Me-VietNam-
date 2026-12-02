@@ -1,0 +1,60 @@
+﻿church_id,display_name,deanery_name,gd_slug,gd_name,gd_match
+icath:ghbl-an-hoa-bien-hoa-xuan-loc,Nhà thờ GHBL. An Hoà,Biên Hòa,nha-tho-ghbl-an-hoa-xuan-loc,Nhà Thờ Giáo Họ An Hoà,ten+hat (không có tọa độ)
+icath:ghbl-giuse-canh-bien-hoa-xuan-loc,Nhà thờ GHBL. Giuse Cảnh,Biên Hòa,nha-tho-ghbl-giuse-canh-xuan-loc,Nhà Thờ Giáo Họ Giuse Cảnh,ten+hat (không có tọa độ)
+icath:ghbl-tan-tien-bien-hoa-xuan-loc,Nhà thờ GHBL. Tân Tiến,Biên Hòa,nha-tho-ghbl-tan-tien-xuan-loc,Nhà Thờ Giáo Họ Tân Tiến,ten+hat (không có tọa độ)
+icath:duc-me-vo-nhiem-nt-gia-kiem-xuan-loc,Nhà thờ Đức Mẹ Vô Nhiễm NT,Gia Kiệm,,,
+icath:ghbl-kim-loc-gia-kiem-xuan-loc,Nhà thờ GHBL. Kim Lộc,Gia Kiệm,nha-tho-ghbl-kim-loc-xuan-loc,Nhà Thờ Giáo Họ Kim Lộc,ten+hat (không có tọa độ)
+icath:ghbl-ninh-tin-gia-kiem-xuan-loc,Nhà thờ GHBL. Ninh Tín,Gia Kiệm,nha-tho-ghbl-ninh-tin-xuan-loc,Nhà Thờ Giáo Họ Ninh Tín,ten+hat (không có tọa độ)
+icath:ghbl-soklu-gia-kiem-xuan-loc,Nhà thờ GHBL. Soklu,Gia Kiệm,nha-tho-ghbl-soklu-xuan-loc,Nhà Thờ Giáo Họ Soklu,ten+hat (6.2 km)
+icath:ghbl-thanh-gioan-gia-kiem-xuan-loc,Nhà thờ GHBL. Thánh Gioan,Gia Kiệm,,,
+icath:ghbl-thanh-hoa-gia-kiem-xuan-loc,Nhà thờ GHBL. Thanh Hoà,Gia Kiệm,nha-tho-ghbl-thanh-hoa-xuan-loc,Nhà Thờ Giáo Họ Thanh Hoà,ten+hat (không có tọa độ)
+icath:kim-mai-gia-kiem-xuan-loc,Nhà thờ Kim Mai,Gia Kiệm,nha-tho-kim-mai-giao-phan-xuan-loc,Nhà Thờ Giáo Xứ Kim Mai – Giáo phận Xuân Lộc,ten+hat (không có tọa độ)
+icath:ghbl-xuan-phuc-gia-ray-xuan-loc,Nhà thờ GHBL. Xuân Phúc,Gia Ray,nha-tho-ghbl-xuan-phuc-xuan-loc,Nhà Thờ Giáo Họ Xuân Phúc,ten+hat (không có tọa độ)
+icath:ghbl-xuan-vinh-gia-ray-xuan-loc,Nhà thờ GHBL. Xuân Vinh,Gia Ray,nha-tho-ghbl-xuan-vinh-xuan-loc,Nhà Thờ Giáo Họ Xuân Vinh,ten+hat (không có tọa độ)
+icath:dan-vien-xito-thanh-mau-vinh-phuoc,Đan viện Xitô Thánh Mẫu Vĩnh Phước,Hòa Thanh,,,
+icath:ghbl-hoa-duc-hoa-thanh-xuan-loc,Nhà thờ GHBL. Hoà Đức,Hòa Thanh,nha-tho-ghbl-hoa-duc-xuan-loc,Nhà Thờ Giáo Họ Hoà Đức,ten+hat (không có tọa độ)
+icath:ghbl-me-len-troi-ii-hoa-thanh-xuan-loc,Nhà thờ GHBL. Mẹ Lên Trời II,Hòa Thanh,,,
+icath:ghbl-tri-an-hoa-thanh-xuan-loc,Nhà thờ GHBL. Trị An,Hòa Thanh,nha-tho-ghbl-tri-an-xuan-loc,Nhà Thờ Giáo Họ Trị An,ten+hat (không có tọa độ)
+icath:ghbl-vinh-duc-hoa-thanh-xuan-loc,Nhà thờ GHBL. Vinh Đức,Hòa Thanh,nha-tho-ghbl-vinh-duc-xuan-loc,Nhà Thờ Giáo Họ Vinh Đức,ten+hat (không có tọa độ)
+icath:ghbl-du-sinh-ho-nai-xuan-loc,Nhà thờ GHBL. Du Sinh,Hố Nai,nha-tho-ghbl-du-sinh-xuan-loc,Nhà Thờ Giáo Họ Du Sinh,ten+hat (không có tọa độ)
+icath:ghbl-dai-loc-ho-nai-xuan-loc,Nhà thờ GHBL. Đại Lộc,Hố Nai,nha-tho-ghbl-dai-loc-xuan-loc,Nhà Thờ Giáo Họ Đại Lộc,ten+hat (không có tọa độ)
+icath:dcv-thanh-giuse-xuan-loc,Nhà thờ ĐCV Thánh Giuse Xuân Lộc,Long Khánh,,,
+icath:ghbl-bao-toan-long-khanh-xuan-loc,Nhà thờ GHBL. Bảo Toàn,Long Khánh,,,
+icath:ghbl-thanh-daminh-uy-long-khanh-xuan-loc,Nhà thờ GHBL. Thánh Đaminh Uý,Long Khánh,,,
+icath:ghbl-thien-phuc-long-khanh-xuan-loc,Nhà thờ GHBL. Thiên Phúc,Long Khánh,nha-tho-ghbl-thien-phuc-xuan-loc,Nhà Thờ Giáo Họ Thiên Phúc,ten+hat (không có tọa độ)
+icath:ghbl-xuan-nam-long-khanh-xuan-loc,Nhà thờ GHBL. Xuân Nam,Long Khánh,nha-tho-ghbl-xuan-nam-xuan-loc,Nhà Thờ Giáo Họ Xuân Nam,ten+hat (không có tọa độ)
+icath:dan-vien-xito-thanh-mau-an-phuoc,Đan viện Xitô Thánh Mẫu An Phước,Long Thành,,,
+icath:ghbl-hien-phu-long-thanh-xuan-loc,Nhà thờ GHBL. Hiền Phú,Long Thành,,,
+icath:long-phuoc-long-thanh-xuan-loc,Nhà thờ Long Phước,Long Thành,nha-tho-long-phuoc-xuan-loc,Nhà Thờ Giáo Xứ Long Phước,ten+hat (không có tọa độ)
+icath:thien-an-phuoc-tan-long-thanh-xuan-loc,Nhà thờ Thiên An,Long Thành,,,
+icath:an-chu-phu-thinh-xuan-loc,Nhà thờ GHBL An Chu,Phú Thịnh,nha-tho-ghbl-an-chu-xuan-loc,Nhà Thờ Giáo Họ An Chu,ten+toa-do (0.3 km)
+icath:ghbl-bui-an-phu-thinh-xuan-loc,Nhà thờ GHBL. Bùi An,Phú Thịnh,,,
+icath:ghbl-xuan-phuoc-phu-thinh-xuan-loc,Nhà thờ GHBL. Xuân Phước,Phú Thịnh,nha-tho-ghbl-xuan-phuoc-xuan-loc,Nhà Thờ Giáo Họ Xuân Phước,ten+hat (không có tọa độ)
+icath:ghbl-long-tho-phuoc-ly-xuan-loc,Nhà thờ GHBL. Long Thọ,Phước Lý,nha-tho-ghbl-long-tho-xuan-loc,Nhà Thờ Giáo Họ Long Thọ,ten+hat (không có tọa độ)
+icath:ghbl-my-phuoc-phuoc-ly-xuan-loc,Nhà thờ GHBL. Mỹ Phước,Phước Lý,nha-tho-ghbl-my-phuoc-xuan-loc,Nhà Thờ Giáo Họ Mỹ Phước,ten+hat (không có tọa độ)
+icath:ghbl-bau-chim-phuong-lam-xuan-loc,Nhà thờ GHBL. Bàu Chim,Phương Lâm,,,
+icath:ghbl-bau-may-phuong-lam-xuan-loc,Nhà thờ GHBL. Bàu Mây,Phương Lâm,nha-tho-ghbl-bau-may-xuan-loc,Nhà Thờ Giáo Họ Bàu Mây,ten+hat (không có tọa độ)
+icath:ghbl-bui-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Bùi Lâm,Phương Lâm,nha-tho-ghbl-bui-lam-xuan-loc,Nhà Thờ Giáo Họ Bùi Lâm,ten+hat (không có tọa độ)
+icath:ghbl-dong-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Đồng Lâm,Phương Lâm,,,
+icath:ghbl-son-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Sơn Lâm,Phương Lâm,nha-tho-ghbl-son-lam-xuan-loc,Nhà Thờ Giáo Họ Sơn Lâm,ten+hat (không có tọa độ)
+icath:ghbl-tan-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Tân Lâm,Phương Lâm,nha-tho-ghbl-tan-lam-xuan-loc,Nhà Thờ Giáo Họ Tân Lâm,ten+hat (không có tọa độ)
+icath:ghbl-suoi-linh-tan-mai-xuan-loc,Nhà thờ GHBL. Suối Linh,Tân Mai,,,
+icath:ghbl-xuan-phan-tan-mai-xuan-loc,Nhà thờ GHBL. Xuân Phan,Tân Mai,,,
+icath:ghbl-an-nho-tuc-trung-xuan-loc,Nhà thờ GHBL. An Nho,Túc Trưng,nha-tho-ghbl-an-nho-xuan-loc,Nhà Thờ Giáo Họ An Nho,ten+hat (không có tọa độ)
+icath:ghbl-la-binh-tuc-trung-xuan-loc,Nhà thờ GHBL. La Bình,Túc Trưng,,,
+icath:ghbl-xuan-minh-tuc-trung-xuan-loc,Nhà thờ GHBL. Xuân Minh,Túc Trưng,,,
+icath:ghbl-xuan-trung-tuc-trung-xuan-loc,Nhà thờ GHBL. Xuân Trung,Túc Trưng,nha-tho-ghbl-xuan-trung-xuan-loc,Nhà Thờ Giáo Họ Xuân Trung,ten+hat (không có tọa độ)
+icath:xuan-thanh-tuc-trung-xuan-loc,Nhà thờ Xuân Thanh,Túc Trưng,nha-tho-xuan-thanh-xuan-loc-2,Nhà Thờ Giáo Xứ Xuân Thanh,ten+hat (không có tọa độ)
+icath:cong-doan-bac-ai-phu-dong,Cộng Đoàn Bác Ái Phú Dòng,,,,
+icath:dong-da-minh-duc-me-rat-thanh-man-coi-monteils-tinh-dong-viet-nam,Dòng Đa Minh Đức Mẹ Rất Thánh Mân Côi Monteils - Tỉnh Dòng Việt Nam,,,,
+icath:dong-nu-ty-chua-giesu-linh-muc,Dòng Nữ Tỳ Chúa Giêsu Linh Mục,,,,
+icath:dong-nu-ty-thanh-the-viet-nam,Dòng Nữ Tỳ Thánh Thể Việt Nam,,,,
+icath:dai-chung-vien-thanh-giuse-xuan-loc,Đại Chủng Viện Thánh Giuse Xuân Lộc,,,,
+icath:dan-vien-bien-duc-thien-binh,Đan Viện Biển Đức Thiên Bình,,,,
+icath:tu-vien-cat-minh-xuan-loc,Đan viện Cát Minh Xuân Lộc,,,,
+icath:dan-vien-duc-maria-thanh-linh-nu-da-minh-chiem-niem,Đan viện Đức Maria Thánh Linh (nữ Đa Minh chiêm niệm),,,,
+icath:hoi-dong-da-minh-man-coi-du-tinh-duc-me-la-vang,Hội Dòng Đa Minh Mân Côi - Dự Tỉnh Đức Mẹ La Vang,,,,
+icath:hoi-dong-men-thanh-gia-xuan-loc,Hội dòng Mến Thánh Giá Xuân Lộc,,,,
+icath:hoi-dong-nu-da-minh-thanh-catarina-xiena-tam-hiep,"Hội Dòng Nữ Đa Minh Thánh Catarina Xiêna, Tam Hiệp",,,,
+icath:hoi-dong-nu-da-minh-thanh-catarina-xiena-thanh-tam,"Hội Dòng Nữ Đa Minh Thánh Catarina Xiêna, Thánh Tâm",,,,
+icath:toa-giam-muc-xuan-loc,Nhà thờ Tòa Giám Mục Xuân Lộc,,,,

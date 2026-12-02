@@ -65,3 +65,17 @@ test("khoảng cách haversine", () => {
   const d = haversineM({ lat: 10.7513, lng: 106.6634 }, { lat: 10.7513, lng: 106.6644 });
   assert.ok(d > 105 && d < 112);
 });
+
+test("vùng tham chiếu: đọc từ CSV, kiểm tra trong/ngoài, URL tìm kiếm", async () => {
+  const { parseRef, refCheck, searchUrl } = await import("./lib.mjs");
+  const ref = parseRef({ ref_lat: "10.95", ref_lng: "107.10", ref_radius_km: "20" });
+  assert.deepEqual(ref, { lat: 10.95, lng: 107.1, radiusM: 20000 });
+  assert.equal(parseRef({ ref_lat: "", ref_lng: "107", ref_radius_km: "20" }), null);
+  assert.equal(refCheck(ref, { lat: 11.0, lng: 107.15 }).inside, true); // ~7.7 km
+  const far = refCheck(ref, { lat: 10.762622, lng: 106.660172 }); // TP.HCM, ~52 km
+  assert.equal(far.inside, false);
+  assert.ok(far.km > 45 && far.km < 55);
+  assert.equal(searchUrl("Nhà thờ Hòa Bình", ref),
+    "https://www.google.com/maps/search/Nh%C3%A0%20th%E1%BB%9D%20H%C3%B2a%20B%C3%ACnh/@10.95,107.1,12z?hl=vi");
+  assert.equal(searchUrl("a b", null), "https://www.google.com/maps/search/a%20b?hl=vi");
+});

@@ -1,70 +1,55 @@
-// Nội dung popup của một nhà thờ. Trường nào không có trong dữ liệu thì không hiện.
-import { esc, formatDistance, safeUrl, telHref } from "./format.js";
+// Popup gọn của một nhà thờ trên bản đồ. Địa chỉ, liên hệ, nguồn giờ lễ nằm ở trang chi tiết.
+import {
+  LITURGY_NOTE, churchUrl, directionsUrl, esc, formatDistance, nextMassText, parishIfDifferent, shortTime,
+} from "./format.js";
 
-function link(href, text, external = true) {
-  if (!href) return "";
-  const ext = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  return `<a href="${esc(href)}"${ext}>${esc(text)}</a>`;
+const SUNDAY_MAX = 6;
+
+function times(list, max = Infinity) {
+  const shown = list.slice(0, max).map((t) => esc(shortTime(t))).join(" · ");
+  const more = list.length - max;
+  return more > 0 ? `${shown} <span class="pp-more">+ ${more} giờ khác</span>` : shown;
 }
 
-function scheduleHtml(schedule) {
-  if (!schedule?.length) return "";
-  const rows = schedule
-    .map((g) => `<dt>${esc(g.days)}</dt><dd>${g.times.map(esc).join(" · ")}</dd>`)
-    .join("");
-  return `<h4>Giờ lễ</h4><dl class="pp-schedule">${rows}</dl>`;
+function scheduleRows(summary = []) {
+  const weekday = summary.find((g) => g.key === "weekday");
+  const sunday = summary.find((g) => g.key === "sunday");
+  const rows = [];
+  if (weekday) rows.push(`<dt>Ngày thường</dt><dd>${times(weekday.times)}</dd>`);
+  else if (summary.some((g) => g.key === "other")) rows.push(`<dt>Ngày thường</dt><dd class="pp-see">xem lịch đủ ở trang chi tiết</dd>`);
+  if (sunday) rows.push(`<dt>Chúa Nhật</dt><dd>${times(sunday.times, SUNDAY_MAX)}</dd>`);
+  if (!rows.length) return `<p class="pp-empty">Chưa có giờ lễ trong dữ liệu.</p>`;
+  return `<dl class="pp-schedule">${rows.join("")}</dl>`;
 }
 
-function contactHtml(c) {
-  const items = [];
-  const tel = c.phone && telHref(c.phone);
-  if (tel) items.push(`<li>Điện thoại: ${link(tel, c.phone, false)}</li>`);
-  if (c.email) items.push(`<li>Email: ${link(`mailto:${c.email}`, c.email, false)}</li>`);
-  const web = c.website && safeUrl(c.website);
-  if (web) items.push(`<li>Website: ${link(web, new URL(web).hostname)}</li>`);
-  return items.length ? `<h4>Liên hệ</h4><ul>${items.join("")}</ul>` : "";
-}
-
-export function nextMassHtml(c) {
-  if (!c.next_mass) return "";
-  return `<p class="pp-next">${esc(nextMassText(c.next_mass))}</p>`;
-}
-
-// 45 -> "45 phút", 60 -> "1 giờ", 107 -> "1 giờ 47 phút"
-function formatDuration(minutes) {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (!h) return `${m} phút`;
-  return m ? `${h} giờ ${m} phút` : `${h} giờ`;
-}
-
-// "Lễ lúc 17:30, còn 45 phút" / "Lễ lúc 00:30 (ngày mai), còn 1 giờ 30 phút"
-export function nextMassText(m) {
-  const when = m.minutes_until === 0 ? "bắt đầu ngay bây giờ" : `còn ${formatDuration(m.minutes_until)}`;
-  return `Lễ lúc ${m.time}${m.tomorrow ? " (ngày mai)" : ""}, ${when}`;
-}
-
-export function popupHtml(c, from) {
-  const directions = from
-    ? `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${from.lat},${from.lon};${c.lat},${c.lon}`
-    : null;
-  const links = [
-    link(safeUrl(c.parish_url), "Trang giáo xứ"),
-    link(safeUrl(c.mass_url), "Nguồn giờ lễ"),
-    link(directions, "Chỉ đường"),
-  ].filter(Boolean);
-
+// Ảnh chính diện nhà thờ ở đầu thẻ; khung 16:9 cố định để popup không đổi cao khi ảnh tải xong.
+// Không ghi nguồn trên thẻ cho gọn; nguồn ảnh (giaoduong.com) ghi ở trang chi tiết.
+function photoHtml(p, name) {
+  if (!p?.url) return "";
   return `
-    <div class="pp">
+      <figure class="pp-photo">
+        <img src="${esc(p.url)}" alt="Mặt tiền ${esc(name)}" loading="lazy" decoding="async"
+             ${p.width && p.height ? `width="${p.width}" height="${p.height}"` : ""}
+             onerror="this.closest('.pp-photo').remove()">
+      </figure>`;
+}
+
+export function popupHtml(c) {
+  const parish = parishIfDifferent(c);
+  const dist = `${parish ? "cách" : "Cách"} ${formatDistance(c.distance_km)}`;
+  const sub = [parish && `Giáo xứ ${esc(parish)}`, dist].filter(Boolean).join(" · ");
+  return `
+    <div class="pp">${photoHtml(c.photo, c.name || c.parish_name)}
       <h3>${esc(c.name || c.parish_name)}</h3>
-      ${c.parish_name ? `<p class="pp-parish">Giáo xứ ${esc(c.parish_name)}</p>` : ""}
-      <p class="pp-meta">
-        ${c.address ? `${esc(c.address)}<br>` : ""}
-        <span class="pp-dist">Cách ${formatDistance(c.distance_km)}</span>
-      </p>
-      ${nextMassHtml(c)}
-      ${scheduleHtml(c.schedule)}
-      ${contactHtml(c)}
-      ${links.length ? `<div class="pp-links">${links.join("")}</div>` : ""}
+      <p class="pp-sub">${sub}</p>
+      ${c.next_mass ? `<p class="pp-next"><span class="pp-next-dot" aria-hidden="true"></span>${esc(nextMassText(c.next_mass))}</p>` : ""}
+      ${scheduleRows(c.summary)}
+      <p class="pp-note">${LITURGY_NOTE}</p>
+      <div class="pp-actions">
+        <a class="btn btn-secondary btn-sm fx-ripple" href="${esc(directionsUrl(c.lat, c.lon))}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+          Chỉ đường</a>
+        <a class="btn btn-primary btn-sm fx-ripple pp-detail" href="${esc(churchUrl(c.slug))}" data-slug="${esc(c.slug)}">Xem chi tiết</a>
+      </div>
     </div>`;
 }

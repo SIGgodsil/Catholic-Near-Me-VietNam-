@@ -1,0 +1,72 @@
+﻿"Thống kê nhà thờ thiếu địa chỉ, tọa độ, ngày/giờ lễ – Giáo phận Xuân Lộc",,,,,,,,
+"Nguồn: sheet icatholic_xuan-loc_churches_enr (dòng 2–3848). ""Dòng"" = số dòng trong sheet nguồn.",,,,,,,,
+,,,,,,,,
+Tổng quan,Số nhà thờ,Số dòng,,,,,,
+Tổng trong dataset,338,3847,,,,,,
+Thiếu địa chỉ,27,54,,,,,,
+Thiếu tọa độ,40,86,,,,,,
+Thiếu ngày lễ,55,55,,,,,,
+Thiếu giờ lễ,55,55,,,,,,
+Thiếu ít nhất 1 thông tin,59,105,,,,,,
+,,,,,,,,
+Chi tiết theo nhà thờ (số = số dòng bị thiếu),,,,,,,,
+Dòng đầu,Dòng cuối,church_id,Tên nhà thờ,Số dòng,Thiếu địa chỉ,Thiếu tọa độ,Thiếu ngày lễ,Thiếu giờ lễ
+305,305,icath:ghbl-an-hoa-bien-hoa-xuan-loc,Nhà thờ GHBL. An Hoà,1,1,1,1,1
+306,306,icath:ghbl-giuse-canh-bien-hoa-xuan-loc,Nhà thờ GHBL. Giuse Cảnh,1,-,1,1,1
+307,307,icath:ghbl-tan-tien-bien-hoa-xuan-loc,Nhà thờ GHBL. Tân Tiến,1,-,1,1,1
+554,554,icath:duc-me-vo-nhiem-nt-gia-kiem-xuan-loc,Nhà thờ Đức Mẹ Vô Nhiễm NT,1,-,-,1,1
+555,555,icath:ghbl-kim-loc-gia-kiem-xuan-loc,Nhà thờ GHBL. Kim Lộc,1,-,1,1,1
+556,556,icath:ghbl-ninh-tin-gia-kiem-xuan-loc,Nhà thờ GHBL. Ninh Tín,1,1,1,1,1
+557,557,icath:ghbl-soklu-gia-kiem-xuan-loc,Nhà thờ GHBL. Soklu,1,-,-,1,1
+558,558,icath:ghbl-thanh-gioan-gia-kiem-xuan-loc,Nhà thờ GHBL. Thánh Gioan,1,1,1,1,1
+559,559,icath:ghbl-thanh-hoa-gia-kiem-xuan-loc,Nhà thờ GHBL. Thanh Hoà,1,-,1,1,1
+633,633,icath:kim-mai-gia-kiem-xuan-loc,Nhà thờ Kim Mai,1,1,1,1,1
+877,877,icath:ghbl-xuan-phuc-gia-ray-xuan-loc,Nhà thờ GHBL. Xuân Phúc,1,-,1,1,1
+878,878,icath:ghbl-xuan-vinh-gia-ray-xuan-loc,Nhà thờ GHBL. Xuân Vinh,1,1,1,1,1
+1186,1186,icath:dan-vien-xito-thanh-mau-vinh-phuoc,Đan viện Xitô Thánh Mẫu Vĩnh Phước,1,-,-,1,1
+1197,1197,icath:ghbl-hoa-duc-hoa-thanh-xuan-loc,Nhà thờ GHBL. Hoà Đức,1,1,1,1,1
+1198,1198,icath:ghbl-me-len-troi-ii-hoa-thanh-xuan-loc,Nhà thờ GHBL. Mẹ Lên Trời II,1,1,1,1,1
+1199,1199,icath:ghbl-tri-an-hoa-thanh-xuan-loc,Nhà thờ GHBL. Trị An,1,1,1,1,1
+1200,1200,icath:ghbl-vinh-duc-hoa-thanh-xuan-loc,Nhà thờ GHBL. Vinh Đức,1,1,1,1,1
+1441,1441,icath:ghbl-du-sinh-ho-nai-xuan-loc,Nhà thờ GHBL. Du Sinh,1,1,1,1,1
+1442,1442,icath:ghbl-dai-loc-ho-nai-xuan-loc,Nhà thờ GHBL. Đại Lộc,1,1,1,1,1
+1779,1779,icath:dcv-thanh-giuse-xuan-loc,Nhà thờ ĐCV Thánh Giuse Xuân Lộc,1,-,-,1,1
+1780,1780,icath:ghbl-bao-toan-long-khanh-xuan-loc,Nhà thờ GHBL. Bảo Toàn,1,1,1,1,1
+1781,1781,icath:ghbl-thanh-daminh-uy-long-khanh-xuan-loc,Nhà thờ GHBL. Thánh Đaminh Uý,1,1,1,1,1
+1782,1788,icath:ghbl-thien-phuc-long-khanh-xuan-loc,Nhà thờ GHBL. Thiên Phúc,7,-,7,-,-
+1789,1789,icath:ghbl-xuan-nam-long-khanh-xuan-loc,Nhà thờ GHBL. Xuân Nam,1,-,1,1,1
+2138,2138,icath:dan-vien-xito-thanh-mau-an-phuoc,Đan viện Xitô Thánh Mẫu An Phước,1,-,-,1,1
+2139,2139,icath:ghbl-hien-phu-long-thanh-xuan-loc,Nhà thờ GHBL. Hiền Phú,1,1,1,1,1
+2211,2224,icath:long-phuoc-long-thanh-xuan-loc,Nhà thờ Long Phước,14,-,14,-,-
+2368,2382,icath:thien-an-phuoc-tan-long-thanh-xuan-loc,Nhà thờ Thiên An,15,15,15,-,-
+2536,2536,icath:an-chu-phu-thinh-xuan-loc,Nhà thờ GHBL An Chu,1,-,-,1,1
+2537,2537,icath:ghbl-bui-an-phu-thinh-xuan-loc,Nhà thờ GHBL. Bùi An,1,1,1,1,1
+2538,2538,icath:ghbl-xuan-phuoc-phu-thinh-xuan-loc,Nhà thờ GHBL. Xuân Phước,1,1,1,1,1
+2806,2806,icath:ghbl-long-tho-phuoc-ly-xuan-loc,Nhà thờ GHBL. Long Thọ,1,-,1,1,1
+2807,2807,icath:ghbl-my-phuoc-phuoc-ly-xuan-loc,Nhà thờ GHBL. Mỹ Phước,1,1,1,1,1
+3005,3005,icath:ghbl-bau-chim-phuong-lam-xuan-loc,Nhà thờ GHBL. Bàu Chim,1,1,1,1,1
+3006,3006,icath:ghbl-bau-may-phuong-lam-xuan-loc,Nhà thờ GHBL. Bàu Mây,1,-,1,1,1
+3007,3007,icath:ghbl-bui-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Bùi Lâm,1,1,1,1,1
+3008,3008,icath:ghbl-dong-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Đồng Lâm,1,1,1,1,1
+3009,3009,icath:ghbl-son-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Sơn Lâm,1,-,1,1,1
+3010,3010,icath:ghbl-tan-lam-phuong-lam-xuan-loc,Nhà thờ GHBL. Tân Lâm,1,-,1,1,1
+3331,3331,icath:ghbl-suoi-linh-tan-mai-xuan-loc,Nhà thờ GHBL. Suối Linh,1,1,1,1,1
+3332,3332,icath:ghbl-xuan-phan-tan-mai-xuan-loc,Nhà thờ GHBL. Xuân Phan,1,1,1,1,1
+3522,3522,icath:ghbl-an-nho-tuc-trung-xuan-loc,Nhà thờ GHBL. An Nho,1,1,1,1,1
+3523,3523,icath:ghbl-la-binh-tuc-trung-xuan-loc,Nhà thờ GHBL. La Bình,1,1,1,1,1
+3524,3524,icath:ghbl-xuan-minh-tuc-trung-xuan-loc,Nhà thờ GHBL. Xuân Minh,1,1,1,1,1
+3525,3538,icath:ghbl-xuan-trung-tuc-trung-xuan-loc,Nhà thờ GHBL. Xuân Trung,14,14,14,-,-
+3821,3821,icath:xuan-thanh-tuc-trung-xuan-loc,Nhà thờ Xuân Thanh,1,-,1,1,1
+3836,3836,icath:cong-doan-bac-ai-phu-dong,Cộng Đoàn Bác Ái Phú Dòng,1,-,-,1,1
+3837,3837,icath:dong-da-minh-duc-me-rat-thanh-man-coi-monteils-tinh-dong-viet-nam,Dòng Đa Minh Đức Mẹ Rất Thánh Mân Côi Monteils - Tỉnh Dòng Việt Nam,1,-,-,1,1
+3838,3838,icath:dong-nu-ty-chua-giesu-linh-muc,Dòng Nữ Tỳ Chúa Giêsu Linh Mục,1,-,-,1,1
+3839,3839,icath:dong-nu-ty-thanh-the-viet-nam,Dòng Nữ Tỳ Thánh Thể Việt Nam,1,-,-,1,1
+3840,3840,icath:dai-chung-vien-thanh-giuse-xuan-loc,Đại Chủng Viện Thánh Giuse Xuân Lộc,1,-,-,1,1
+3841,3841,icath:dan-vien-bien-duc-thien-binh,Đan Viện Biển Đức Thiên Bình,1,-,-,1,1
+3842,3842,icath:tu-vien-cat-minh-xuan-loc,Đan viện Cát Minh Xuân Lộc,1,-,-,1,1
+3843,3843,icath:dan-vien-duc-maria-thanh-linh-nu-da-minh-chiem-niem,Đan viện Đức Maria Thánh Linh (nữ Đa Minh chiêm niệm),1,-,-,1,1
+3844,3844,icath:hoi-dong-da-minh-man-coi-du-tinh-duc-me-la-vang,Hội Dòng Đa Minh Mân Côi - Dự Tỉnh Đức Mẹ La Vang,1,-,-,1,1
+3845,3845,icath:hoi-dong-men-thanh-gia-xuan-loc,Hội dòng Mến Thánh Giá Xuân Lộc,1,-,-,1,1
+3846,3846,icath:hoi-dong-nu-da-minh-thanh-catarina-xiena-tam-hiep,"Hội Dòng Nữ Đa Minh Thánh Catarina Xiêna, Tam Hiệp",1,-,-,1,1
+3847,3847,icath:hoi-dong-nu-da-minh-thanh-catarina-xiena-thanh-tam,"Hội Dòng Nữ Đa Minh Thánh Catarina Xiêna, Thánh Tâm",1,-,-,1,1
+3848,3848,icath:toa-giam-muc-xuan-loc,Nhà thờ Tòa Giám Mục Xuân Lộc,1,-,-,1,1

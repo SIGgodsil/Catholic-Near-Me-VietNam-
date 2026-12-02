@@ -12,11 +12,18 @@ from .normalize import norm, norm_district, norm_name, norm_ward
 NAME_THRESHOLD = 85
 LOC_THRESHOLD = 88
 
-# Toàn bộ dataset là TGP Sài Gòn / TP.HCM: các tên này nghĩa là "không lọc thêm".
+# Tên gọi Sài Gòn / TP.HCM: hiểu là các nhà thờ thuộc TGP Sài Gòn (dataset có cả các giáo phận khác).
 CITY_ALIASES = {"sai gon", "saigon", "tp hcm", "tphcm", "hcm", "ho chi minh", "tp ho chi minh",
                 "thanh pho ho chi minh", "thanh pho hcm", "sg"}
-DIOCESE_ALIASES = CITY_ALIASES | {"tong giao phan sai gon", "tgp sai gon", "giao phan sai gon",
-                                  "tong giao phan tp hcm", "tgp sg", "tong giao phan thanh pho ho chi minh"}
+SAIGON_KEY = "sai gon"
+SAIGON_NOTE = "Hiểu “{}” là các nhà thờ thuộc Tổng Giáo phận Sài Gòn."
+_DIOCESE_PREFIX = re.compile(r"^(?:tong giao phan|giao phan|tgp|gp)\s+")
+
+
+def diocese_key(s: str | None) -> str:
+    """'Giáo phận Xuân Lộc', 'GP xuan loc' -> 'xuan loc'; mọi tên gọi Sài Gòn/TP.HCM -> 'sai gon'."""
+    q = _DIOCESE_PREFIX.sub("", norm(s))
+    return SAIGON_KEY if q in CITY_ALIASES else q
 
 
 @dataclass
@@ -70,11 +77,67 @@ def _churches() -> list[dict]:
     for r in rows:
         r["districts_set"] = [d for d in r["districts_norm"].split("|") if d]
         r["wards_set"] = [w for w in r["wards_norm"].split("|") if w]
+        r["diocese_key"] = diocese_key(r.get("diocese"))
     return rows
 
 
 def churches() -> list[dict]:
     return _churches()
+
+
+@lru_cache(maxsize=1)
+def _by_slug() -> dict[str, dict]:
+    return {c["slug"]: c for c in _churches() if c.get("slug")}
+
+
+@lru_cache(maxsize=1)
+def _by_church_id() -> dict[str, dict]:
+    return {c["church_id"]: c for c in _churches()}
+
+
+def church_by_slug(slug: str) -> dict | None:
+    return _by_slug().get(slug)
+
+
+def church_by_church_id(church_id: str) -> dict | None:
+    """Theo mã ổn định trong CSV; dùng khi slug đã lưu không còn (ví dụ đổi tên nhà thờ)."""
+    return _by_church_id().get(church_id)
+
+
+def photos_of(church_pk: int) -> list[dict]:
+    """Ảnh theo thứ tự hiển thị, vị trí 1 là ảnh bìa. DB cũ chưa có bảng ảnh thì trả rỗng."""
+    try:
+        with _connect() as con:
+            rows = con.execute(
+                "SELECT url, credit, page_url, width, height FROM church_photos WHERE church_id = ?"
+                " ORDER BY position LIMIT 5", (church_pk,)).fetchall()
+    except sqlite3.OperationalError:
+        return []
+    return [{k: r[k] for k in r.keys() if r[k] is not None} for r in rows]
+
+
+@lru_cache(maxsize=1)
+def front_photos() -> dict[int, dict]:
+    """id nhà thờ -> một ảnh chính diện cho thẻ popup.
+
+    Ảnh bìa (vị trí 1, thường là ảnh toàn cảnh mặt trước do nguồn chọn) được ưu tiên; nếu ảnh bìa là ảnh người dùng
+    gửi (gd-maps), nội thất, tháp chuông hay mặt tiền về đêm/cận cảnh thì lấy ảnh mặt tiền ban ngày, không có thì
+    vẫn dùng ảnh bìa.
+    """
+    out: dict[int, dict] = {}
+    try:
+        with _connect() as con:
+            rows = con.execute(
+                "SELECT church_id, url, credit, page_url, width, height FROM church_photos ORDER BY church_id,"
+                " CASE WHEN position = 1 AND COALESCE(kind, '') NOT IN"
+                "   ('gd-maps', 'noi-that', 'thap-chuong', 'mat-tien-khac') THEN 0"
+                " WHEN kind = 'mat-tien' THEN 1 ELSE 2 END, position").fetchall()
+    except sqlite3.OperationalError:  # DB cũ chưa có bảng ảnh hoặc cột kind
+        return out
+    for r in rows:
+        if r["church_id"] not in out:
+            out[r["church_id"]] = {k: r[k] for k in r.keys() if k != "church_id" and r[k] is not None}
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -89,7 +152,10 @@ def all_masses() -> dict[int, list[tuple[int, int, str]]]:
 
 def reload() -> None:
     _churches.cache_clear()
+    _by_slug.cache_clear()
+    _by_church_id.cache_clear()
     all_masses.cache_clear()
+    front_photos.cache_clear()
 
 
 def _contains_words(haystack: str, needle: str) -> bool:
@@ -197,14 +263,13 @@ def search(f: Filters) -> SearchResult:
     unknown: list[str] = []
     notes: list[str] = []
 
+    candidates = churches
     if f.diocese:
-        if norm(f.diocese) in DIOCESE_ALIASES or norm(f.diocese).endswith("sai gon"):
-            notes.append("Toàn bộ dữ liệu thuộc Tổng Giáo phận Sài Gòn.")
-        else:
+        key = diocese_key(f.diocese)
+        candidates = [c for c in candidates if c["diocese_key"] and _fuzzy_eq(key, c["diocese_key"])]
+        if not candidates:
             unknown.append(f"giáo phận “{f.diocese}”")
             return SearchResult([], unknown, notes)
-
-    candidates = churches
     if f.church_ids:
         # Giữ thứ tự của church_ids (vd. gần nhất trước khi tìm quanh vị trí người dùng).
         order = {cid: i for i, cid in enumerate(f.church_ids)}
@@ -213,7 +278,8 @@ def search(f: Filters) -> SearchResult:
         if not raw:
             continue
         if norm(raw) in CITY_ALIASES:
-            notes.append("Toàn bộ dữ liệu nằm ở TP.HCM.")
+            candidates = [c for c in candidates if c["diocese_key"] == SAIGON_KEY]
+            notes.append(SAIGON_NOTE.format(raw))
             continue
         candidates = [c for c in candidates if _match_location(c, raw, kind)]
         if not candidates:

@@ -1,0 +1,128 @@
+﻿church_id,display_name,deanery_name,gd_slug,gd_name,gd_match
+icath:an-phu-chau-doc-long-xuyen,Nhà thờ An Phú,Châu Đốc,,,
+icath:khanh-binh-long-xuyen-long-xuyen,Nhà thờ Khánh Bình,Châu Đốc,nha-tho-khanh-binh-long-xuyen,Nhà Thờ Giáo Xứ Khánh Bình,ten+toa-do (0.0 km)
+icath:tan-an-chau-doc-long-xuyen,Nhà thờ Tân An,Châu Đốc,,,
+icath:tan-tuyen-chau-doc-long-xuyen,Nhà thờ Tân Tuyến,Châu Đốc,,,
+icath:cai-doi-cho-moi-long-xuyen,Nhà thờ Cái Đôi,Chợ Mới,nha-tho-cai-doi-long-xuyen,Nhà Thờ Giáo Xứ Cái Đôi,ten+toa-do (0.0 km)
+icath:cai-gia-cho-moi-long-xuyen,Nhà thờ Cái Gia,Chợ Mới,,,
+icath:cho-thu-cho-moi-long-xuyen,Nhà thờ Chợ Thủ,Chợ Mới,nha-tho-cho-thu-long-xuyen,Nhà Thờ Giáo Xứ Chợ Thủ,ten+toa-do (0.0 km)
+icath:con-en-cho-moi-long-xuyen,Nhà thờ Cồn Én,Chợ Mới,nha-tho-con-en-long-xuyen,Nhà Thờ Giáo Xứ Cồn Én,ten+toa-do (0.0 km)
+icath:con-tren-cho-moi-long-xuyen,Nhà thờ Cồn Trên,Chợ Mới,nha-tho-con-tren-long-xuyen,Nhà Thờ Giáo Xứ Cồn Trên,ten+toa-do (0.0 km)
+icath:lap-vo-cho-moi-long-xuyen,Nhà thờ Lấp Vò,Chợ Mới,nha-tho-lap-vo-long-xuyen,Nhà Thờ Giáo Xứ Lấp Vò,ten+toa-do (0.7 km)
+icath:nhon-my-cho-moi-long-xuyen,Nhà thờ Nhơn Mỹ,Chợ Mới,nha-tho-nhon-my-long-xuyen,Nhà Thờ Giáo Xứ Nhơn Mỹ,ten+toa-do (0.0 km)
+icath:rach-sau-cho-moi-long-xuyen,Nhà thờ Rạch Sâu,Chợ Mới,nha-tho-rach-sau-long-xuyen,Nhà Thờ Giáo Xứ Rạch Sâu,ten+toa-do (0.0 km)
+icath:tham-buon-cho-moi-long-xuyen,Nhà thờ Tham Buôn,Chợ Mới,nha-tho-tham-buon-long-xuyen,Nhà Thờ Giáo Xứ Tham Buôn,ten+toa-do (0.2 km)
+icath:vam-cong-cho-moi-long-xuyen,Nhà thờ Vàm Cống,Chợ Mới,nha-tho-vam-cong-long-xuyen,Nhà Thờ Giáo Xứ Vàm Cống,ten+toa-do (0.0 km)
+icath:giang-thanh-ha-tien-long-xuyen,Nhà thờ Giang Thành,Hà Tiên,,,
+icath:hon-dat-ha-tien-long-xuyen,Nhà thờ Hòn Đất,Hà Tiên,,,
+icath:hon-tre-ha-tien-long-xuyen,Nhà thờ Hòn Tre,Hà Tiên,,,
+icath:kien-hao-ha-tien-long-xuyen,Nhà thờ Kiên Hảo,Hà Tiên,,,
+icath:man-coi-soc-xoai-ha-tien-long-xuyen,Nhà thờ Mân Côi Sóc Xoài,Hà Tiên,,,
+icath:thuan-tien-ha-tien-long-xuyen,Nhà thờ Thuận Tiến,Hà Tiên,,,
+icath:an-chau-long-xuyen-long-xuyen,Nhà thờ An Châu,Long Xuyên,nha-tho-an-chau-long-xuyen,Nhà Thờ Giáo Xứ An Châu,ten+toa-do (0.0 km)
+icath:ba-ban-long-xuyen-long-xuyen,Nhà thờ Ba Bần,Long Xuyên,nha-tho-ba-ban-long-xuyen,Nhà Thờ Giáo Xứ Ba Bần,ten+toa-do (0.0 km)
+icath:binh-an-cha-va-long-xuyen-long-xuyen,Nhà thờ Bình An (Chà Và),Long Xuyên,,,
+icath:binh-tay-long-xuyen-long-xuyen,Nhà thờ Bình Tây,Long Xuyên,nha-tho-binh-tay-long-xuyen,Nhà Thờ Giáo Xứ Bình Tây,ten+toa-do (0.0 km)
+icath:can-da-long-xuyen-long-xuyen,Nhà thờ Cản Đá,Long Xuyên,nha-tho-can-da-long-xuyen,Nhà Thờ Giáo Xứ Cản Đá,ten+hat (3.4 km)
+icath:dinh-my-long-xuyen-long-xuyen,Nhà thờ Định Mỹ,Long Xuyên,nha-tho-dinh-my-long-xuyen,Nhà Thờ Giáo Xứ Định Mỹ,ten+toa-do (2.5 km)
+icath:fatima-long-xuyen-long-xuyen,Nhà thờ Fatima,Long Xuyên,,,
+icath:hoa-loi-long-xuyen-long-xuyen,Nhà thờ Hòa Lợi,Long Xuyên,nha-tho-hoa-loi-long-xuyen,Nhà Thờ Giáo Xứ Hòa Lợi,ten+toa-do (0.0 km)
+icath:hoa-phu-rach-gia-long-xuyen,Nhà thờ Hòa Phú,Long Xuyên,,,
+icath:lo-duc-long-xuyen-long-xuyen,Nhà thờ Lộ Đức,Long Xuyên,,,
+icath:nui-sam-long-xuyen-long-xuyen,Nhà thờ Núi Sam,Long Xuyên,nha-tho-nui-sam-long-xuyen,Nhà Thờ Giáo Xứ Núi Sam,ten+toa-do (0.0 km)
+icath:nui-tuong-long-xuyen-long-xuyen,Nhà thờ Núi Tượng,Long Xuyên,nha-tho-nui-tuong-long-xuyen,Nhà Thờ Giáo Xứ Núi Tượng,ten+toa-do (0.0 km)
+icath:phu-hoa-rach-gia-long-xuyen,Nhà thờ Phú Hòa,Long Xuyên,nha-tho-phu-hoa-long-xuyen,Nhà Thờ Giáo Xứ Phú Hòa,ten+toa-do (3.0 km)
+icath:phu-vinh-long-xuyen-long-xuyen,Nhà thờ Phú Vĩnh,Long Xuyên,nha-tho-phu-vinh-long-xuyen,Nhà Thờ Giáo Xứ Phú Vĩnh,ten+toa-do (0.5 km)
+icath:teresa-vinh-binh-long-xuyen-long-xuyen,Nhà thờ Têrêsa (Vĩnh Bình),Long Xuyên,nha-tho-teresa-long-xuyen,Nhà Thờ Giáo Xứ Têrêsa,ten+hat (14.6 km)
+icath:thi-dam-long-xuyen-long-xuyen,Nhà thờ Thị Đam,Long Xuyên,nha-tho-thi-dam-long-xuyen,Nhà Thờ Giáo Xứ Thị Đạm,ten+toa-do (0.0 km)
+icath:vinh-nhuan-long-xuyen-long-xuyen,Nhà thờ Vĩnh Nhuận,Long Xuyên,nha-tho-vinh-nhuan-long-xuyen,Nhà Thờ Giáo Xứ Vĩnh Nhuận,ten+hat (3.6 km)
+icath:vinh-trinh-long-xuyen-long-xuyen,Nhà thờ Vĩnh Trinh,Long Xuyên,,,
+icath:binh-an-mactino-rach-gia-long-xuyen,Nhà thờ Bình An (Mactinô),Rạch Giá,nha-tho-binh-an-long-xuyen,Nhà Thờ Giáo Xứ Bình An,ten+toa-do (2.1 km)
+icath:binh-son-rach-gia-long-xuyen,Nhà thờ Bình Sơn,Rạch Giá,nha-tho-binh-son-long-xuyen,Nhà Thờ Giáo Xứ Bình Sơn,ten+toa-do (0.0 km)
+icath:den-thanh-giuse-rach-gia-long-xuyen,Đền Thánh Giuse,Rạch Giá,,,
+icath:dong-hung-rach-gia-long-xuyen,Nhà thờ Đông Hưng,Rạch Giá,nha-tho-dong-hung-long-xuyen,Nhà Thờ Giáo Xứ Đông Hưng,ten+toa-do (0.5 km)
+icath:duc-me-vo-nhiem-rach-gia-long-xuyen,Nhà thờ Đức Mẹ Vô Nhiễm,Rạch Giá,nha-tho-duc-me-vo-nhiem-long-xuyen,Nhà Thờ Giáo Xứ Đức Mẹ Vô Nhiễm,ten+toa-do (0.7 km)
+icath:hoa-hung-rach-gia-long-xuyen,Nhà thờ Hòa Hưng,Rạch Giá,nha-tho-hoa-hung-long-xuyen,Nhà Thờ Giáo Xứ Hòa Hưng,ten+toa-do (0.2 km)
+icath:hoa-my-rach-gia-long-xuyen,Nhà thờ Hòa Mỹ,Rạch Giá,,,
+icath:kinh-tram-rach-gia-long-xuyen,Nhà thờ Kinh Tràm,Rạch Giá,nha-tho-kinh-tram-long-xuyen,Nhà Thờ Giáo Xứ Kinh Tràm,ten+toa-do (0.0 km)
+icath:mong-tho-rach-gia-long-xuyen,Nhà thờ Mong Thọ,Rạch Giá,nha-tho-mong-tho-long-xuyen,Nhà Thờ Giáo Xứ Mong Thọ,ten+toa-do (0.4 km)
+icath:ngoc-chuc-rach-gia-long-xuyen,Nhà thờ Ngọc Chúc,Rạch Giá,,,
+icath:quy-phung-rach-gia-long-xuyen,Nhà thờ Quý Phụng,Rạch Giá,nha-tho-quy-phung-long-xuyen,Nhà Thờ Giáo Xứ Quý Phụng,ten+hat (41.6 km)
+icath:rach-dung-rach-gia-long-xuyen,Nhà thờ Rạch Đùng,Rạch Giá,nha-tho-rach-dung-long-xuyen,Nhà Thờ Giáo Xứ Rạch Đùng,ten+toa-do (2.8 km)
+icath:tan-binh-tan-hiep-long-xuyen,Nhà thờ Tân Bình,Rạch Giá,nha-tho-tan-binh-long-xuyen-2,Nhà Thờ Giáo Xứ Tân Bình,ten+toa-do (0.0 km)
+icath:tan-lap-rach-gia-long-xuyen,Nhà thờ Tân Lập,Rạch Giá,nha-tho-tan-lap-long-xuyen,Nhà Thờ Giáo Xứ Tân Lập,ten+toa-do (0.0 km)
+icath:thanh-hoa-giong-rieng-rach-gia-long-xuyen,Nhà thờ Thạnh Hòa (Giồng Riềng),Rạch Giá,,,
+icath:trang-tranh-rach-gia-long-xuyen,Nhà thờ Trảng Tranh,Rạch Giá,nha-tho-trang-tranh-long-xuyen,Nhà Thờ Giáo Xứ Trảng Tranh,ten+hat (6.2 km)
+icath:vinh-thai-u-minh-thuong-rach-gia-long-xuyen,Nhà thờ Vĩnh Thái (U Minh Thượng),Rạch Giá,,,
+icath:xeo-dinh-rach-gia-long-xuyen,Nhà thờ Xẻo Dinh,Rạch Giá,nha-tho-xeo-dinh-long-xuyen,Nhà Thờ Giáo Xứ Xẻo Dinh,ten+hat (3.8 km)
+icath:xeo-tam-rach-gia-long-xuyen,Nhà thờ Xẻo Tam,Rạch Giá,,,
+icath:an-binh-k-rivera-tan-hiep-long-xuyen,Nhà thờ An Bình (K. Rivera),Tân Hiệp,,,
+icath:an-tien-tan-hiep-long-xuyen,Nhà thờ An Tiến,Tân Hiệp,,,
+icath:binh-loc-tan-hiep-long-xuyen,Nhà thờ Bình Lộc,Tân Hiệp,nha-tho-binh-loc-long-xuyen,Nhà Thờ Giáo Xứ Bình Lộc,ten+toa-do (1.7 km)
+icath:da-minh-tan-hiep-long-xuyen,Nhà thờ Đa Minh,Tân Hiệp,nha-tho-da-minh-long-xuyen,Nhà Thờ Giáo Xứ Đa Minh,ten+toa-do (0.1 km)
+icath:den-thanh-chieu-tan-hiep-long-xuyen,Đền Thánh Chiểu,Tân Hiệp,,,
+icath:thanh-tam-tan-hiep-long-xuyen,Nhà thờ GH Thánh Tâm,Tân Hiệp,nha-tho-thanh-tam-long-xuyen,Nhà Thờ Giáo Xứ Thánh Tâm,ten+toa-do (0.3 km)
+icath:giuse-tan-hiep-long-xuyen,Nhà thờ Giuse,Tân Hiệp,nha-tho-giuse-long-xuyen,Nhà Thờ Giáo Xứ Giuse,ten+hat (12.5 km)
+icath:thanh-gia-tan-hiep-long-xuyen,Nhà thờ Thánh Gia,Tân Hiệp,nha-tho-thanh-gia-long-xuyen,Nhà Thờ Giáo Xứ Thánh Gia,ten+hat (12.5 km)
+icath:gx-vinh-son-a2-tan-hiep-long-xuyen,Nhà thờ Vinh Sơn,Tân Hiệp,,,
+icath:vinh-son-tan-hiep-long-xuyen,Nhà thờ Vinh Sơn,Tân Hiệp,nha-tho-vinh-son-long-xuyen,Nhà Thờ Giáo Xứ Vinh Sơn,ten+toa-do (0.1 km)
+icath:hai-chau-tan-hiep-long-xuyen,Nhà thờ Hải Châu,Tân Hiệp,nha-tho-hai-chau-long-xuyen,Nhà Thờ Giáo Xứ Hải Châu,ten+toa-do (0.0 km)
+icath:hiep-hoa-o2-tan-hiep-long-xuyen,Nhà thờ Hiệp Hòa,Tân Hiệp,nha-tho-hiep-hoa-long-xuyen,Nhà Thờ Giáo Xứ Hiệp Hòa,ten+hat (4.1 km)
+icath:hiep-tam-tan-hiep-long-xuyen,Nhà thờ Hiệp Tâm,Tân Hiệp,nha-tho-hiep-tam-long-xuyen,Nhà Thờ Giáo Xứ Hiệp Tâm,ten+toa-do (2.8 km)
+icath:hop-chau-tan-hiep-long-xuyen,Nhà thờ Hợp Châu,Tân Hiệp,nha-tho-hop-chau-long-xuyen,Nhà Thờ Giáo Xứ Hợp Châu,ten+toa-do (0.3 km)
+icath:kito-vua-tan-hiep-long-xuyen,Nhà thờ Kitô Vua,Tân Hiệp,,,
+icath:lo-duc-tan-hiep-long-xuyen,Nhà thờ Lộ Đức,Tân Hiệp,nha-tho-lo-duc-long-xuyen,Nhà Thờ Giáo Xứ Lộ Đức,ten+toa-do (0.1 km)
+icath:mau-tam-tan-hiep-long-xuyen,Nhà thờ Mẫu Tâm,Tân Hiệp,nha-tho-mau-tam-long-xuyen,Nhà Thờ Giáo Xứ Mẫu Tâm,ten+toa-do (0.0 km)
+icath:phero-phaolo-tan-hiep-long-xuyen,Nhà thờ PhêRô PhaoLô,Tân Hiệp,,,
+icath:dai-duc-me-tan-hiep-long-xuyen,Nhà thờ Tân Hiệp (Đài Đức Mẹ),Tân Hiệp,,,
+icath:tan-hoa-tan-hiep-long-xuyen,Nhà thờ Tân Hóa,Tân Hiệp,nha-tho-tan-hoa-long-xuyen,Nhà Thờ Giáo Xứ Tân Hóa,ten+toa-do (0.3 km)
+icath:tan-thanh-tan-hiep-long-xuyen,Nhà thờ Tân Thành,Tân Hiệp,nha-tho-tan-thanh-long-xuyen,Nhà Thờ Giáo Xứ Tân Thành,ten+toa-do (0.2 km)
+icath:tan-thuan-k-0-tan-hiep-long-xuyen,Nhà thờ Tân Thuận (K.0),Tân Hiệp,nha-tho-tan-thuan-long-xuyen,Nhà Thờ Giáo Xứ Tân Thuận,ten+hat (không có tọa độ)
+icath:thai-an-tan-hiep-long-xuyen,Nhà thờ Thái An,Tân Hiệp,nha-tho-thai-an-long-xuyen,Nhà Thờ Giáo Xứ Thái An,ten+toa-do (0.0 km)
+icath:trai-tim-tan-hiep-long-xuyen,Nhà thờ Trái Tim,Tân Hiệp,,,
+icath:trinh-vuong-tan-hiep-long-xuyen,Nhà thờ Trinh Vương,Tân Hiệp,,,
+icath:vo-nhiem-tan-hiep-long-xuyen,Nhà thờ Vô Nhiễm,Tân Hiệp,nha-tho-vo-nhiem-long-xuyen,Nhà Thờ Giáo Xứ Vô Nhiễm,ten+toa-do (0.0 km)
+icath:gx-mong-trieu-tan-thanh-long-xuyen,Nhà thờ Mông Triệu,Tân Thạnh,nha-tho-mong-trieu-long-xuyen,Nhà Thờ Giáo Xứ Mông Triệu,ten+toa-do (0.1 km)
+icath:tan-chu-tan-hiep-long-xuyen,Nhà thờ Tân Chu,Tân Thạnh,nha-tho-tan-chu-long-xuyen,Nhà Thờ Giáo Xứ Tân Chu,ten+toa-do (2.0 km)
+icath:lang-son-k-3a-tan-thanh-long-xuyen,Nhà thờ Lạng Sơn (K.3A),Tân Thạnh,,,
+icath:tan-bui-tan-hiep-long-xuyen,Nhà thờ Tân Bùi,Tân Thạnh,nha-tho-tan-bui-long-xuyen,Nhà Thờ Giáo Xứ Tân Bùi,ten+toa-do (0.1 km)
+icath:tan-thanh-dong-tam-tan-thanh-long-xuyen,Nhà thờ Tân Thành,Tân Thạnh,,,
+icath:thanh-giuse-tan-hiep-long-xuyen,Nhà thờ Thánh Giuse,Tân Thạnh,,,
+icath:thien-an-long-xuyen,Nhà thờ Thiên Ân,Tân Thạnh,,,
+icath:truyen-tin-tan-hiep-long-xuyen,Nhà thờ Truyền Tin,Tân Thạnh,,,
+icath:an-binh-rach-gia-long-xuyen,Nhà thờ An Bình,Vĩnh An,nha-tho-an-binh-long-xuyen,Nhà Thờ Giáo Xứ An Bình,ten+toa-do (0.0 km)
+icath:dong-cong-vinh-thanh-long-xuyen,Nhà thờ Đồng Công,Vĩnh An,nha-tho-dong-cong-long-xuyen,Nhà Thờ Giáo Xứ Đồng Công,ten+toa-do (0.0 km)
+icath:bac-xuyen-vinh-thanh-long-xuyen,Nhà thờ Bắc Xuyên,Vĩnh An,nha-tho-bac-xuyen-long-xuyen,Nhà Thờ Giáo Xứ Bắc Xuyên,ten+toa-do (2.3 km)
+icath:binh-thai-vinh-thanh-long-xuyen,Nhà thờ Bình Thái,Vĩnh An,nha-tho-binh-thai-long-xuyen,Nhà Thờ Giáo Xứ Bình Thái,ten+toa-do (2.0 km)
+icath:chau-long-vinh-thanh-long-xuyen,Nhà thờ Châu Long,Vĩnh An,nha-tho-chau-long-long-xuyen,Nhà Thờ Giáo Xứ Châu Long,ten+toa-do (0.0 km)
+icath:hieu-son-vinh-thanh-long-xuyen,Nhà thờ Hiếu Sơn,Vĩnh An,,,
+icath:long-binh-vinh-thanh-long-xuyen,Nhà thờ Long Bình,Vĩnh An,nha-tho-long-binh-long-xuyen,Nhà Thờ Giáo Xứ Long Bình,ten+toa-do (0.0 km)
+icath:martino-vinh-thanh-long-xuyen,Nhà thờ Martinô,Vĩnh An,nha-tho-martino-long-xuyen,Nhà Thờ Giáo Xứ Martinô,ten+toa-do (0.0 km)
+icath:gh-phat-diem-vinh-an-long-xuyen,Nhà thờ NT Giáo họ Phát Diệm,Vĩnh An,,,
+icath:thanh-mau-k-f2-vinh-an-long-xuyen,Nhà thờ Thánh Mẫu (K.F2),Vĩnh An,,,
+icath:bo-bao-vinh-thanh-long-xuyen,Nhà thờ Bờ Bao,Vĩnh Thạnh,,,
+icath:an-dung-vinh-thanh-long-xuyen,Nhà thờ An Dũng,Vĩnh Thạnh,,,
+icath:chau-thai-vinh-thanh-long-xuyen,Nhà thờ Châu Thái,Vĩnh Thạnh,nha-tho-chau-thai-long-xuyen,Nhà Thờ Giáo Xứ Châu Thái,ten+toa-do (0.3 km)
+icath:khiet-tam-vinh-thanh-long-xuyen,Nhà thờ Khiết Tâm,Vĩnh Thạnh,nha-tho-khiet-tam-long-xuyen,Nhà Thờ Giáo Xứ Khiết Tâm,ten+toa-do (0.3 km)
+icath:kim-hoa-vinh-thanh-long-xuyen,Nhà thờ Kim Hòa,Vĩnh Thạnh,nha-tho-kim-hoa-long-xuyen,Nhà Thờ Giáo Xứ Kim Hòa,ten+toa-do (0.3 km)
+icath:tan-hai-vinh-thanh-long-xuyen,Nhà thờ Tân Hải,Vĩnh Thạnh,nha-tho-tan-hai-long-xuyen,Nhà Thờ Giáo Xứ Tân Hải,ten+toa-do (0.3 km)
+icath:thanh-tam-vinh-thanh-long-xuyen,Nhà thờ Thánh Tâm,Vĩnh Thạnh,nha-tho-thanh-tam-long-xuyen-2,Nhà Thờ Giáo Xứ Thánh Tâm,ten+toa-do (0.0 km)
+icath:hai-hung-vinh-thanh-long-xuyen,Nhà thờ Hải Hưng,Vĩnh Thạnh,nha-tho-hai-hung-long-xuyen,Nhà Thờ Giáo Xứ Hải Hưng,ten+toa-do (0.0 km)
+icath:hieu-hiep-vinh-thanh-long-xuyen,Nhà thờ Hiếu Hiệp,Vĩnh Thạnh,nha-tho-hieu-hiep-long-xuyen,Nhà Thờ Giáo Xứ Hiếu Hiệp,ten+toa-do (2.7 km)
+icath:hieu-thuan-vinh-thanh-long-xuyen,Nhà thờ Hiếu Thuận,Vĩnh Thạnh,nha-tho-hieu-thuan-long-xuyen,Nhà Thờ Giáo Xứ Hiếu Thuận,ten+toa-do (0.0 km)
+icath:hop-tien-vinh-thanh-long-xuyen,Nhà thờ Hợp Tiến,Vĩnh Thạnh,nha-tho-hop-tien-long-xuyen,Nhà Thờ Giáo Xứ Hợp Tiến,ten+toa-do (0.0 km)
+icath:kim-an-vinh-thanh-long-xuyen,Nhà thờ Kim An,Vĩnh Thạnh,,,
+icath:kim-long-vinh-thanh-long-xuyen,Nhà thờ Kim Long,Vĩnh Thạnh,nha-tho-kim-long-long-xuyen,Nhà Thờ Giáo Xứ Kim Long,ten+toa-do (0.0 km)
+icath:kito-vua-vinh-thanh-long-xuyen,Nhà thờ Kitô Vua,Vĩnh Thạnh,nha-tho-kito-vua-long-xuyen-2,Nhà Thờ Giáo Xứ Kitô Vua,ten+toa-do (0.0 km)
+icath:long-thanh-k-c1-vinh-thanh-long-xuyen,Nhà thờ Long Thạnh (K.C1),Vĩnh Thạnh,,,
+icath:phung-hung-cong-16-vinh-thanh-long-xuyen,Nhà thờ Phụng Hưng - Cổng 16,Vĩnh Thạnh,,,
+icath:thanh-an-vinh-thanh-long-xuyen,Nhà thờ Thạnh An,Vĩnh Thạnh,nha-tho-thanh-an-long-xuyen,Nhà Thờ Giáo Xứ Thạnh An,ten+toa-do (0.0 km)
+icath:thanh-gia-vinh-thanh-long-xuyen,Nhà thờ Thánh Gia,Vĩnh Thạnh,nha-tho-thanh-gia-long-xuyen-2,Nhà Thờ Giáo Xứ Thánh Gia,ten+toa-do (0.0 km)
+icath:thanh-hai-vinh-thanh-long-xuyen,Nhà thờ Thanh Hải,Vĩnh Thạnh,nha-tho-thanh-hai-long-xuyen,Nhà Thờ Giáo Xứ Thanh Hải,ten+toa-do (0.0 km)
+icath:thanh-linh-vinh-thanh-long-xuyen,Nhà thờ Thánh Linh,Vĩnh Thạnh,nha-tho-thanh-linh-long-xuyen,Nhà Thờ Giáo Xứ Thánh Linh,ten+toa-do (0.0 km)
+icath:thanh-long-vinh-thanh-long-xuyen,Nhà thờ Thanh Long,Vĩnh Thạnh,nha-tho-thanh-long-long-xuyen,Nhà Thờ Giáo Xứ Thanh Long,ten+toa-do (0.0 km)
+icath:trinh-vuong-vinh-thanh-long-xuyen,Nhà thờ Trinh Vương,Vĩnh Thạnh,,,
+icath:dong-chua-quan-phong-portieux-tinh-dong-cu-lao-gieng,Dòng Chúa Quan Phòng Portieux - Tỉnh dòng Cù Lao Giêng,,,,
+icath:dong-thanh-gia,Dòng Thánh Gia,,,,
+icath:long-thanh-k-c2-long-xuyen,Nhà thờ Long Thạnh (K.C2),,,,
+icath:toa-giam-muc-long-xuyen,Nhà thờ Tòa Giám Mục Long Xuyên,,,,

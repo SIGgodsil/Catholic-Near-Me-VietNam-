@@ -1,0 +1,12 @@
+﻿parish_code,parish_name,field,value,note
+toa-giam-muc-can-tho,Tòa Giám Mục Cần Thơ,is_parish_church,no,Tòa giám mục không phải nhà thờ giáo xứ
+tra-long-tra-long-can-tho,Trà Lồng,latitude,9.6502915,"i-catholic geocode nhầm sang Tây Ninh; Google Maps 'Nhà Thờ Họ Đạo Trà Lồng' MM2M+496 Tỉnh Lộ 928B (2026-11-29)"
+tra-long-tra-long-can-tho,Trà Lồng,longitude,105.6833827,như trên
+tra-cu-tra-long-can-tho,Trà Cú,latitude,9.6261432,"i-catholic geocode nhầm sang Vĩnh Long; Google Maps 'Giáo xứ Trà Cú' JJGX+F54 (2026-11-29)"
+tra-cu-tra-long-can-tho,Trà Cú,longitude,105.6479491,như trên
+tan-thanh-tra-long-can-tho,Tân Thành,latitude,9.6028613,"i-catholic geocode nhầm sang Tây Ninh; Google Maps 'Họ Đạo Tân Thành' JJ3Q+46W (2026-11-29)"
+tan-thanh-tra-long-can-tho,Tân Thành,longitude,105.6380688,như trên
+vi-thuy-vi-thanh-can-tho,Vị Thủy,display_name,Nhà thờ Thánh Giuse,"người dùng xác nhận 2026-11-29: nhà thờ Thánh Giuse thuộc giáo xứ Vị Thủy"
+vi-thuy-vi-thanh-can-tho,Vị Thủy,latitude,9.759011528398576,người dùng cung cấp 2026-11-29
+vi-thuy-vi-thanh-can-tho,Vị Thủy,longitude,105.52565188782616,người dùng cung cấp 2026-11-29
+hoa-binh-bac-lieu-can-tho,Hòa Bình,exclude,yes,"người dùng yêu cầu bỏ 2026-11-29 (không có tọa độ, không có giờ lễ)"

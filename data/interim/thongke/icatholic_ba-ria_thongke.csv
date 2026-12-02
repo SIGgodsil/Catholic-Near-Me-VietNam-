@@ -1,0 +1,200 @@
+﻿Thống kê nhà thờ thiếu địa chỉ / tọa độ / ngày giờ lễ,,,,,,,,,,,,,,,,,,,
+Mỗi nhà thờ được tính 1 lần (theo church_id). Tự cập nhật khi sửa dữ liệu nguồn.,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+Chỉ tiêu,Số nhà thờ,,,,,,,,,,,Bảng phụ: church_id,Tên,Giáo hạt,Số dòng,Thiếu địa chỉ,Thiếu tọa độ,Thiếu ngày giờ lễ,Số mục thiếu
+Tổng số nhà thờ,110,,,,,,,,,,,icath:chinh-toa-ba-ria-ba-ria-ba-ria,Nhà thờ Chánh Tòa Bà Rịa,Bà Rịa,16,0,0,0,0
+Thiếu địa chỉ,9,,,,,,,,,,,icath:dung-lac-ba-ria-ba-ria,Nhà thờ Dũng Lạc,Bà Rịa,8,0,0,0,0
+Thiếu tọa độ,8,,,,,,,,,,,icath:dat-do-ba-ria-ba-ria,Nhà thờ Đất Đỏ,Bà Rịa,10,0,0,0,0
+Thiếu ngày giờ lễ,20,,,,,,,,,,,icath:hai-lam-ba-ria-ba-ria,Nhà thờ Hải Lâm,Bà Rịa,17,0,0,0,0
+Thiếu cả 3 mục,8,,,,,,,,,,,icath:long-dien-ba-ria-ba-ria,Nhà thờ Long Điền,Bà Rịa,14,0,0,0,0
+Thiếu ít nhất 1 mục,20,,,,,,,,,,,icath:long-hai-ba-ria-ba-ria,Nhà thờ Long Hải,Bà Rịa,14,0,0,0,0
+,,,,,,,,,,,,icath:long-kien-ba-ria-ba-ria,Nhà thờ Long Kiên,Bà Rịa,9,0,0,0,0
+Danh sách nhà thờ thiếu dữ liệu,,,,,,,,,,,,icath:long-tam-ba-ria-ba-ria,Nhà thờ Long Tâm,Bà Rịa,15,0,0,0,0
+church_id,Tên,Giáo hạt,Số dòng,Địa chỉ,Tọa độ,Ngày giờ lễ,Số mục thiếu,Dòng trong dataset,,,,icath:long-tan-ba-ria-ba-ria,Nhà thờ Long Tân,Bà Rịa,9,0,0,0,0
+icath:tam-phuoc-ba-ria-ba-ria,Nhà thờ Tam Phước,Bà Rịa,1,Thiếu,,Thiếu,2,207,,,,icath:long-toan-ba-ria-ba-ria,Nhà thờ Long Toàn,Bà Rịa,15,0,0,0,0
+icath:phuoc-an-binh-gia-ba-ria-2,Nhà thờ Phước An,Bình Giã,1,Thiếu,Thiếu,Thiếu,3,346,,,,icath:phuoc-binh-ba-ria-ba-ria,Nhà thờ Phước Bình,Bà Rịa,15,0,0,0,0
+icath:dan-vien-xito-thanh-mau-phuoc-hai,Đan viện Xitô Thánh Mẫu Phước Hải,Long Hương,1,,,Thiếu,1,531,,,,icath:phuoc-hai-ba-ria-ba-ria,Nhà thờ Phước Hải,Bà Rịa,9,0,0,0,0
+icath:dan-vien-xito-thanh-mau-phuoc-hiep,Đan viện Xitô Thánh Mẫu Phước Hiệp,Long Hương,1,,,Thiếu,1,532,,,,icath:phuoc-hung-ba-ria-ba-ria,Nhà thờ Phước Hưng,Bà Rịa,13,0,0,0,0
+icath:dan-vien-xito-thanh-mau-phuoc-son,Đan viện Xitô Thánh Mẫu Phước Sơn,Long Hương,1,,,Thiếu,1,533,,,,icath:phuoc-lam-ba-ria-ba-ria,Nhà thờ Phước Lâm,Bà Rịa,16,0,0,0,0
+icath:dan-vien-xito-thanh-mau-phuoc-thien,Đan viện Xitô Thánh Mẫu Phước Thiên,Long Hương,1,,,Thiếu,1,534,,,,icath:phuoc-tan-ba-ria-ba-ria,Nhà thờ Phước Tân,Bà Rịa,12,0,0,0,0
+icath:dan-vien-xito-thanh-mau-thien-phuoc,Đan viện Xitô Thánh Mẫu Thiên Phước,Long Hương,1,,,Thiếu,1,535,,,,icath:phuoc-thai-ba-ria-ba-ria,Nhà thờ Phước Thái,Bà Rịa,3,0,0,0,0
+icath:phuoc-hiep-long-huong-ba-ria,Nhà thờ Phước Hiệp,Long Hương,1,Thiếu,Thiếu,Thiếu,3,640,,,,icath:phuoc-tinh-ba-ria-ba-ria,Nhà thờ Phước Tỉnh,Bà Rịa,10,0,0,0,0
+icath:song-xoai-long-huong-ba-ria,Nhà thờ Sông Xoài,Long Hương,1,Thiếu,Thiếu,Thiếu,3,672,,,,icath:tam-phuoc-ba-ria-ba-ria,Nhà thờ Tam Phước,Bà Rịa,1,1,0,1,2
+icath:hai-minh-vung-tau-ba-ria,Nhà thờ Hải Minh,Vũng Tàu,1,Thiếu,Thiếu,Thiếu,3,758,,,,icath:tan-phuoc-ba-ria-ba-ria,Nhà thờ Tân Phước,Bà Rịa,11,0,0,0,0
+icath:trung-tam-hanh-huong-chua-kito-vua-gh-vung-tau-gp-ba-ria,Trung Tâm Hành Hương Chúa Kitô Vua,Vũng Tàu,1,,,Thiếu,1,863,,,,icath:thanh-an-ba-ria-ba-ria,Nhà thờ Thanh An,Bà Rịa,10,0,0,0,0
+icath:binh-thang-xuyen-moc-ba-ria,Nhà thờ Bình Thắng,Xuyên Mộc,1,Thiếu,Thiếu,Thiếu,3,909,,,,icath:thu-luu-ba-ria-ba-ria,Nhà thờ Thủ Lựu,Bà Rịa,10,0,0,0,0
+icath:hoa-binh-xuyen-moc-ba-ria,Nhà thờ Hòa Bình,Xuyên Mộc,1,Thiếu,Thiếu,Thiếu,3,941,,,,icath:binh-ba-binh-gia-ba-ria,Nhà thờ Bình Ba,Bình Giã,9,0,0,0,0
+icath:hoa-tam-xuyen-moc-ba-ria,Nhà thờ Hòa Tâm,Xuyên Mộc,1,Thiếu,Thiếu,Thiếu,3,990,,,,icath:da-bac-binh-gia-ba-ria,Nhà thờ Đá Bạc,Bình Giã,8,0,0,0,0
+icath:hoa-vinh-xuyen-moc-ba-ria,Nhà thờ Hòa Vinh,Xuyên Mộc,1,Thiếu,Thiếu,Thiếu,3,1016,,,,icath:dong-tien-binh-gia-ba-ria,Nhà thờ Đồng Tiến,Bình Giã,9,0,0,0,0
+icath:dong-nu-tro-the-thanh-tam-chua-giesu,Dòng Nữ Trợ Thế Thánh Tâm Chúa Giêsu,,1,,,Thiếu,1,1073,,,,icath:duc-hiep-binh-gia-ba-ria,Nhà thờ Đức Hiệp,Bình Giã,9,0,0,0,0
+icath:hoi-dong-men-thanh-gia-ba-ria,Hội dòng Mến Thánh Giá Bà Rịa,,1,,,Thiếu,1,1074,,,,icath:duc-my-binh-gia-ba-ria,Nhà thờ Đức Mỹ,Bình Giã,12,0,0,0,0
+icath:hoi-dong-nu-da-minh-duc-maria-vo-nhiem-ba-ria,"Hội Dòng Nữ Đa Minh Đức Maria Vô Nhiễm, Bà Rịa",,1,,,Thiếu,1,1075,,,,icath:huu-phuoc-binh-gia-ba-ria,Nhà thờ Hữu Phước,Bình Giã,15,0,0,0,0
+icath:nha-tho-mo-ba-ria,Nhà thờ NT Mồ các Vị Tử đạo Bà Rịa,,1,,,Thiếu,1,1076,,,,icath:kim-long-binh-gia-ba-ria,Nhà thờ Kim Long,Bình Giã,10,0,0,0,0
+icath:toa-giam-muc-ba-ria,Nhà thờ Tòa Giám Mục Bà Rịa,,1,,,Thiếu,1,1077,,,,icath:lang-cat-binh-gia-ba-ria,Nhà thờ Láng Cát,Bình Giã,15,0,0,0,0
+,,,,,,,,,,,,icath:mai-khoi-binh-gia-ba-ria,Nhà thờ Mai Khôi,Bình Giã,9,0,0,0,0
+,,,,,,,,,,,,icath:ngai-giao-binh-gia-ba-ria,Nhà thờ Ngãi Giao,Bình Giã,11,0,0,0,0
+,,,,,,,,,,,,icath:phuoc-an-binh-gia-ba-ria-2,Nhà thờ Phước An,Bình Giã,1,1,1,1,3
+,,,,,,,,,,,,icath:phuoc-an-binh-gia-ba-ria,Nhà thờ Phước Ân,Bình Giã,10,0,0,0,0
+,,,,,,,,,,,,icath:phuoc-chi-binh-gia-ba-ria,Nhà thờ Phước Chí,Bình Giã,9,0,0,0,0
+,,,,,,,,,,,,icath:quang-nghe-binh-gia-ba-ria,Nhà thờ Quảng Nghệ,Bình Giã,12,0,0,0,0
+,,,,,,,,,,,,icath:quang-thanh-binh-gia-ba-ria,Nhà thờ Quảng Thành,Bình Giã,9,0,0,0,0
+,,,,,,,,,,,,icath:ruong-tre-binh-gia-ba-ria,Nhà thờ Ruộng Tre,Bình Giã,8,0,0,0,0
+,,,,,,,,,,,,icath:son-binh-binh-gia-ba-ria,Nhà thờ Sơn Bình,Bình Giã,12,0,0,0,0
+,,,,,,,,,,,,icath:son-hoa-binh-gia-ba-ria,Nhà thờ Sơn Hòa,Bình Giã,15,0,0,0,0
+,,,,,,,,,,,,icath:suoi-rao-binh-gia-ba-ria,Nhà thờ Suối Rao,Bình Giã,3,0,0,0,0
+,,,,,,,,,,,,icath:tan-binh-binh-gia-ba-ria,Nhà thờ Tân Bình,Bình Giã,8,0,0,0,0
+,,,,,,,,,,,,icath:thien-phuoc-binh-gia-ba-ria,Nhà thờ Thiện Phước,Bình Giã,5,0,0,0,0
+,,,,,,,,,,,,icath:vinh-chau-binh-gia-ba-ria,Nhà thờ Vinh Châu,Bình Giã,14,0,0,0,0
+,,,,,,,,,,,,icath:vinh-ha-binh-gia-ba-ria,Nhà thờ Vinh Hà,Bình Giã,14,0,0,0,0
+,,,,,,,,,,,,icath:vinh-trung-binh-gia-ba-ria,Nhà thờ Vinh Trung,Bình Giã,14,0,0,0,0
+,,,,,,,,,,,,icath:xuan-son-binh-gia-ba-ria,Nhà thờ Xuân Sơn,Bình Giã,14,0,0,0,0
+,,,,,,,,,,,,icath:xuan-truong-binh-gia-ba-ria,Nhà thờ Xuân Trường,Bình Giã,8,0,0,0,0
+,,,,,,,,,,,,icath:chau-pha-long-huong-ba-ria,Nhà thờ Châu Pha,Long Hương,14,0,0,0,0
+,,,,,,,,,,,,icath:chu-hai-long-huong-ba-ria,Nhà thờ Chu Hải,Long Hương,15,0,0,0,0
+,,,,,,,,,,,,icath:dan-vien-xito-thanh-mau-phuoc-hai,Đan viện Xitô Thánh Mẫu Phước Hải,Long Hương,1,0,0,1,1
+,,,,,,,,,,,,icath:dan-vien-xito-thanh-mau-phuoc-hiep,Đan viện Xitô Thánh Mẫu Phước Hiệp,Long Hương,1,0,0,1,1
+,,,,,,,,,,,,icath:dan-vien-xito-thanh-mau-phuoc-son,Đan viện Xitô Thánh Mẫu Phước Sơn,Long Hương,1,0,0,1,1
+,,,,,,,,,,,,icath:dan-vien-xito-thanh-mau-phuoc-thien,Đan viện Xitô Thánh Mẫu Phước Thiên,Long Hương,1,0,0,1,1
+,,,,,,,,,,,,icath:dan-vien-xito-thanh-mau-thien-phuoc,Đan viện Xitô Thánh Mẫu Thiên Phước,Long Hương,1,0,0,1,1
+,,,,,,,,,,,,icath:dong-hai-long-huong-ba-ria,Nhà thờ Đông Hải,Long Hương,12,0,0,0,0
+,,,,,,,,,,,,icath:hai-son-long-huong-ba-ria,Nhà thờ Hải Sơn,Long Hương,14,0,0,0,0
+,,,,,,,,,,,,icath:gx-kim-dinh-gh-long-huong-gp-ba-ria,Nhà thờ Kim Dinh,Long Hương,10,0,0,0,0
+,,,,,,,,,,,,icath:kim-hai-long-huong-ba-ria,Nhà thờ Kim Hải,Long Hương,12,0,0,0,0
+,,,,,,,,,,,,icath:lam-son-long-huong-ba-ria,Nhà thờ Lam Sơn,Long Hương,16,0,0,0,0
+,,,,,,,,,,,,icath:long-huong-long-huong-ba-ria,Nhà thờ Long Hương,Long Hương,15,0,0,0,0
+,,,,,,,,,,,,icath:ngoc-ha-long-huong-ba-ria,Nhà thờ Ngọc Hà,Long Hương,14,0,0,0,0
+,,,,,,,,,,,,icath:phu-ha-long-huong-ba-ria,Nhà thờ Phú Hà,Long Hương,11,0,0,0,0
+,,,,,,,,,,,,icath:phuoc-hiep-long-huong-ba-ria,Nhà thờ Phước Hiệp,Long Hương,1,1,1,1,3
+,,,,,,,,,,,,icath:phuoc-loc-long-huong-ba-ria,Nhà thờ Phước Lộc,Long Hương,16,0,0,0,0
+,,,,,,,,,,,,icath:song-vinh-long-huong-ba-ria,Nhà thờ Song Vĩnh,Long Hương,15,0,0,0,0
+,,,,,,,,,,,,icath:song-xoai-long-huong-ba-ria,Nhà thờ Sông Xoài,Long Hương,1,1,1,1,3
+,,,,,,,,,,,,icath:thanh-phong-long-huong-ba-ria,Nhà thờ Thanh Phong,Long Hương,16,0,0,0,0
+,,,,,,,,,,,,icath:xuan-ha-long-huong-ba-ria,Nhà thờ Xuân Hà,Long Hương,10,0,0,0,0
+,,,,,,,,,,,,icath:xuan-ngoc-long-huong-ba-ria,Nhà thờ Xuân Ngọc,Long Hương,10,0,0,0,0
+,,,,,,,,,,,,icath:ben-da-vung-tau-ba-ria,Nhà thờ Bến Đá,Vũng Tàu,15,0,0,0,0
+,,,,,,,,,,,,icath:dong-xuyen-vung-tau-ba-ria,Nhà thờ Đông Xuyên,Vũng Tàu,10,0,0,0,0
+,,,,,,,,,,,,icath:hai-an-vung-tau-ba-ria,Nhà thờ Hải An,Vũng Tàu,11,0,0,0,0
+,,,,,,,,,,,,icath:hai-dang-vung-tau-ba-ria,Nhà thờ Hải Đăng,Vũng Tàu,13,0,0,0,0
+,,,,,,,,,,,,icath:hai-minh-vung-tau-ba-ria,Nhà thờ Hải Minh,Vũng Tàu,1,1,1,1,3
+,,,,,,,,,,,,icath:hai-xuan-vung-tau-ba-ria,Nhà thờ Hải Xuân,Vũng Tàu,14,0,0,0,0
+,,,,,,,,,,,,icath:nam-binh-vung-tau-ba-ria,Nhà thờ Nam Bình,Vũng Tàu,9,0,0,0,0
+,,,,,,,,,,,,icath:nam-dong-vung-tau-ba-ria,Nhà thờ Nam Đồng,Vũng Tàu,15,0,0,0,0
+,,,,,,,,,,,,icath:phuoc-thanh-vung-tau-ba-ria,Nhà thờ Phước Thành,Vũng Tàu,14,0,0,0,0
+,,,,,,,,,,,,icath:sao-mai-vung-tau-ba-ria,Nhà thờ Sao Mai,Vũng Tàu,11,0,0,0,0
+,,,,,,,,,,,,icath:tan-chau-vung-tau-ba-ria,Nhà thờ Tân Châu,Vũng Tàu,14,0,0,0,0
+,,,,,,,,,,,,icath:thuy-giang-vung-tau-ba-ria,Nhà thờ Thủy Giang,Vũng Tàu,12,0,0,0,0
+,,,,,,,,,,,,icath:trung-dong-vung-tau-ba-ria,Nhà thờ Trung Đồng,Vũng Tàu,15,0,0,0,0
+,,,,,,,,,,,,icath:trung-tam-hanh-huong-chua-kito-vua-gh-vung-tau-gp-ba-ria,Trung Tâm Hành Hương Chúa Kitô Vua,Vũng Tàu,1,0,0,1,1
+,,,,,,,,,,,,icath:bai-dau-vung-tau-ba-ria,Trung Tâm Hành Hương Đức Mẹ Bãi Dâu,Vũng Tàu,16,0,0,0,0
+,,,,,,,,,,,,icath:vung-tau-vung-tau-ba-ria,Nhà thờ Vũng Tàu,Vũng Tàu,18,0,0,0,0
+,,,,,,,,,,,,icath:binh-chau-xuyen-moc-ba-ria,Nhà thờ Bình Châu,Xuyên Mộc,11,0,0,0,0
+,,,,,,,,,,,,icath:binh-thang-xuyen-moc-ba-ria,Nhà thờ Bình Thắng,Xuyên Mộc,1,1,1,1,3
+,,,,,,,,,,,,icath:bong-trang-xuyen-moc-ba-ria,Nhà thờ Bông Trang,Xuyên Mộc,10,0,0,0,0
+,,,,,,,,,,,,icath:ghbl-tan-lam-xuyen-moc-ba-ria,Nhà thờ GHBL Tân Lâm,Xuyên Mộc,9,0,0,0,0
+,,,,,,,,,,,,icath:hoa-an-xuyen-moc-ba-ria,Nhà thờ Hòa An,Xuyên Mộc,12,0,0,0,0
+,,,,,,,,,,,,icath:hoa-binh-xuyen-moc-ba-ria,Nhà thờ Hòa Bình,Xuyên Mộc,1,1,1,1,3
+,,,,,,,,,,,,icath:hoa-hoi-xuyen-moc-ba-ria,Nhà thờ Hòa Hội,Xuyên Mộc,12,0,0,0,0
+,,,,,,,,,,,,icath:hoa-hung-xuyen-moc-ba-ria,Nhà thờ Hòa Hưng,Xuyên Mộc,8,0,0,0,0
+,,,,,,,,,,,,icath:hoa-lam-xuyen-moc-ba-ria,Nhà thờ Hòa Lâm,Xuyên Mộc,9,0,0,0,0
+,,,,,,,,,,,,icath:hoa-phuoc-xuyen-moc-ba-ria,Nhà thờ Hòa Phước,Xuyên Mộc,10,0,0,0,0
+,,,,,,,,,,,,icath:hoa-son-xuyen-moc-ba-ria,Nhà thờ Hòa Sơn,Xuyên Mộc,9,0,0,0,0
+,,,,,,,,,,,,icath:hoa-tam-xuyen-moc-ba-ria,Nhà thờ Hòa Tâm,Xuyên Mộc,1,1,1,1,3
+,,,,,,,,,,,,icath:hoa-tan-xuyen-moc-ba-ria,Nhà thờ Hòa Tân,Xuyên Mộc,9,0,0,0,0
+,,,,,,,,,,,,icath:hoa-thuan-xuyen-moc-ba-ria,Nhà thờ Hòa Thuận,Xuyên Mộc,16,0,0,0,0
+,,,,,,,,,,,,icath:hoa-vinh-xuyen-moc-ba-ria,Nhà thờ Hòa Vinh,Xuyên Mộc,1,1,1,1,3
+,,,,,,,,,,,,icath:hoa-xuan-xuyen-moc-ba-ria,Nhà thờ Hòa Xuân,Xuyên Mộc,15,0,0,0,0
+,,,,,,,,,,,,icath:ho-tram-xuyen-moc-ba-ria,Nhà thờ Hồ Tràm,Xuyên Mộc,9,0,0,0,0
+,,,,,,,,,,,,icath:phu-vinh-xuyen-moc-ba-ria,Nhà thờ Phú Vinh,Xuyên Mộc,13,0,0,0,0
+,,,,,,,,,,,,icath:van-coi-xuyen-moc-ba-ria,Nhà thờ Văn Côi,Xuyên Mộc,10,0,0,0,0
+,,,,,,,,,,,,icath:con-son,Nhà thờ Côn Sơn,Bà Rịa,9,0,0,0,0
+,,,,,,,,,,,,icath:dong-nu-tro-the-thanh-tam-chua-giesu,Dòng Nữ Trợ Thế Thánh Tâm Chúa Giêsu,,1,0,0,1,1
+,,,,,,,,,,,,icath:hoi-dong-men-thanh-gia-ba-ria,Hội dòng Mến Thánh Giá Bà Rịa,,1,0,0,1,1
+,,,,,,,,,,,,icath:hoi-dong-nu-da-minh-duc-maria-vo-nhiem-ba-ria,"Hội Dòng Nữ Đa Minh Đức Maria Vô Nhiễm, Bà Rịa",,1,0,0,1,1
+,,,,,,,,,,,,icath:nha-tho-mo-ba-ria,Nhà thờ NT Mồ các Vị Tử đạo Bà Rịa,,1,0,0,1,1
+,,,,,,,,,,,,icath:toa-giam-muc-ba-ria,Nhà thờ Tòa Giám Mục Bà Rịa,,1,0,0,1,1
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,

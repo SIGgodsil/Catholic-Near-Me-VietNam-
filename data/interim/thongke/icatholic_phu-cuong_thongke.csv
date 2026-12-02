@@ -1,0 +1,28 @@
+﻿"Thống kê nhà thờ thiếu địa chỉ, tọa độ, giờ lễ",,,,,,,
+Chỉ liệt kê các nhà thờ còn thiếu ít nhất 1 mục (mỗi nhà thờ có thể có nhiều dòng giờ lễ; bị coi là thiếu khi không dòng nào có dữ liệu). Cột H = số dòng tương ứng trên sheet dataset.,,,,,,,
+,,,,,,,
+Chỉ tiêu,Số nhà thờ,% tổng,,,,,
+Tổng số nhà thờ,130,100.0%,,,,,
+Thiếu địa chỉ,3,2.3%,,,,,
+Thiếu tọa độ,3,2.3%,,,,,
+Thiếu ngày/giờ lễ,16,12.3%,,,,,
+Thiếu ít nhất 1 mục,17,13.1%,,,,,
+Đủ cả 3 mục,113,86.9%,,,,,
+Mã nhà thờ,Tên nhà thờ,Giáo hạt,Địa chỉ,Tọa độ,Ngày/giờ lễ,Số mục thiếu,Dòng trong dataset
+icath:an-tay-phu-cuong,Nhà thờ An Tây,Bến Cát,,,Thiếu,1,2
+icath:dong-con-duc-me-nam-vang-phu-cuong,Dòng Con Đức Mẹ Nam Vang - Phú Cường,,,,Thiếu,1,1253
+icath:dong-nu-tu-duc-maria,Dòng Nữ Tu Đức Maria,,,,Thiếu,1,1261
+icath:dong-nu-tu-thanh-gia,Dòng Nữ Tu Thánh Giá,,,,Thiếu,1,1262
+icath:dan-vien-phu-cuong,Đan viện Cát Minh Thánh Giuse Phú Cường,,,,Thiếu,1,1263
+icath:hoi-dong-nu-da-minh-duc-me-man-coi-phu-cuong,"Hội Dòng Nữ Đa Minh Đức Mẹ Mân Côi, Phú Cường",,,,Thiếu,1,1264
+icath:thien-an-phu-cuong,Nhà thờ Thiên Ân,Tây Ninh,,,Thiếu,1,1265
+icath:tinh-dong-thua-sai-duc-tin-viet-nam-m-f,Tỉnh dòng Thừa sai Đức tin Việt Nam (M.F.),,,,Thiếu,1,1266
+icath:toa-giam-muc-phu-cuong,Nhà thờ Tòa Giám Mục Phú Cường,Phú Cường,,,Thiếu,1,1267
+icath:trung-tam-muc-vu-giao-phan-phu-cuong,Trung Tâm Mục Vụ Giáo Phận Phú Cường,Phú Cường,,,Thiếu,1,1268
+gppc:7766e5a6-1fa3-465d-92e0-662caf1e854a,Nhà thờ Tam Lập,Phước Thành,Thiếu,,Thiếu,2,1269
+gppc:d3d33d97-98c5-480a-bb43-1aa35a726616,Nhà thờ Phước Hoà,Phước Thành,,,Thiếu,1,1270
+gppc:2d42407d-d402-4acb-b921-71bc3772ba6f,Nhà thờ Tân An,Phú Cường,,,Thiếu,1,1271
+gppc:f4b3a19c-f317-4479-ae89-9306e56a14b4,Nhà thờ Uyên Hưng,Phú Cường,Thiếu,Thiếu,Thiếu,3,1272
+gppc:fbf7e6e5-8f8b-47ec-a836-22af8c8a3aec,Nhà thờ Long Tân,Bến Cát,,Thiếu,Thiếu,2,1320
+gppc:579f6e58-15ac-4715-bf36-5134958376f8,Nhà thờ Đồng Tâm,Bình Long,Thiếu,,,1,"1321, 1322, 1323, 1324, 1325, 1326, 1327"
+gppc:b64076b0-8bb1-4c1a-bee0-16cb7d9c6200,Nhà thờ Lộc An,Bình Long,,Thiếu,Thiếu,2,1349
