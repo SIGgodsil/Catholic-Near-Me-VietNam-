@@ -22,7 +22,8 @@ class BotResponse:
     context: Context | None = None   # truyền lại vào answer() ở lượt sau
 
 
-SCOPE_NOTE = "Dữ liệu hiện có 207 nhà thờ thuộc Tổng Giáo phận Sài Gòn (nguồn tgpsaigon.net)."
+SCOPE_NOTE = ("Dữ liệu hiện có 1425 nhà thờ thuộc Tổng Giáo phận Sài Gòn và các giáo phận Long Xuyên, Cần Thơ, "
+              "Vĩnh Long, Xuân Lộc, Bà Rịa, Phú Cường, Mỹ Tho.")
 
 NEAR_RADIUS_KM = 3.0
 # "gần tôi", "gần đây", "gần nhất", "quanh đây"...

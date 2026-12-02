@@ -12,11 +12,18 @@ from .normalize import norm, norm_district, norm_name, norm_ward
 NAME_THRESHOLD = 85
 LOC_THRESHOLD = 88
 
-# Toàn bộ dataset là TGP Sài Gòn / TP.HCM: các tên này nghĩa là "không lọc thêm".
+# Tên gọi Sài Gòn / TP.HCM: hiểu là các nhà thờ thuộc TGP Sài Gòn (dataset có cả các giáo phận khác).
 CITY_ALIASES = {"sai gon", "saigon", "tp hcm", "tphcm", "hcm", "ho chi minh", "tp ho chi minh",
                 "thanh pho ho chi minh", "thanh pho hcm", "sg"}
-DIOCESE_ALIASES = CITY_ALIASES | {"tong giao phan sai gon", "tgp sai gon", "giao phan sai gon",
-                                  "tong giao phan tp hcm", "tgp sg", "tong giao phan thanh pho ho chi minh"}
+SAIGON_KEY = "sai gon"
+SAIGON_NOTE = "Hiểu “{}” là các nhà thờ thuộc Tổng Giáo phận Sài Gòn."
+_DIOCESE_PREFIX = re.compile(r"^(?:tong giao phan|giao phan|tgp|gp)\s+")
+
+
+def diocese_key(s: str | None) -> str:
+    """'Giáo phận Xuân Lộc', 'GP xuan loc' -> 'xuan loc'; mọi tên gọi Sài Gòn/TP.HCM -> 'sai gon'."""
+    q = _DIOCESE_PREFIX.sub("", norm(s))
+    return SAIGON_KEY if q in CITY_ALIASES else q
 
 
 @dataclass
@@ -70,6 +77,7 @@ def _churches() -> list[dict]:
     for r in rows:
         r["districts_set"] = [d for d in r["districts_norm"].split("|") if d]
         r["wards_set"] = [w for w in r["wards_norm"].split("|") if w]
+        r["diocese_key"] = diocese_key(r.get("diocese"))
     return rows
 
 
@@ -197,14 +205,13 @@ def search(f: Filters) -> SearchResult:
     unknown: list[str] = []
     notes: list[str] = []
 
+    candidates = churches
     if f.diocese:
-        if norm(f.diocese) in DIOCESE_ALIASES or norm(f.diocese).endswith("sai gon"):
-            notes.append("Toàn bộ dữ liệu thuộc Tổng Giáo phận Sài Gòn.")
-        else:
+        key = diocese_key(f.diocese)
+        candidates = [c for c in candidates if c["diocese_key"] and _fuzzy_eq(key, c["diocese_key"])]
+        if not candidates:
             unknown.append(f"giáo phận “{f.diocese}”")
             return SearchResult([], unknown, notes)
-
-    candidates = churches
     if f.church_ids:
         # Giữ thứ tự của church_ids (vd. gần nhất trước khi tìm quanh vị trí người dùng).
         order = {cid: i for i, cid in enumerate(f.church_ids)}
@@ -213,7 +220,8 @@ def search(f: Filters) -> SearchResult:
         if not raw:
             continue
         if norm(raw) in CITY_ALIASES:
-            notes.append("Toàn bộ dữ liệu nằm ở TP.HCM.")
+            candidates = [c for c in candidates if c["diocese_key"] == SAIGON_KEY]
+            notes.append(SAIGON_NOTE.format(raw))
             continue
         candidates = [c for c in candidates if _match_location(c, raw, kind)]
         if not candidates:

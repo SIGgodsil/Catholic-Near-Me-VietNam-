@@ -443,7 +443,13 @@ def write_xlsx(path: Path, out: list[dict], fields: list[str], new_cells: dict[i
             tk.cell(r, h["Dòng cuối"]).value = b
     tmp = path.with_name(path.stem + ".tmp.xlsx")
     wb.save(tmp)
-    tmp.replace(path)
+    try:
+        tmp.replace(path)
+    except PermissionError:
+        # file OneDrive (reparse point) không cho thay thế bằng file khác, nhưng vẫn cho ghi đè nội dung
+        import shutil
+        shutil.copyfile(tmp, path)
+        tmp.unlink()
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -18,6 +18,7 @@ CREATE TABLE churches (
     church_id TEXT UNIQUE NOT NULL,
     name TEXT NOT NULL,
     parish_name TEXT NOT NULL,
+    diocese TEXT NOT NULL,         -- vd 'Giáo phận Xuân Lộc'; trống nếu CSV không có cột diocese
     name_norm TEXT NOT NULL,
     address TEXT NOT NULL,
     address_norm TEXT NOT NULL,
@@ -76,11 +77,11 @@ def build(csv_path: Path, db_path: Path) -> None:
         if key not in ids:
             districts, wards = parse_address(r["tgpsg_parish_address"])
             cur = con.execute(
-                "INSERT INTO churches (church_id, name, parish_name, name_norm, address, address_norm,"
+                "INSERT INTO churches (church_id, name, parish_name, diocese, name_norm, address, address_norm,"
                 " districts, districts_norm, wards, wards_norm, latitude, longitude, parish_url, mass_url,"
-                " phone, email, website) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " phone, email, website) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
-                    key, r["display_name"].strip(), r["tgpsg_parish_name"].strip(),
+                    key, r["display_name"].strip(), r["tgpsg_parish_name"].strip(), (r.get("diocese") or "").strip(),
                     norm_name(r["tgpsg_parish_name"]),
                     r["tgpsg_parish_address"].strip(), norm(r["tgpsg_parish_address"]),
                     "|".join(districts), "|".join(norm_district(d) for d in districts),
