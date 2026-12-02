@@ -1,37 +1,61 @@
-// Điều phối trang: định vị, tìm địa chỉ, gọi API và hiển thị kết quả.
-import { fetchHealth, fetchNearby, geocode } from "./api.js";
-import { esc, formatDistance } from "./format.js";
+// Điều phối trang chủ: định vị GPS, ghim vị trí trên bản đồ, gọi API và hiển thị kết quả, tab Đã lưu.
+import { fetchHealth, fetchNearby } from "./api.js";
+import { churchUrl, esc, formatDistance, nextMassText } from "./format.js";
+import { reducedMotion, replay, toast } from "./fx.js";
 import { createMap } from "./map.js";
-import { nextMassText } from "./popup.js";
+import { isSaved, listSaved, onSavedChange, removeSaved } from "./saved.js";
 import { state } from "./state.js";
 
 const RADIUS_CHOICES_KM = [0.5, 1, 2, 3, 5];
 const DEFAULT_RADIUS_KM = 3;
 const RADIUS_STORAGE_KEY = "radiusKm";
-const POOR_ACCURACY_M = 500; // sai số GPS lớn hơn mức này thì gợi ý nhập địa chỉ
+const LAST_LOCATION_KEY = "lastLocation"; // sessionStorage, dùng chung với trang chi tiết
+const POOR_ACCURACY_M = 500; // sai số GPS lớn hơn mức này thì gợi ý ghim vị trí
 const GEO_OPTIONS = { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 };
 const REFRESH_MS = 60_000; // cập nhật "còn X phút" và ghim lễ sắp diễn ra
+const PIN_MIN_ZOOM = 15;
 
 const els = {
   locateBtn: document.getElementById("locate-btn"),
-  form: document.getElementById("search-form"),
-  input: document.getElementById("search-input"),
-  results: document.getElementById("search-results"),
+  pinBtn: document.getElementById("pin-btn"),
   status: document.getElementById("status"),
   list: document.getElementById("church-list"),
   radiusSlider: document.getElementById("radius-slider"),
   radiusValue: document.getElementById("radius-value"),
+  tabs: [document.getElementById("tab-results"), document.getElementById("tab-saved")],
+  panels: [document.getElementById("panel-results"), document.getElementById("panel-saved")],
+  tablist: document.querySelector(".tabs"),
+  savedList: document.getElementById("saved-list"),
+  savedCount: document.getElementById("saved-count"),
+  mapEl: document.getElementById("map"),
+  pinOverlay: document.getElementById("pin-overlay"),
+  pinBar: document.getElementById("pin-bar"),
+  pinConfirm: document.getElementById("pin-confirm"),
+  pinCancel: document.getElementById("pin-cancel"),
 };
+
+// ---------- Lưu trữ an toàn (chế độ riêng tư có thể chặn) ----------
+
+function storageGet(store, key) {
+  try {
+    return store.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function storageSet(store, key, value) {
+  try {
+    store.setItem(key, value);
+  } catch {
+    // Không lưu được thì chỉ áp dụng cho lần này.
+  }
+}
 
 // ---------- Bán kính tìm (nhớ lựa chọn cho lần mở sau) ----------
 
 function loadRadius() {
-  let saved = NaN;
-  try {
-    saved = Number(localStorage.getItem(RADIUS_STORAGE_KEY));
-  } catch {
-    // Trình duyệt chặn localStorage (chế độ riêng tư): dùng mặc định.
-  }
+  const saved = Number(storageGet(localStorage, RADIUS_STORAGE_KEY));
   return RADIUS_CHOICES_KM.includes(saved) ? saved : DEFAULT_RADIUS_KM;
 }
 
@@ -42,6 +66,7 @@ const sliderKm = () => RADIUS_CHOICES_KM[Number(els.radiusSlider.value)] ?? DEFA
 // Cập nhật nhãn khi đang kéo; chỉ tìm lại khi thả tay (sự kiện change) để không gọi API liên tục.
 function showSliderValue() {
   const text = formatDistance(sliderKm());
+  if (els.radiusValue.textContent !== text) replay(els.radiusValue, "is-bumped");
   els.radiusValue.textContent = text;
   els.radiusSlider.setAttribute("aria-valuetext", text);
   els.radiusSlider.style.setProperty("--fill", `${(els.radiusSlider.value / els.radiusSlider.max) * 100}%`);
@@ -55,20 +80,19 @@ els.radiusSlider.addEventListener("change", () => {
   const value = sliderKm();
   if (value === radiusKm) return;
   radiusKm = value;
-  try {
-    localStorage.setItem(RADIUS_STORAGE_KEY, String(value));
-  } catch {
-    // Không lưu được thì chỉ áp dụng cho lần này.
-  }
+  storageSet(localStorage, RADIUS_STORAGE_KEY, String(value));
   const loc = state.location;
-  if (loc) searchAround(loc.lat, loc.lon, { label: loc.label, accuracyM: loc.accuracyM, warning: loc.warning });
+  if (loc) searchAround(loc.lat, loc.lon, loc);
   else showIntro();
 });
 
 const radiusText = () => formatDistance(radiusKm);
 
-const map = createMap(document.getElementById("map"), { onChurchSelect: highlightListItem });
+const map = createMap(els.mapEl, { onChurchSelect: highlightListItem, isSaved });
 
+// Chiều cao thanh trên (đổi khi xuống dòng trên điện thoại) để CSS đặt nút chat ở góc bản đồ.
+const topbar = document.querySelector(".topbar");
+new ResizeObserver(() => document.documentElement.style.setProperty("--topbar-px", `${topbar.offsetHeight}px`)).observe(topbar);
 
 // ---------- Trạng thái ----------
 
@@ -76,28 +100,35 @@ function setStatus(kind, title, ...notes) {
   els.status.className = `status${kind ? ` is-${kind}` : ""}`;
   els.status.innerHTML =
     `<p class="status-title">${esc(title)}</p>` + notes.filter(Boolean).map((n) => `<p class="note">${esc(n)}</p>`).join("");
+  replay(els.status, "is-entering");
 }
 
+const HOW_TO = "Bấm “Tìm nhà thờ gần tôi” để dùng vị trí hiện tại, hoặc “Ghim vị trí” để chọn một điểm trên bản đồ.";
+
 async function showIntro() {
-  const intro = ["", `Tìm nhà thờ trong bán kính ${radiusText()}`, "Bấm “Tìm nhà thờ gần tôi” để dùng vị trí hiện tại, hoặc nhập địa chỉ vào ô tìm kiếm."];
-  setStatus(...intro);
+  setStatus("", `Tìm nhà thờ trong bán kính ${radiusText()}`, HOW_TO);
   try {
-    const health = await fetchHealth();
-    if (!state.location) setStatus(...intro, health.scope_note);
-  } catch (err) {
-    setStatus("error", "Không kết nối được máy chủ.", "Kiểm tra server còn chạy không rồi tải lại trang.");
+    await fetchHealth();
+  } catch {
+    setStatus("error", "Không kết nối được máy chủ.", "Kiểm tra kết nối rồi tải lại trang.");
   }
 }
 
 // ---------- Danh sách kết quả ----------
 
-function renderList(churches) {
+const FLAG_ICON = `<svg class="ci-flag" viewBox="0 0 16 16" aria-label="Đã lưu" role="img"><path d="M3 1.5h1.5v13H3z"/><path d="M4.5 2h8.2l-2 3.2 2 3.3H4.5z"/></svg>`;
+
+let lastChurches = [];
+
+function renderList(churches, { animate = false } = {}) {
+  lastChurches = churches;
+  els.list.classList.toggle("is-entering", animate && !reducedMotion());
   els.list.innerHTML = churches
     .map(
-      (c) => `
-      <li>
-        <button class="church-item" type="button" data-id="${c.id}">
-          <span class="ci-name">${esc(c.name)}</span>
+      (c, i) => `
+      <li style="--i:${Math.min(i, 12)}">
+        <button class="church-item fx-ripple" type="button" data-id="${c.id}">
+          <span class="ci-name">${esc(c.name)}${isSaved(c.church_id) ? FLAG_ICON : ""}</span>
           <span class="ci-dist">${formatDistance(c.distance_km)}</span>
           ${c.address ? `<span class="ci-addr">${esc(c.address)}</span>` : ""}
           ${c.next_mass ? `<span class="ci-next">${esc(nextMassText(c.next_mass))}</span>` : ""}
@@ -109,7 +140,9 @@ function renderList(churches) {
 
 function highlightListItem(id) {
   for (const btn of els.list.querySelectorAll(".church-item")) {
-    btn.classList.toggle("is-active", Number(btn.dataset.id) === id);
+    const active = Number(btn.dataset.id) === id;
+    btn.classList.toggle("is-active", active);
+    if (active) btn.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
   }
 }
 
@@ -117,6 +150,75 @@ els.list.addEventListener("click", (e) => {
   const btn = e.target.closest(".church-item");
   if (btn) map.openChurch(Number(btn.dataset.id));
 });
+
+// ---------- Tab Kết quả | Đã lưu ----------
+
+function selectTab(index, { focus = false } = {}) {
+  els.tabs.forEach((tab, i) => {
+    const on = i === index;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    els.panels[i].hidden = !on;
+    if (on && focus) tab.focus();
+  });
+  els.tablist.style.setProperty("--tab-index", index);
+  if (index === 1) renderSaved({ animate: true });
+}
+
+els.tabs.forEach((tab, i) => tab.addEventListener("click", () => selectTab(i)));
+els.tablist.addEventListener("keydown", (e) => {
+  const current = els.tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+  const moves = { ArrowRight: 1, ArrowLeft: -1, Home: -current, End: els.tabs.length - 1 - current };
+  if (!(e.key in moves)) return;
+  e.preventDefault();
+  selectTab((current + moves[e.key] + els.tabs.length) % els.tabs.length, { focus: true });
+});
+
+function renderSaved({ animate = false } = {}) {
+  const items = listSaved();
+  els.savedCount.textContent = `(${items.length})`;
+  if (!items.length) {
+    els.savedList.innerHTML = `<li class="saved-empty">Chưa lưu nhà thờ nào. Mở trang một nhà thờ và bấm Lưu để thêm vào đây.</li>`;
+    return;
+  }
+  els.savedList.classList.toggle("is-entering", animate && !reducedMotion());
+  els.savedList.innerHTML = items
+    .map(
+      (s, i) => `
+      <li class="saved-item" style="--i:${Math.min(i, 12)}" data-church-id="${esc(s.church_id)}">
+        <a class="saved-link fx-ripple" href="${esc(churchUrl(s.slug))}" data-church-id="${esc(s.church_id)}">
+          ${FLAG_ICON}<span>${esc(s.name)}</span>
+        </a>
+        <button class="icon-btn saved-remove fx-ripple" type="button" data-church-id="${esc(s.church_id)}"
+                aria-label="Bỏ lưu ${esc(s.name)}" title="Bỏ lưu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+        </button>
+      </li>`,
+    )
+    .join("");
+}
+
+els.savedList.addEventListener("click", (e) => {
+  const btn = e.target.closest(".saved-remove");
+  if (!btn) return;
+  const row = btn.closest(".saved-item");
+  const id = btn.dataset.churchId;
+  const done = () => {
+    removeSaved(id);
+    toast("Đã bỏ lưu");
+    els.savedList.querySelector("button, a")?.focus();
+  };
+  if (reducedMotion()) return done();
+  row.classList.add("is-leaving");
+  row.addEventListener("animationend", done, { once: true });
+});
+
+onSavedChange(() => {
+  renderSaved();
+  map.refreshSaved();
+  renderList(lastChurches);
+});
+renderSaved();
 
 // ---------- Tìm quanh một vị trí ----------
 
@@ -127,7 +229,7 @@ function upcomingNote(churches) {
   return n ? `${n} nhà thờ có lễ trong 2 giờ tới (ghim đỏ).` : "Không có nhà thờ nào có lễ trong 2 giờ tới.";
 }
 
-// Lấy lại dữ liệu im lặng, không đổi khung nhìn, giữ popup đang mở.
+// Lấy lại dữ liệu im lặng, không đổi khung nhìn, giữ popup đang mở, không chạy lại hiệu ứng.
 async function refresh() {
   if (!state.location || document.hidden) return;
   try {
@@ -137,33 +239,35 @@ async function refresh() {
     const note = els.status.querySelector(".upcoming-note");
     if (note) note.textContent = upcomingNote(data.churches);
   } catch {
-    // Lần sau thử lại; không làm phiền người dùng vì dữ liệu cũ vẫn đang hiển thị.
+    // Lần sau thử lại; dữ liệu cũ vẫn đang hiển thị.
   }
 }
 
-async function searchAround(lat, lon, { label, accuracyM, warning } = {}) {
+async function searchAround(lat, lon, { label, accuracyM, warning, pinned = false } = {}) {
   clearInterval(refreshTimer);
-  state.location = { lat, lon, label, accuracyM, warning };
-  map.showUser(lat, lon, { radiusKm, accuracyM, label });
+  state.location = { lat, lon, label, accuracyM, warning, pinned };
+  storageSet(sessionStorage, LAST_LOCATION_KEY, JSON.stringify({ lat, lon, label, pinned, radiusKm }));
+  map.showUser(lat, lon, { radiusKm, accuracyM, label, pinned });
   map.showChurches([]);
   els.list.innerHTML = "";
+  selectTab(0);
   setStatus("loading", "Đang tìm nhà thờ…");
   try {
     const data = await fetchNearby(lat, lon, radiusKm);
-    map.showChurches(data.churches);
-    renderList(data.churches);
-    const where = label ? `quanh ${label}` : "quanh vị trí của bạn";
+    map.showChurches(data.churches, { animate: true });
+    renderList(data.churches, { animate: true });
+    const where = label ? `quanh ${label.toLowerCase()}` : "quanh vị trí của bạn";
     if (data.count === 0) {
       setStatus(
         "warn",
         `Không có nhà thờ nào trong bán kính ${radiusText()}.`,
-        `Không tìm thấy nhà thờ ${where}.`,
-        radiusKm < Math.max(...RADIUS_CHOICES_KM) ? "Bạn thử chọn bán kính lớn hơn ở phía trên." : null,
-        `${data.scope_note} Bạn thử nhập một địa chỉ khác ở TP.HCM.`,
+        radiusKm < Math.max(...RADIUS_CHOICES_KM) ? "Chọn bán kính lớn hơn ở phía trên để tìm rộng hơn." : null,
+        "Dữ liệu hiện có nhà thờ của Sài Gòn và 7 giáo phận miền Nam. Bấm “Ghim vị trí” để chọn một điểm khác.",
         warning,
       );
     } else {
-      setStatus(warning ? "warn" : "", `Có ${data.count} nhà thờ trong bán kính ${radiusText()}`, `Tìm ${where}. Bấm vào ghim hoặc tên nhà thờ để xem giờ lễ.`, warning);
+      setStatus(warning ? "warn" : "", `Có ${data.count} nhà thờ trong bán kính ${radiusText()}`,
+        `Tìm ${where}. Bấm vào ghim hoặc tên nhà thờ để xem giờ lễ.`, warning);
       const note = document.createElement("p");
       note.className = "note upcoming-note";
       note.textContent = upcomingNote(data.churches);
@@ -178,33 +282,39 @@ async function searchAround(lat, lon, { label, accuracyM, warning } = {}) {
 // ---------- Định vị bằng trình duyệt (chỉ khi người dùng bấm nút) ----------
 
 const GEO_ERRORS = {
-  1: "Bạn đã từ chối quyền truy cập vị trí. Hãy nhập địa chỉ vào ô tìm kiếm, hoặc cho phép lại quyền vị trí trong cài đặt trình duyệt.",
-  2: "Không xác định được vị trí của bạn. Hãy nhập địa chỉ vào ô tìm kiếm.",
-  3: "Lấy vị trí quá lâu. Hãy thử lại hoặc nhập địa chỉ vào ô tìm kiếm.",
+  1: "Bạn đã từ chối quyền truy cập vị trí. Bấm “Ghim vị trí” để chọn vị trí trên bản đồ, hoặc cho phép lại quyền vị trí trong cài đặt trình duyệt.",
+  2: "Không xác định được vị trí của bạn. Bấm “Ghim vị trí” để chọn vị trí trên bản đồ.",
+  3: "Lấy vị trí quá lâu. Thử lại, hoặc bấm “Ghim vị trí” để chọn vị trí trên bản đồ.",
 };
 
 function locate() {
+  exitPinMode();
   if (!("geolocation" in navigator) || !window.isSecureContext) {
-    setStatus("error", "Trình duyệt không hỗ trợ định vị trên trang này.", "Hãy nhập địa chỉ vào ô tìm kiếm.");
-    els.input.focus();
+    setStatus("error", "Trình duyệt không hỗ trợ định vị trên trang này.", "Bấm “Ghim vị trí” để chọn vị trí trên bản đồ.");
+    replay(els.pinBtn, "is-nudged");
     return;
   }
   els.locateBtn.disabled = true;
+  els.locateBtn.classList.add("is-busy");
   setStatus("loading", "Đang lấy vị trí của bạn…", "Trình duyệt có thể hỏi bạn cho phép truy cập vị trí.");
+  const done = () => {
+    els.locateBtn.disabled = false;
+    els.locateBtn.classList.remove("is-busy");
+  };
   navigator.geolocation.getCurrentPosition(
     (pos) => {
-      els.locateBtn.disabled = false;
+      done();
       const { latitude, longitude, accuracy } = pos.coords;
       const warning =
         accuracy > POOR_ACCURACY_M
-          ? `Vị trí có thể lệch khoảng ${formatDistance(accuracy / 1000)}. Nếu không đúng, hãy nhập địa chỉ vào ô tìm kiếm.`
+          ? `Vị trí có thể lệch khoảng ${formatDistance(accuracy / 1000)}. Nếu chưa đúng, bấm “Ghim vị trí” để chỉnh.`
           : null;
       searchAround(latitude, longitude, { accuracyM: accuracy, warning });
     },
     (err) => {
-      els.locateBtn.disabled = false;
+      done();
       setStatus("error", "Chưa lấy được vị trí", GEO_ERRORS[err.code] || GEO_ERRORS[2]);
-      els.input.focus();
+      replay(els.pinBtn, "is-nudged");
     },
     GEO_OPTIONS,
   );
@@ -212,66 +322,77 @@ function locate() {
 
 els.locateBtn.addEventListener("click", locate);
 
-// ---------- Tìm theo địa chỉ (Nominatim qua backend, chỉ khi bấm Tìm) ----------
+// ---------- Ghim vị trí: ghim cố định giữa bản đồ, người dùng kéo bản đồ ----------
 
-function hideResults() {
-  els.results.hidden = true;
-  els.results.innerHTML = "";
+const lmap = map.leaflet;
+let pinMode = false;
+
+function liftPin() {
+  els.pinOverlay.classList.add("is-lifted");
+}
+function dropPin() {
+  els.pinOverlay.classList.remove("is-lifted");
 }
 
-function chooseResult(r) {
-  hideResults();
-  const shortLabel = r.label.split(",").slice(0, 3).join(",");
-  els.input.value = shortLabel;
-  searchAround(r.lat, r.lon, { label: shortLabel });
+function enterPinMode() {
+  if (pinMode) return;
+  pinMode = true;
+  lmap.closePopup();
+  const start = state.location ? [state.location.lat, state.location.lon] : lmap.getCenter();
+  lmap.setView(start, Math.max(lmap.getZoom(), PIN_MIN_ZOOM), { animate: !reducedMotion() });
+  els.pinOverlay.hidden = false;
+  els.pinBar.hidden = false;
+  document.body.classList.add("is-pinning");
+  els.pinBtn.setAttribute("aria-pressed", "true");
+  lmap.on("movestart", liftPin);
+  lmap.on("moveend", dropPin);
+  els.mapEl.focus({ preventScroll: true });
 }
 
-els.form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const q = els.input.value.trim();
-  hideResults();
-  if (q.length < 3) {
-    setStatus("warn", "Địa chỉ quá ngắn", "Hãy nhập ít nhất 3 ký tự, ví dụ “Nhà thờ Tân Định” hoặc “Quận 3”.");
-    return;
-  }
-  const submit = els.form.querySelector("button[type=submit]");
-  submit.disabled = true;
-  setStatus("loading", "Đang tìm địa chỉ…");
-  try {
-    const results = await geocode(q);
-    if (results.length === 0) {
-      setStatus(
-        "warn",
-        "Không tìm thấy địa chỉ này ở Việt Nam.",
-        "Hãy thử tên địa danh (chợ, trường, nhà thờ) hoặc tên đường kèm phường theo địa giới mới, ví dụ “Hai Bà Trưng, Phường Xuân Hòa”. Tên quận cũ có thể không được nhận ra.",
-      );
-    } else if (results.length === 1) {
-      chooseResult(results[0]);
-    } else {
-      setStatus("", "Có nhiều địa điểm trùng tên", "Hãy chọn địa điểm đúng trong danh sách bên dưới ô tìm kiếm.");
-      els.results.innerHTML = results.map((r, i) => `<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`).join("");
-      els.results.hidden = false;
-      els.results.onclick = (ev) => {
-        const btn = ev.target.closest("button");
-        if (btn) chooseResult(results[Number(btn.dataset.i)]);
-      };
-      els.results.querySelector("button").focus();
-    }
-  } catch (err) {
-    setStatus("error", "Không tìm được địa chỉ", err.message);
-  } finally {
-    submit.disabled = false;
-  }
+function exitPinMode() {
+  if (!pinMode) return;
+  pinMode = false;
+  els.pinOverlay.hidden = true;
+  els.pinBar.hidden = true;
+  document.body.classList.remove("is-pinning");
+  els.pinBtn.setAttribute("aria-pressed", "false");
+  lmap.off("movestart", liftPin);
+  lmap.off("moveend", dropPin);
+}
+
+els.pinBtn.addEventListener("click", () => (pinMode ? exitPinMode() : enterPinMode()));
+els.pinCancel.addEventListener("click", () => {
+  exitPinMode();
+  els.pinBtn.focus();
 });
-
-document.addEventListener("click", (e) => {
-  if (!els.form.contains(e.target)) hideResults();
+els.pinConfirm.addEventListener("click", () => {
+  const c = lmap.getCenter();
+  exitPinMode();
+  searchAround(c.lat, c.lng, { label: "Vị trí đã ghim", pinned: true });
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !els.results.hidden) {
-    hideResults();
-    els.input.focus();
+  if (e.key === "Escape" && pinMode) {
+    exitPinMode();
+    els.pinBtn.focus();
   }
 });
 
-showIntro();
+// ---------- Khởi động: quay lại từ trang chi tiết thì khôi phục vị trí và bán kính ----------
+
+function restore() {
+  let last = null;
+  try {
+    last = JSON.parse(storageGet(sessionStorage, LAST_LOCATION_KEY) || "null");
+  } catch {
+    last = null;
+  }
+  if (!last || !Number.isFinite(last.lat) || !Number.isFinite(last.lon)) return showIntro();
+  if (RADIUS_CHOICES_KM.includes(last.radiusKm)) {
+    radiusKm = last.radiusKm;
+    els.radiusSlider.value = String(RADIUS_CHOICES_KM.indexOf(radiusKm));
+    showSliderValue();
+  }
+  searchAround(last.lat, last.lon, { label: last.label, pinned: last.pinned });
+}
+
+restore();
