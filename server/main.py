@@ -2,20 +2,22 @@
 (hoặc: python -m uvicorn server.main:app --host 127.0.0.1 --port 8000)
 """
 import datetime as dt
+import html
 import logging
 import re
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.answer import MAX_DETAILED
 from src.bot import SCOPE_NOTE, answer
 from src.config import GEMINI_API_KEY, GEMINI_MODEL
-from src.db import churches
+from src.db import church_by_church_id, churches
 from src.llm import LLMError
-from src.nearby import DEFAULT_RADIUS_KM, find_nearby
+from src.nearby import DEFAULT_RADIUS_KM, church_detail, find_nearby
 from src.schedule import TZ, UPCOMING_WINDOW_MIN, now_vn
 
 from .nominatim import GeocodeError, geocode
@@ -40,14 +42,22 @@ def health() -> dict:
             "llm": "ok" if GEMINI_API_KEY else "no_key", "model": GEMINI_MODEL}
 
 
+AT_DESCRIPTION = "Giả lập thời điểm để thử (ISO 8601, không có múi giờ = giờ VN)"
+NOT_FOUND = "Không tìm thấy nhà thờ này. Có thể đường dẫn đã cũ."
+
+
+def _now(at: dt.datetime | None) -> dt.datetime:
+    return (at.replace(tzinfo=TZ) if at.tzinfo is None else at.astimezone(TZ)) if at else now_vn()
+
+
 @app.get("/api/churches/nearby")
 def nearby(
     lat: float = Query(ge=-90, le=90),
     lon: float = Query(ge=-180, le=180),
     radius_km: float = Query(DEFAULT_RADIUS_KM, gt=0, le=20),
-    at: dt.datetime | None = Query(None, description="Giả lập thời điểm để thử (ISO 8601, không có múi giờ = giờ VN)"),
+    at: dt.datetime | None = Query(None, description=AT_DESCRIPTION),
 ) -> dict:
-    now = (at.replace(tzinfo=TZ) if at.tzinfo is None else at.astimezone(TZ)) if at else now_vn()
+    now = _now(at)
     found = find_nearby(lat, lon, radius_km, now)
     return {
         "center": {"lat": lat, "lon": lon},
@@ -60,6 +70,59 @@ def nearby(
     }
 
 
+@app.get("/api/churches/by-id")
+def church_by_id(church_id: str = Query(min_length=1, max_length=200),
+                 at: dt.datetime | None = Query(None, description=AT_DESCRIPTION)) -> dict:
+    """Tìm lại nhà thờ đã lưu theo mã ổn định khi slug cũ không còn."""
+    c = church_by_church_id(church_id)
+    if c is None:
+        raise HTTPException(404, NOT_FOUND)
+    return church_detail(c["slug"], _now(at))
+
+
+@app.get("/api/churches/{slug}")
+def church(slug: str, at: dt.datetime | None = Query(None, description=AT_DESCRIPTION)) -> dict:
+    found = church_detail(slug, _now(at))
+    if found is None:
+        raise HTTPException(404, NOT_FOUND)
+    return found
+
+
+# ---------- Trang HTML ----------
+
+SITE_NAME = "Catholic Near Me"
+
+
+def _church_page(slug: str, request: Request) -> HTMLResponse:
+    """church.html có sẵn thẻ title/og để link chia sẻ qua Zalo/Facebook có xem trước. Mọi giá trị đều escape."""
+    page = (STATIC_DIR / "church.html").read_text(encoding="utf-8")
+    c = church_detail(slug)
+    if c is None:
+        title, desc, image = f"Không tìm thấy nhà thờ | {SITE_NAME}", NOT_FOUND, ""
+    else:
+        title = f"{c['name']} – Giờ lễ | {SITE_NAME}"
+        desc = ", ".join(x for x in (c.get("address"), c.get("diocese")) if x) or "Giờ lễ và thông tin nhà thờ."
+        image = c["photos"][0]["url"] if c["photos"] else ""
+    og_image = f'<meta property="og:image" content="{html.escape(image)}">' if image else ""
+    page = (page.replace("{{TITLE}}", html.escape(title))
+                .replace("{{DESCRIPTION}}", html.escape(desc))
+                .replace("{{URL}}", html.escape(str(request.url)))
+                .replace("{{OG_IMAGE}}", og_image))
+    return HTMLResponse(page, status_code=200 if c else 404)
+
+
+@app.get("/nha-tho/{slug}", response_class=HTMLResponse)
+def church_page(slug: str, request: Request) -> HTMLResponse:
+    return _church_page(slug, request)
+
+
+@app.get("/de-nghi-cap-nhat")
+def request_page() -> FileResponse:
+    """Trang chờ; docs/plan_quan_tri.md sẽ thay bằng form thật (cùng file, cùng đường dẫn)."""
+    return FileResponse(STATIC_DIR / "request.html", media_type="text/html")
+
+
+# Giữ endpoint tìm địa chỉ dù giao diện đã bỏ ô nhập địa chỉ (không gây hại, có thể dùng lại sau).
 @app.get("/api/geocode")
 def geocode_address(q: str = Query(min_length=3, max_length=200)) -> dict:
     try:

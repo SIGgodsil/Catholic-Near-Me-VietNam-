@@ -86,6 +86,37 @@ def churches() -> list[dict]:
 
 
 @lru_cache(maxsize=1)
+def _by_slug() -> dict[str, dict]:
+    return {c["slug"]: c for c in _churches() if c.get("slug")}
+
+
+@lru_cache(maxsize=1)
+def _by_church_id() -> dict[str, dict]:
+    return {c["church_id"]: c for c in _churches()}
+
+
+def church_by_slug(slug: str) -> dict | None:
+    return _by_slug().get(slug)
+
+
+def church_by_church_id(church_id: str) -> dict | None:
+    """Theo mã ổn định trong CSV; dùng khi slug đã lưu không còn (ví dụ đổi tên nhà thờ)."""
+    return _by_church_id().get(church_id)
+
+
+def photos_of(church_pk: int) -> list[dict]:
+    """Ảnh theo thứ tự hiển thị, vị trí 1 là ảnh bìa. DB cũ chưa có bảng ảnh thì trả rỗng."""
+    try:
+        with _connect() as con:
+            rows = con.execute(
+                "SELECT url, credit, page_url, width, height FROM church_photos WHERE church_id = ?"
+                " ORDER BY position LIMIT 3", (church_pk,)).fetchall()
+    except sqlite3.OperationalError:
+        return []
+    return [{k: r[k] for k in r.keys() if r[k] is not None} for r in rows]
+
+
+@lru_cache(maxsize=1)
 def all_masses() -> dict[int, list[tuple[int, int, str]]]:
     """id nhà thờ -> [(thứ, phút từ 0:00, 'H:MM')], sắp theo thứ rồi giờ."""
     out: dict[int, list[tuple[int, int, str]]] = {}
@@ -97,6 +128,8 @@ def all_masses() -> dict[int, list[tuple[int, int, str]]]:
 
 def reload() -> None:
     _churches.cache_clear()
+    _by_slug.cache_clear()
+    _by_church_id.cache_clear()
     all_masses.cache_clear()
 
 
