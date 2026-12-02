@@ -275,6 +275,20 @@ els.input.addEventListener("input", autosize);
 
 // ---------- Mở / thu nhỏ / đóng ----------
 
+const phone = matchMedia("(max-width: 860px)");
+
+// Điện thoại: khung chat toàn màn hình, co theo phần còn lại khi bàn phím hiện lên.
+if (window.visualViewport) {
+  const fit = () => {
+    els.panel.style.setProperty("--vvh", `${visualViewport.height}px`);
+    els.panel.style.setProperty("--vvt", `${visualViewport.offsetTop}px`);
+  };
+  visualViewport.addEventListener("resize", fit);
+  visualViewport.addEventListener("scroll", fit);
+  fit();
+}
+
+
 function open() {
   els.panel.hidden = false;
   els.panel.classList.remove("is-opening");
@@ -285,7 +299,9 @@ function open() {
   els.fab.setAttribute("aria-expanded", "true");
   updateSubtitle();
   if (!els.log.children.length) welcome();
-  els.input.focus();
+  // Điện thoại: không bật bàn phím ngay để người dùng thấy các câu hỏi gợi ý trước.
+  if (phone.matches) els.panel.querySelector(".chat-icon-btn--close")?.focus({ preventScroll: true });
+  else els.input.focus();
 }
 
 function close() {

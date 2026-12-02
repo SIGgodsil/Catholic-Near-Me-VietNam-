@@ -34,17 +34,27 @@
     </div>
   </header>
 
+  <!-- Chỉ hiện trên điện thoại: mỗi lúc một màn hình, Danh sách hoặc Bản đồ. -->
+  <nav class="view-switch" aria-label="Chế độ xem">
+    <button class="view-btn" type="button" data-view="list" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z"/></svg>
+      Danh sách</button>
+    <button class="view-btn" type="button" data-view="map" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5.1-6-2-6 2.4v15.4l6-2.4 6 2 6-2.4V2.7zM10 5l4 1.3v12.6L10 17.6z"/></svg>
+      Bản đồ</button>
+  </nav>
+
   <main class="layout">
     <aside class="panel" aria-label="Kết quả tìm kiếm">
-      <div class="radius">
-        <div class="radius-head">
-          <label for="radius-slider">Bán kính tìm</label>
-          <output id="radius-value" for="radius-slider">3 km</output>
-        </div>
-        <!-- Thanh trượt theo nấc: giá trị là vị trí trong RADIUS_CHOICES_KM (app.js). -->
-        <input id="radius-slider" type="range" min="0" max="4" step="1" value="3" aria-valuetext="3 km">
-        <div class="radius-ticks" aria-hidden="true">
-          <span>500 m</span><span>1 km</span><span>2 km</span><span>3 km</span><span>5 km</span>
+      <!-- Chọn bán kính bằng nút bấm (dễ bấm trúng hơn thanh trượt); giá trị trong RADIUS_CHOICES_KM (app.js). -->
+      <div class="radius" role="radiogroup" aria-labelledby="radius-label">
+        <p id="radius-label" class="radius-label">Tìm trong bán kính</p>
+        <div class="radius-chips">
+          <button class="radius-chip" type="button" role="radio" data-km="0.5">500 m</button>
+          <button class="radius-chip" type="button" role="radio" data-km="1">1 km</button>
+          <button class="radius-chip" type="button" role="radio" data-km="2">2 km</button>
+          <button class="radius-chip" type="button" role="radio" data-km="3">3 km</button>
+          <button class="radius-chip" type="button" role="radio" data-km="5">5 km</button>
         </div>
       </div>
 
@@ -83,6 +93,9 @@
           <button id="pin-confirm" class="btn btn-primary fx-ripple" type="button">Tìm quanh đây</button>
         </div>
       </div>
+
+      <!-- Điện thoại: bấm ghim thì hiện thẻ này ở đáy bản đồ thay cho popup. -->
+      <section id="map-card" class="map-card" aria-label="Nhà thờ đang chọn" hidden></section>
 
       <div class="legend" aria-label="Chú thích">
         <span><i class="legend-user"></i>Vị trí của bạn</span>

@@ -1,8 +1,9 @@
 // Điều phối trang chủ: định vị GPS, ghim vị trí trên bản đồ, gọi API và hiển thị kết quả, tab Đã lưu.
 import { fetchHealth, fetchNearby } from "./api.js";
-import { churchUrl, esc, formatDistance, nextMassHtml } from "./format.js";
+import { churchUrl, directionsUrl, esc, formatDistance, nextMassHtml, nextMassText } from "./format.js";
 import { reducedMotion, replay, toast } from "./fx.js";
 import { createMap } from "./map.js";
+import { scheduleRows } from "./popup.js";
 import { isSaved, listSaved, onSavedChange, removeSaved } from "./saved.js";
 import { state } from "./state.js";
 
@@ -20,8 +21,9 @@ const els = {
   pinBtn: document.getElementById("pin-btn"),
   status: document.getElementById("status"),
   list: document.getElementById("church-list"),
-  radiusSlider: document.getElementById("radius-slider"),
-  radiusValue: document.getElementById("radius-value"),
+  radiusChips: [...document.querySelectorAll(".radius-chip")],
+  viewBtns: [...document.querySelectorAll(".view-btn")],
+  mapCard: document.getElementById("map-card"),
   tabs: [document.getElementById("tab-results"), document.getElementById("tab-saved")],
   panels: [document.getElementById("panel-results"), document.getElementById("panel-saved")],
   tablist: document.querySelector(".tabs"),
@@ -65,40 +67,111 @@ state.radiusKm = radiusKm;
 // Báo cho cửa sổ chat cập nhật dòng "Đang dùng vị trí…, bán kính …".
 const announceContext = () => document.dispatchEvent(new CustomEvent("chat:context"));
 
-const sliderKm = () => RADIUS_CHOICES_KM[Number(els.radiusSlider.value)] ?? DEFAULT_RADIUS_KM;
-
-// Cập nhật nhãn khi đang kéo; chỉ tìm lại khi thả tay (sự kiện change) để không gọi API liên tục.
-function showSliderValue() {
-  const text = formatDistance(sliderKm());
-  if (els.radiusValue.textContent !== text) replay(els.radiusValue, "is-bumped");
-  els.radiusValue.textContent = text;
-  els.radiusSlider.setAttribute("aria-valuetext", text);
-  els.radiusSlider.style.setProperty("--fill", `${(els.radiusSlider.value / els.radiusSlider.max) * 100}%`);
+function showRadius() {
+  for (const chip of els.radiusChips) {
+    const on = Number(chip.dataset.km) === radiusKm;
+    chip.setAttribute("aria-checked", String(on));
+    chip.tabIndex = on ? 0 : -1;
+  }
 }
+showRadius();
 
-els.radiusSlider.value = String(RADIUS_CHOICES_KM.indexOf(radiusKm));
-showSliderValue();
-els.radiusSlider.addEventListener("input", showSliderValue);
-
-els.radiusSlider.addEventListener("change", () => {
-  const value = sliderKm();
+function setRadius(value) {
   if (value === radiusKm) return;
   radiusKm = value;
   state.radiusKm = value;
+  showRadius();
   announceContext();
   storageSet(localStorage, RADIUS_STORAGE_KEY, String(value));
   const loc = state.location;
   if (loc) searchAround(loc.lat, loc.lon, loc);
   else showIntro();
+}
+
+els.radiusChips.forEach((chip, i) => {
+  chip.addEventListener("click", () => setRadius(Number(chip.dataset.km)));
+  // Nhóm radio: phím mũi tên chuyển lựa chọn.
+  chip.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = els.radiusChips[(i + step + els.radiusChips.length) % els.radiusChips.length];
+    next.focus();
+    setRadius(Number(next.dataset.km));
+  });
 });
 
 const radiusText = () => formatDistance(radiusKm);
 
-const map = createMap(els.mapEl, { onChurchSelect: highlightListItem, isSaved });
+// Điện thoại (cùng ngưỡng với CSS): mỗi lúc một màn hình, bấm ghim hiện thẻ ở đáy thay cho popup.
+const phoneQuery = matchMedia("(max-width: 860px)");
+const isPhone = () => phoneQuery.matches;
 
-// Chiều cao thanh trên (đổi khi xuống dòng trên điện thoại) để CSS đặt nút chat ở góc bản đồ.
-const topbar = document.querySelector(".topbar");
-new ResizeObserver(() => document.documentElement.style.setProperty("--topbar-px", `${topbar.offsetHeight}px`)).observe(topbar);
+const map = createMap(els.mapEl, { onChurchSelect: highlightListItem, onPinTap: showMapCard, useCard: isPhone, isSaved });
+
+// ---------- Chuyển màn hình Danh sách | Bản đồ (điện thoại) ----------
+
+const VIEW_KEY = "homeView"; // sessionStorage: quay lại từ trang chi tiết thì về đúng màn hình
+
+function setView(view) {
+  document.body.dataset.view = view;
+  for (const btn of els.viewBtns) btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+  storageSet(sessionStorage, VIEW_KEY, view);
+  if (view === "list") hideMapCard();
+  window.scrollTo(0, 0);
+}
+
+els.viewBtns.forEach((btn) => btn.addEventListener("click", () => setView(btn.dataset.view)));
+
+// ---------- Thẻ nhà thờ ở đáy bản đồ (điện thoại) ----------
+
+let cardChurchId = null;
+
+function mapCardHtml(c) {
+  return `
+    <div class="pp">
+      <button class="map-card-close" type="button" aria-label="Đóng thẻ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+        Đóng</button>
+      <h3>${esc(c.name)}</h3>
+      <p class="pp-sub">Cách ${formatDistance(c.distance_km)}</p>
+      ${c.next_mass ? `<p class="pp-next"><span class="pp-next-dot" aria-hidden="true"></span>${esc(nextMassText(c.next_mass))}</p>` : ""}
+      ${scheduleRows(c.summary)}
+      <div class="pp-actions">
+        <a class="btn btn-primary fx-ripple" href="${esc(churchUrl(c.slug))}">Xem nhà thờ này</a>
+        <a class="btn btn-secondary fx-ripple" href="${esc(directionsUrl(c.lat, c.lon))}" target="_blank" rel="noopener noreferrer">Chỉ đường</a>
+      </div>
+    </div>`;
+}
+
+function showMapCard(c, { pan = true } = {}) {
+  cardChurchId = c.id;
+  els.mapCard.innerHTML = mapCardHtml(c);
+  els.mapCard.hidden = false;
+  if (!pan) return;
+  // Đưa ghim vào giữa phần bản đồ còn trống: dưới chú thích, trên thẻ.
+  const lmap = map.leaflet;
+  const mapH = els.mapEl.clientHeight;
+  const top = document.querySelector(".legend").getBoundingClientRect().bottom - els.mapEl.getBoundingClientRect().top;
+  const bottom = mapH - els.mapCard.offsetHeight - 8;
+  lmap.setView([c.lat, c.lon], Math.max(lmap.getZoom(), 15), { animate: false });
+  lmap.panBy([0, mapH / 2 - (top + bottom) / 2 - 20], { animate: false }); // -20: ghim nằm phía trên tọa độ
+  els.mapCard.querySelector(".map-card-close").focus({ preventScroll: true });
+}
+
+function hideMapCard() {
+  if (els.mapCard.hidden) return;
+  els.mapCard.hidden = true;
+  els.mapCard.innerHTML = "";
+  cardChurchId = null;
+  map.setActive(null);
+}
+
+els.mapCard.addEventListener("click", (e) => {
+  if (e.target.closest(".map-card-close")) hideMapCard();
+});
+
+setView(storageGet(sessionStorage, VIEW_KEY) === "map" ? "map" : "list");
 
 // ---------- Trạng thái ----------
 
@@ -133,7 +206,7 @@ function renderList(churches, { animate = false } = {}) {
     .map(
       (c, i) => `
       <li style="--i:${Math.min(i, 12)}">
-        <button class="church-item fx-ripple" type="button" data-id="${c.id}">
+        <button class="church-item fx-ripple" type="button" data-id="${c.id}" data-slug="${esc(c.slug)}">
           <span class="ci-name">${esc(c.name)}${isSaved(c.church_id) ? FLAG_ICON : ""}</span>
           <span class="ci-dist">${formatDistance(c.distance_km)}</span>
           ${c.address ? `<span class="ci-addr">${esc(c.address)}</span>` : ""}
@@ -154,7 +227,10 @@ function highlightListItem(id) {
 
 els.list.addEventListener("click", (e) => {
   const btn = e.target.closest(".church-item");
-  if (btn) map.openChurch(Number(btn.dataset.id));
+  if (!btn) return;
+  // Điện thoại: mở thẳng trang nhà thờ (chữ to, đủ giờ lễ) thay vì popup nhỏ trên bản đồ.
+  if (isPhone()) location.href = churchUrl(btn.dataset.slug);
+  else map.openChurch(Number(btn.dataset.id));
 });
 
 // ---------- Tab Kết quả | Đã lưu ----------
@@ -242,6 +318,8 @@ async function refresh() {
     const data = await fetchNearby(state.location.lat, state.location.lon, radiusKm);
     map.showChurches(data.churches, { keepOpen: true });
     renderList(data.churches);
+    const open = cardChurchId != null && data.churches.find((c) => c.id === cardChurchId);
+    if (open) showMapCard(open, { pan: false });
     const note = els.status.querySelector(".upcoming-note");
     if (note) note.textContent = upcomingNote(data.churches);
   } catch {
@@ -256,6 +334,7 @@ async function searchAround(lat, lon, { label, accuracyM, warning, pinned = fals
   storageSet(sessionStorage, LAST_LOCATION_KEY, JSON.stringify({ lat, lon, label, pinned, radiusKm }));
   map.showUser(lat, lon, { radiusKm, accuracyM, label, pinned });
   map.showChurches([]);
+  hideMapCard();
   els.list.innerHTML = "";
   selectTab(0);
   setStatus("loading", "Đang tìm nhà thờ…");
@@ -275,6 +354,7 @@ async function searchAround(lat, lon, { label, accuracyM, warning, pinned = fals
     } else {
       setStatus(warning ? "warn" : "", `Có ${data.count} nhà thờ trong bán kính ${radiusText()}`,
         `Tìm ${where}. Bấm vào ghim hoặc tên nhà thờ để xem giờ lễ.`, warning);
+      els.status.querySelector(".note")?.classList.add("hint"); // điện thoại ẩn dòng hướng dẫn cho gọn
       const note = document.createElement("p");
       note.className = "note upcoming-note";
       note.textContent = upcomingNote(data.churches);
@@ -344,6 +424,7 @@ function dropPin() {
 function enterPinMode() {
   if (pinMode) return;
   pinMode = true;
+  setView("map");
   lmap.closePopup();
   const start = state.location ? [state.location.lat, state.location.lon] : lmap.getCenter();
   lmap.setView(start, Math.max(lmap.getZoom(), PIN_MIN_ZOOM), { animate: !reducedMotion() });
@@ -375,9 +456,11 @@ els.pinCancel.addEventListener("click", () => {
 els.pinConfirm.addEventListener("click", () => {
   const c = lmap.getCenter();
   exitPinMode();
+  if (isPhone()) setView("list");
   searchAround(c.lat, c.lng, { label: "Vị trí đã ghim", pinned: true });
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !els.mapCard.hidden) hideMapCard();
   if (e.key === "Escape" && pinMode) {
     exitPinMode();
     els.pinBtn.focus();
@@ -397,8 +480,7 @@ function restore() {
   if (RADIUS_CHOICES_KM.includes(last.radiusKm)) {
     radiusKm = last.radiusKm;
     state.radiusKm = radiusKm;
-    els.radiusSlider.value = String(RADIUS_CHOICES_KM.indexOf(radiusKm));
-    showSliderValue();
+    showRadius();
   }
   searchAround(last.lat, last.lon, { label: last.label, pinned: last.pinned });
 }
