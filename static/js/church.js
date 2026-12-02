@@ -90,8 +90,9 @@ function heroHtml(c) {
                  ${photos[0].width && photos[0].height ? `width="${photos[0].width}" height="${photos[0].height}"` : ""}>`
             : ""}
           <div class="cover-fallback">${FACADE_SVG}<span class="cover-empty-text">Chưa có ảnh nhà thờ này</span></div>
+          <span class="credit"></span>
         </div>
-        <figcaption class="cover-meta">${thumbs}<span class="credit"></span></figcaption>
+        ${thumbs ? `<figcaption class="cover-meta">${thumbs}</figcaption>` : ""}
       </figure>
       <h1 id="church-name">${esc(c.name)}</h1>
       ${line2 ? `<p class="hero-sub">${esc(line2)}</p>` : ""}

@@ -22,12 +22,24 @@ function scheduleRows(summary = []) {
   return `<dl class="pp-schedule">${rows.join("")}</dl>`;
 }
 
+// Ảnh chính diện nhà thờ ở đầu thẻ; khung 16:9 cố định để popup không đổi cao khi ảnh tải xong.
+// Không ghi nguồn trên thẻ cho gọn; nguồn ảnh (giaoduong.com) ghi ở trang chi tiết.
+function photoHtml(p, name) {
+  if (!p?.url) return "";
+  return `
+      <figure class="pp-photo">
+        <img src="${esc(p.url)}" alt="Mặt tiền ${esc(name)}" loading="lazy" decoding="async"
+             ${p.width && p.height ? `width="${p.width}" height="${p.height}"` : ""}
+             onerror="this.closest('.pp-photo').remove()">
+      </figure>`;
+}
+
 export function popupHtml(c) {
   const parish = parishIfDifferent(c);
   const dist = `${parish ? "cách" : "Cách"} ${formatDistance(c.distance_km)}`;
   const sub = [parish && `Giáo xứ ${esc(parish)}`, dist].filter(Boolean).join(" · ");
   return `
-    <div class="pp">
+    <div class="pp">${photoHtml(c.photo, c.name || c.parish_name)}
       <h3>${esc(c.name || c.parish_name)}</h3>
       <p class="pp-sub">${sub}</p>
       ${c.next_mass ? `<p class="pp-next"><span class="pp-next-dot" aria-hidden="true"></span>${esc(nextMassText(c.next_mass))}</p>` : ""}

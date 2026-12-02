@@ -110,10 +110,34 @@ def photos_of(church_pk: int) -> list[dict]:
         with _connect() as con:
             rows = con.execute(
                 "SELECT url, credit, page_url, width, height FROM church_photos WHERE church_id = ?"
-                " ORDER BY position LIMIT 3", (church_pk,)).fetchall()
+                " ORDER BY position LIMIT 5", (church_pk,)).fetchall()
     except sqlite3.OperationalError:
         return []
     return [{k: r[k] for k in r.keys() if r[k] is not None} for r in rows]
+
+
+@lru_cache(maxsize=1)
+def front_photos() -> dict[int, dict]:
+    """id nhà thờ -> một ảnh chính diện cho thẻ popup.
+
+    Ảnh bìa (vị trí 1, thường là ảnh toàn cảnh mặt trước do nguồn chọn) được ưu tiên; nếu ảnh bìa là ảnh người dùng
+    gửi (gd-maps), nội thất, tháp chuông hay mặt tiền về đêm/cận cảnh thì lấy ảnh mặt tiền ban ngày, không có thì
+    vẫn dùng ảnh bìa.
+    """
+    out: dict[int, dict] = {}
+    try:
+        with _connect() as con:
+            rows = con.execute(
+                "SELECT church_id, url, credit, page_url, width, height FROM church_photos ORDER BY church_id,"
+                " CASE WHEN position = 1 AND COALESCE(kind, '') NOT IN"
+                "   ('gd-maps', 'noi-that', 'thap-chuong', 'mat-tien-khac') THEN 0"
+                " WHEN kind = 'mat-tien' THEN 1 ELSE 2 END, position").fetchall()
+    except sqlite3.OperationalError:  # DB cũ chưa có bảng ảnh hoặc cột kind
+        return out
+    for r in rows:
+        if r["church_id"] not in out:
+            out[r["church_id"]] = {k: r[k] for k in r.keys() if k != "church_id" and r[k] is not None}
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -131,6 +155,7 @@ def reload() -> None:
     _by_slug.cache_clear()
     _by_church_id.cache_clear()
     all_masses.cache_clear()
+    front_photos.cache_clear()
 
 
 def _contains_words(haystack: str, needle: str) -> bool:

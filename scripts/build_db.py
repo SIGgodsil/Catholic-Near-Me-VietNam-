@@ -52,13 +52,14 @@ CREATE INDEX idx_masses_dow_min ON masses(dow, minutes);
 -- Schema chung với docs/plan_anh_nha_tho.md. Nạp lại cùng lần build vì churches.id đổi mỗi lần build.
 CREATE TABLE IF NOT EXISTS church_photos (
     church_id INTEGER NOT NULL REFERENCES churches(id),
-    position INTEGER NOT NULL,       -- 1..3, 1 là ảnh bìa
+    position INTEGER NOT NULL,       -- 1..5 (nhà thờ nổi tiếng tới 5 ảnh), 1 là ảnh bìa
     url TEXT NOT NULL,
     source TEXT NOT NULL,            -- 'giaoduong', 'manual', ...
     credit TEXT,                     -- chữ ghi nguồn hiển thị
     page_url TEXT,                   -- link về trang gốc để ghi nguồn
     width INTEGER,
     height INTEGER,
+    kind TEXT,                       -- 'mat-tien' (chính diện, ảnh thẻ popup), 'goc-ben', 'noi-that', ...
     UNIQUE (church_id, position)
 );
 """
@@ -110,11 +111,11 @@ def _load_photos(con: sqlite3.Connection, ids: dict[str, int], photos_path: Path
             dropped += 1
             continue
         con.execute(
-            "INSERT OR REPLACE INTO church_photos (church_id, position, url, source, credit, page_url, width, height)"
-            " VALUES (?,?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO church_photos (church_id, position, url, source, credit, page_url, width, height,"
+            " kind) VALUES (?,?,?,?,?,?,?,?,?)",
             (cid, int(p.get("position") or 1), url, _opt(p, "source") or "manual", _opt(p, "credit"),
              _opt(p, "page_url"), int(float(p["width"])) if _opt(p, "width") else None,
-             int(float(p["height"])) if _opt(p, "height") else None),
+             int(float(p["height"])) if _opt(p, "height") else None, _opt(p, "kind")),
         )
     return dropped
 

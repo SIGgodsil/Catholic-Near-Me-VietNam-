@@ -1,6 +1,18 @@
 # Kế hoạch: bộ ảnh cho mỗi nhà thờ (nguồn giaoduong.com)
 
-Ngày lập: 2026-11-30. Trạng thái: **chưa làm**. File này viết để giao cho một phiên Claude Code khác thực hiện.
+Ngày lập: 2026-11-30. Trạng thái: **đã làm xong phần database ảnh (2026-12-02)**.
+
+Kết quả và điểm khác so với kế hoạch ban đầu:
+- Script: `scripts/scrape_giaoduong.py` → `scripts/match_giaoduong.py` → `scripts/build_church_photos.py --check`
+  → `scripts/build_db.py`. Album ảnh nằm trong `<script id="gd-gal-all">` của trang chi tiết (có sẵn kích thước).
+- Nhà thờ nổi tiếng (`data/processed/church_famous.csv`, sửa tay được: chính tòa, đền thánh, hành hương, nhà thờ có
+  trên sách/tạp chí du lịch quốc tế, "Giáo điểm Tin Mừng") có tới **5 ảnh**; nhà thờ khác mục tiêu 1, tối đa 3.
+  API `photos_of` trả tối đa 5.
+- Ảnh `gd-maps-*` là ảnh nhà thờ do người dùng gửi (không phải ảnh bản đồ): giữ lại, xếp ưu tiên thấp.
+- giaoduong có mục trùng (vd Đức Bà mã 12 và 3899): ghép tay qua `giaoduong_match_overrides.csv`, ảnh mục trùng
+  được gộp qua cột `gd_alt_ids`.
+- Nhà thờ thiếu ảnh (để tìm tay): `data/processed/church_photos_missing.csv`; thêm ảnh vào
+  `data/processed/church_photos_manual.csv`.
 
 ## Mục tiêu
 

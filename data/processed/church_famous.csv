@@ -1,0 +1,32 @@
+﻿church_id,display_name,diocese,reason
+osm:way/39619657,Nhà thờ Chợ Quán,Tổng Giáo phận Sài Gòn,"du lịch: Chợ Quán, nhà thờ cổ"
+osm:node/5419192721,Nhà thờ Fatima Bình Triệu,Tổng Giáo phận Sài Gòn,"Đức Mẹ Fatima Bình Triệu, hành hương"
+osm:way/262963858,Nhà thờ Hạnh Thông Tây,Tổng Giáo phận Sài Gòn,"Hạnh Thông Tây, kiến trúc"
+osm:way/60118189,Nhà thờ Tân Định,Tổng Giáo phận Sài Gòn,du lịch: Tân Định (nhà thờ hồng)
+tgpsg:giao-xu-chanh-toa-705,Nhà thờ Chánh Tòa,Tổng Giáo phận Sài Gòn,du lịch: Nhà thờ Đức Bà Sài Gòn
+tgpsg:giao-xu-cho-dui-709,Nhà thờ Chợ Đũi,Tổng Giáo phận Sài Gòn,du lịch: Huyện Sỹ
+tgpsg:giao-xu-phanxico-dakao-713,Nhà thờ Phanxicô Đakao,Tổng Giáo phận Sài Gòn,du lịch: Đakao
+tgpsg:giao-xu-thanh-phanxico-xavie-704,Nhà thờ Thánh Phanxicô Xaviê,Tổng Giáo phận Sài Gòn,"du lịch: Cha Tam, Chợ Lớn"
+tgpsg:giao-xu-duc-me-hang-cuu-giup-947,Nhà thờ Đức Mẹ Hằng Cứu Giúp,Tổng Giáo phận Sài Gòn,du lịch: Kỳ Đồng (Đền Đức Mẹ Hằng Cứu Giúp)
+tgpsg:giao-xu-thu-thiem-878,Nhà thờ Thủ Thiêm,Tổng Giáo phận Sài Gòn,"Thủ Thiêm, nhà thờ cổ"
+icath:cu-lao-gieng-cho-moi-long-xuyen,Nhà thờ Cù Lao Giêng,Giáo phận Long Xuyên,"Cù Lao Giêng, nhà thờ cổ"
+icath:chinh-toa-long-xuyen-long-xuyen-long-xuyen,Nhà thờ Chính Tòa Long Xuyên,Giáo phận Long Xuyên,nhà thờ chính tòa
+icath:den-thanh-giuse-rach-gia-long-xuyen,Đền Thánh Giuse,Giáo phận Long Xuyên,đền thánh
+icath:den-thanh-chieu-tan-hiep-long-xuyen,Đền Thánh Chiểu,Giáo phận Long Xuyên,đền thánh
+icath:den-thanh-giuse-an-binh-vinh-thanh-long-xuyen,Đền Thánh Giuse An Bình,Giáo phận Long Xuyên,đền thánh
+icath:tac-say-bac-lieu-can-tho,Nhà thờ Tắc Sậy,Giáo phận Cần Thơ,"Tắc Sậy, hành hương Cha Trương Bửu Diệp"
+icath:chinh-toa-can-tho-can-tho-can-tho,Nhà thờ Chính Tòa Cần Thơ,Giáo phận Cần Thơ,nhà thờ chính tòa
+icath:ben-tre-ben-tre-vinh-long,Nhà thờ Bến Tre,Giáo phận Vĩnh Long,"Bến Tre, nhà thờ lớn của tỉnh"
+icath:den-duc-me-la-ma-ben-tre-vinh-long,Đền Đức Mẹ La Mã,Giáo phận Vĩnh Long,đền thánh
+icath:cai-mon-cai-mon-vinh-long,Nhà thờ Cái Mơn,Giáo phận Vĩnh Long,"du lịch: Cái Mơn, nhà thờ cổ"
+icath:mac-bac-mac-bac-vinh-long,Nhà thờ Mặc Bắc,Giáo phận Vĩnh Long,"du lịch: Mặc Bắc, nhà thờ cổ"
+icath:chinh-toa-vinh-long-vinh-long-vinh-long,Nhà thờ Chính Tòa Vĩnh Long,Giáo phận Vĩnh Long,nhà thờ chính tòa
+icath:tt-hanh-huong-duc-me-nui-cui,Nhà thờ TT Hành Hương Đức Mẹ Núi Cúi,Giáo phận Xuân Lộc,trung tâm hành hương
+icath:den-thanh-martin-ho-nai-xuan-loc,Đền thánh Martin,Giáo phận Xuân Lộc,đền thánh
+icath:chinh-toa-xuan-loc-long-khanh-xuan-loc,Nhà thờ Chính Tòa Xuân Lộc,Giáo phận Xuân Lộc,nhà thờ chính tòa
+icath:chinh-toa-ba-ria-ba-ria-ba-ria,Nhà thờ Chánh Tòa Bà Rịa,Giáo phận Bà Rịa,nhà thờ chính tòa
+icath:trung-tam-hanh-huong-chua-kito-vua-gh-vung-tau-gp-ba-ria,Trung Tâm Hành Hương Chúa Kitô Vua,Giáo phận Bà Rịa,"du lịch: tượng Chúa Kitô Vua Vũng Tàu (Lonely Planet, Fodor's)"
+icath:bai-dau-vung-tau-ba-ria,Trung Tâm Hành Hương Đức Mẹ Bãi Dâu,Giáo phận Bà Rịa,trung tâm hành hương
+icath:chinh-toa-phu-cuong-phu-cuong-phu-cuong,Nhà thờ Chính Tòa Phú Cường,Giáo phận Phú Cường,nhà thờ chính tòa
+gpmt:giao-xu-chanh-toa-my-tho,Nhà thờ Chánh Toà Mỹ Tho,Giáo phận Mỹ Tho,nhà thờ chính tòa
+gpmt:giao-xu-cai-be,Nhà thờ Cái Bè,Giáo phận Mỹ Tho,"du lịch: Cái Bè (Fodor's), tháp chuông cao nhất miền Tây"

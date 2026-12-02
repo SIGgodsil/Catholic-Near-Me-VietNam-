@@ -439,6 +439,15 @@ body.is-pinning .legend, body.is-pinning .chat-fab { opacity: 0; pointer-events:
 /* ---------- Popup nhà thờ ---------- */
 .pp h3 { margin: 2px 40px 4px 0; font-size: 20px; line-height: 1.3; color: var(--ink); }
 .pp .pp-sub { margin: 0; color: var(--muted); font-size: 15px; }
+/* Ảnh chính diện tràn sát mép thẻ (bù padding 20px 22px của wrapper) */
+.pp .pp-photo {
+  position: relative; margin: -20px -22px 14px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: var(--r-md) var(--r-md) 0 0; background: var(--paper-alt);
+}
+.pp .pp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pp .pp-photo + h3 { margin-top: 0; }
+/* Nút đóng nằm trên ảnh: thêm nền để luôn nhìn thấy */
+.pp-popup:has(.pp-photo) a.leaflet-popup-close-button { background: rgba(255, 255, 255, 0.92); color: var(--ink); }
 .pp .pp-schedule { padding-top: 12px; border-top: 1px solid var(--line); }
 .pp .pp-next {
   display: flex; align-items: center; gap: 8px;

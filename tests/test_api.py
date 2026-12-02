@@ -87,7 +87,8 @@ def test_detail_returns_full_info():
     body = r.json()
     assert body["slug"] == c["slug"] and body["name"] == c["name"] and body["phone"] == c["phone"]
     assert body["diocese"] and isinstance(body["summary"], list)
-    assert body["photos"] == []  # chưa có data/processed/church_photos.csv
+    assert isinstance(body["photos"], list) and len(body["photos"]) <= 5
+    assert all(p["url"] and p.get("credit") for p in body["photos"])  # ảnh luôn có ghi nguồn
     assert all(v not in (None, "", "nan", "None") for v in body.values() if not isinstance(v, list))
 
 
@@ -160,3 +161,14 @@ def test_detail_flags_ambiguous_names():
 def test_static_files_are_revalidated():
     for path in ("/", "/js/app.js", "/css/style.css", f"/nha-tho/{churches()[0]['slug']}", "/de-nghi-cap-nhat"):
         assert client.get(path).headers.get("cache-control") == "no-cache", path
+
+
+def test_nearby_includes_front_photo_with_credit():
+    from src.db import front_photos
+    pk = next(iter(front_photos()), None)
+    if pk is None:  # chưa có data/processed/church_photos.csv
+        return
+    c = next(x for x in churches() if x["id"] == pk)
+    body = client.get("/api/churches/nearby", params={"lat": c["latitude"], "lon": c["longitude"]}).json()
+    first = body["churches"][0]
+    assert first["id"] == pk and first["photo"]["url"].startswith("http") and first["photo"]["credit"]

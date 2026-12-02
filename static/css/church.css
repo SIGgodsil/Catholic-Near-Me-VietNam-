@@ -60,8 +60,15 @@
   font-size: 14px; font-style: italic; color: var(--accent);
 }
 
-.cover-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; min-height: 20px; }
-.credit { margin-left: auto; font-size: 14px; color: var(--muted); }
+.cover-meta { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+/* Ghi nguồn nằm trên góc dưới phải của ảnh bìa */
+.credit {
+  position: absolute; right: 10px; bottom: 10px; z-index: 1;
+  padding: 3px 10px; border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 13px; line-height: 1.5;
+}
+.credit:empty, .cover.is-empty .credit { display: none; }
+.credit a, .credit .text-link { color: #fff; text-decoration: underline; }
 .thumbs { display: flex; gap: 8px; }
 .thumb {
   width: 64px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: var(--r-xs);

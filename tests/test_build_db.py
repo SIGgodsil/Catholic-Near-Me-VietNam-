@@ -38,3 +38,37 @@ def test_build_without_photo_file(tmp_path):
     con = sqlite3.connect(db)
     assert con.execute("SELECT COUNT(*) FROM church_photos").fetchone()[0] == 0
     assert con.execute("SELECT COUNT(DISTINCT slug) = COUNT(*) FROM churches").fetchone()[0] == 1
+
+
+def test_front_photo_cover_or_daytime_facade(tmp_path, monkeypatch):
+    import src.db as db
+
+    with open(SOURCE_CSV, encoding="utf-8-sig", newline="") as f:
+        ids = list(dict.fromkeys(r["church_id"] for r in csv.DictReader(f)))[:2]
+    photos = tmp_path / "photos.csv"
+    cols = PHOTO_COLS + ["kind"]
+    with open(photos, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, cols)
+        w.writeheader()
+        w.writerow({"church_id": ids[0], "position": 1, "url": "https://e.org/bia.jpg", "source": "giaoduong",
+                    "credit": "giaoduong.com", "kind": "gd-maps"})  # ảnh người dùng gửi
+        w.writerow({"church_id": ids[0], "position": 2, "url": "https://e.org/dem.jpg", "source": "giaoduong",
+                    "kind": "mat-tien-khac"})
+        w.writerow({"church_id": ids[0], "position": 3, "url": "https://e.org/mat.jpg", "source": "giaoduong",
+                    "credit": "giaoduong.com", "width": "960", "height": "540", "kind": "mat-tien"})
+        w.writerow({"church_id": ids[1], "position": 1, "url": "https://e.org/bia2.jpg", "source": "manual"})
+        w.writerow({"church_id": ids[1], "position": 2, "url": "https://e.org/mat2.jpg", "source": "giaoduong",
+                    "kind": "mat-tien"})
+    db_file = tmp_path / "t.db"
+    build(SOURCE_CSV, db_file, overrides_path=tmp_path / "none.csv", photos_path=photos)
+    monkeypatch.setattr(db, "DB_PATH", db_file)
+    db.front_photos.cache_clear()
+    try:
+        pk = {c: sqlite3.connect(db_file).execute("SELECT id FROM churches WHERE church_id=?", (c,)).fetchone()[0]
+              for c in ids}
+        front = db.front_photos()
+        assert front[pk[ids[0]]] == {"url": "https://e.org/mat.jpg", "credit": "giaoduong.com",
+                                     "width": 960, "height": 540}
+        assert front[pk[ids[1]]]["url"] == "https://e.org/bia2.jpg"  # ảnh bìa chọn tay vẫn được ưu tiên
+    finally:
+        db.front_photos.cache_clear()

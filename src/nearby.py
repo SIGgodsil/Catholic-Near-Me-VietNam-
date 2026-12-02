@@ -4,7 +4,7 @@ from collections import Counter
 from functools import lru_cache
 
 from .answer import schedule_groups
-from .db import all_masses, church_by_slug, churches, photos_of
+from .db import all_masses, church_by_slug, churches, front_photos, photos_of
 from .geo import within_radius
 from .schedule import next_mass_within, now_vn
 
@@ -84,6 +84,7 @@ def church_json(c: dict, distance_km: float, now: dt.datetime) -> dict:
         "distance_km": round(distance_km, 3),
         "summary": schedule_summary(_by_day(c["id"])),
         "next_mass": _next_mass(c["id"], now),
+        "photo": front_photos().get(c["id"]),  # ảnh chính diện cho thẻ popup trên bản đồ
     })
 
 
