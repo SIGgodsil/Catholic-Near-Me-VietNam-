@@ -11,7 +11,7 @@ function times(list, max = Infinity) {
   return more > 0 ? `${shown} <span class="pp-more">+ ${more} giờ khác</span>` : shown;
 }
 
-function scheduleRows(summary = []) {
+export function scheduleRows(summary = []) {
   const weekday = summary.find((g) => g.key === "weekday");
   const sunday = summary.find((g) => g.key === "sunday");
   const rows = [];

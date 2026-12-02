@@ -36,6 +36,7 @@ const ICONS = {
   link: `<svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="copy-link" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19a4.5 4.5 0 0 1-3.2-7.7l2.1-2.1 1.4 1.4-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l2.1-2.1 1.4 1.4-2.1 2.1A4.5 4.5 0 0 1 8.5 19zm8.1-4.8-1.4-1.4 2.1-2.1a2.5 2.5 0 1 0-3.5-3.5l-2.1 2.1-1.4-1.4 2.1-2.1a4.5 4.5 0 0 1 6.4 6.4z"/><path class="copy-check" d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
   chevron: `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>`,
   edit: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.2V21h3.8L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>`,
   chat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>`,
 };
 
@@ -63,7 +64,7 @@ const timeChips = (times) => times.map((t) => `<span class="time">${esc(shortTim
 
 function nextMassBanner(c) {
   if (!c.next_mass) return "";
-  return `<p class="next-banner"><span class="pp-next-dot" aria-hidden="true"></span>${nextMassHtml(c.next_mass)}</p>`;
+  return `<p class="next-banner"><span class="pp-next-dot" aria-hidden="true"></span><span>${nextMassHtml(c.next_mass)}</span></p>`;
 }
 
 // ---------- Các mục ----------
@@ -99,6 +100,7 @@ function heroHtml(c) {
       <p class="hero-addr">${[c.address && esc(c.address), dist && `<span class="hero-dist">${esc(dist)}</span>`].filter(Boolean).join(" · ")}</p>
       <div class="hero-actions">
         ${c.lat != null ? `<a class="btn btn-primary fx-ripple" href="${esc(directionsUrl(c.lat, c.lon))}" target="_blank" rel="noopener noreferrer">${ICONS.directions}Chỉ đường</a>` : ""}
+        ${c.phone && telHref(c.phone) ? `<a class="btn btn-secondary btn-call fx-ripple" href="${esc(telHref(c.phone))}">${ICONS.phone}Gọi điện</a>` : ""}
         <button id="save-btn" class="btn btn-secondary btn-save fx-ripple" type="button" aria-pressed="${saved}">
           ${ICONS.flag}<span class="save-label">${saved ? "Đã lưu" : "Lưu"}</span>
           <span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>

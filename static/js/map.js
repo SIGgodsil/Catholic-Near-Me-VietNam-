@@ -40,7 +40,7 @@ const PINNED_ICON = L.divIcon({
   iconAnchor: [14, 37],
 });
 
-export function createMap(element, { onChurchSelect, isSaved = () => false } = {}) {
+export function createMap(element, { onChurchSelect, onPinTap, useCard = () => false, isSaved = () => false } = {}) {
   const map = L.map(element, { zoomControl: false }).setView(INITIAL_VIEW.center, INITIAL_VIEW.zoom);
   L.control.zoom({ position: "topright", zoomInTitle: "Phóng to", zoomOutTitle: "Thu nhỏ" }).addTo(map);
   // OSM chặn ảnh bản đồ khi thiếu Referer; đặt rõ để trình duyệt trong Zalo/Facebook vẫn gửi.
@@ -89,7 +89,6 @@ export function createMap(element, { onChurchSelect, isSaved = () => false } = {
         zIndexOffset: c.next_mass ? 500 : 0,
       })
         .bindPopup(() => popupHtml(c), { maxWidth: 340, minWidth: 280, autoPanPaddingTopLeft: [20, 20], className: "pp-popup" })
-        .on("click", () => tapPin(marker))
         .on("popupopen", () => {
           marker.getElement()?.querySelector(".pin")?.classList.add("is-active");
           onChurchSelect?.(c.id);
@@ -99,6 +98,16 @@ export function createMap(element, { onChurchSelect, isSaved = () => false } = {
           onChurchSelect?.(null);
         })
         .addTo(churchLayer);
+      // Bỏ việc Leaflet tự mở popup khi bấm để tự chọn: popup (máy tính) hoặc thẻ ở đáy (điện thoại).
+      marker.off("click").off("keypress");
+      const select = () => {
+        tapPin(marker);
+        if (useCard()) {
+          setActive(c.id);
+          onPinTap?.(c);
+        } else marker.togglePopup();
+      };
+      marker.on("click", select).on("keypress", (e) => e.originalEvent.key === "Enter" && select());
       markers.set(c.id, { marker, church: c });
     });
     if (openId !== undefined) markers.get(openId)?.marker.openPopup();
@@ -123,6 +132,13 @@ export function createMap(element, { onChurchSelect, isSaved = () => false } = {
     }
   }
 
+  // Đánh dấu ghim đang xem bằng thẻ ở đáy (điện thoại); null để bỏ.
+  function setActive(id) {
+    for (const [mid, { marker }] of markers) {
+      marker.getElement()?.querySelector(".pin")?.classList.toggle("is-active", mid === id);
+    }
+  }
+
   function openChurch(id) {
     const m = markers.get(id);
     if (!m) return;
@@ -136,6 +152,7 @@ export function createMap(element, { onChurchSelect, isSaved = () => false } = {
     showUser,
     showChurches,
     openChurch,
+    setActive,
     refreshSaved,
     clearUser: () => userLayer.clearLayers(),
     invalidateSize: () => map.invalidateSize(),

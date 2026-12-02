@@ -261,4 +261,20 @@
   .block h2 { font-size: 22px; }
   .sched-row, .info-row { grid-template-columns: 1fr; gap: 4px; }
   .cover-empty-text { font-size: 13px; right: 12px; bottom: 8px; }
+
+  /* Người cao tuổi: chữ và nút to hơn. */
+  .back-link { min-height: 52px; font-size: 19px; font-weight: 700; }
+  .hero h1 { font-size: 30px; }
+  .hero-sub, .hero-addr { font-size: 18px; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .btn { min-height: 56px; font-size: 18px; }
+  .cover-frame { aspect-ratio: 2 / 1; }
+  .block h2 { font-size: 24px; }
+  .block .note, .source { font-size: 17px; }
+  .next-banner { font-size: 19px; }
+  .sched dt { font-size: 19px; }
+  .time { min-width: 64px; padding: 4px 12px; font-size: 19px; }
+  .faq-chip { min-height: 48px; font-size: 18px; }
+  .near-name { font-size: 19px; }
+  .near-dist, .near-next { font-size: 17px; }
 }
