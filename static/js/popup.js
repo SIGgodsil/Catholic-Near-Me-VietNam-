@@ -6,7 +6,7 @@ import {
 const SUNDAY_MAX = 6;
 
 function times(list, max = Infinity) {
-  const shown = list.slice(0, max).map((t) => esc(shortTime(t))).join(" · ");
+  const shown = list.slice(0, max).map((t) => `<strong class="pp-time">${esc(shortTime(t))}</strong>`).join(" · ");
   const more = list.length - max;
   return more > 0 ? `${shown} <span class="pp-more">+ ${more} giờ khác</span>` : shown;
 }

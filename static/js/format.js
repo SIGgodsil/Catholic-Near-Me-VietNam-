@@ -51,9 +51,20 @@ function formatDuration(minutes) {
 }
 
 // "Lễ lúc 17:30, còn 45 phút" / "Lễ lúc 0:30 (ngày mai), còn 1 giờ 30 phút"
-export function nextMassText(m) {
+function nextMassParts(m) {
   const when = m.minutes_until === 0 ? "bắt đầu ngay bây giờ" : `còn ${formatDuration(m.minutes_until)}`;
-  return `Lễ lúc ${shortTime(m.time)}${m.tomorrow ? " (ngày mai)" : ""}, ${when}`;
+  return [shortTime(m.time), `${m.tomorrow ? " (ngày mai)" : ""}, ${when}`];
+}
+
+export function nextMassText(m) {
+  const [time, rest] = nextMassParts(m);
+  return `Lễ lúc ${time}${rest}`;
+}
+
+// Như nextMassText nhưng trả HTML đã escape, giờ lễ in đậm cho dễ đọc.
+export function nextMassHtml(m) {
+  const [time, rest] = nextMassParts(m);
+  return `Lễ lúc <strong>${esc(time)}</strong>${esc(rest)}`;
 }
 
 export const LITURGY_NOTE = "Giờ lễ có thể thay đổi theo lịch phụng vụ, nên xem lại thông báo của giáo xứ.";

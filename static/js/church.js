@@ -1,7 +1,7 @@
 // Trang thông tin một nhà thờ: /nha-tho/<slug>.
 import { fetchChurch, fetchChurchById } from "./api.js";
 import {
-  LITURGY_NOTE, churchUrl, directionsUrl, esc, formatDistance, nextMassText, parishIfDifferent, safeUrl, shortTime,
+  LITURGY_NOTE, churchUrl, directionsUrl, esc, formatDistance, nextMassHtml, parishIfDifferent, safeUrl, shortTime,
   telHref,
 } from "./format.js";
 import { copyLink, reducedMotion, replay, toast } from "./fx.js";
@@ -63,7 +63,7 @@ const timeChips = (times) => times.map((t) => `<span class="time">${esc(shortTim
 
 function nextMassBanner(c) {
   if (!c.next_mass) return "";
-  return `<p class="next-banner"><span class="pp-next-dot" aria-hidden="true"></span>${esc(nextMassText(c.next_mass))}</p>`;
+  return `<p class="next-banner"><span class="pp-next-dot" aria-hidden="true"></span>${nextMassHtml(c.next_mass)}</p>`;
 }
 
 // ---------- Các mục ----------
@@ -201,7 +201,7 @@ function nearbyHtml(c) {
         <a class="near fx-ripple" href="${esc(churchUrl(n.slug))}">
           <span class="near-name">${esc(n.name)}</span>
           <span class="near-dist">${formatDistance(n.distance_km)}</span>
-          ${n.next_mass ? `<span class="near-next">${esc(nextMassText(n.next_mass))}</span>` : ""}
+          ${n.next_mass ? `<span class="near-next">${nextMassHtml(n.next_mass)}</span>` : ""}
           ${ICONS.chevron}
         </a>
       </li>`,

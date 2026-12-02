@@ -1,6 +1,6 @@
 // Điều phối trang chủ: định vị GPS, ghim vị trí trên bản đồ, gọi API và hiển thị kết quả, tab Đã lưu.
 import { fetchHealth, fetchNearby } from "./api.js";
-import { churchUrl, esc, formatDistance, nextMassText } from "./format.js";
+import { churchUrl, esc, formatDistance, nextMassHtml } from "./format.js";
 import { reducedMotion, replay, toast } from "./fx.js";
 import { createMap } from "./map.js";
 import { isSaved, listSaved, onSavedChange, removeSaved } from "./saved.js";
@@ -137,7 +137,7 @@ function renderList(churches, { animate = false } = {}) {
           <span class="ci-name">${esc(c.name)}${isSaved(c.church_id) ? FLAG_ICON : ""}</span>
           <span class="ci-dist">${formatDistance(c.distance_km)}</span>
           ${c.address ? `<span class="ci-addr">${esc(c.address)}</span>` : ""}
-          ${c.next_mass ? `<span class="ci-next">${esc(nextMassText(c.next_mass))}</span>` : ""}
+          ${c.next_mass ? `<span class="ci-next">${nextMassHtml(c.next_mass)}</span>` : ""}
         </button>
       </li>`,
     )
