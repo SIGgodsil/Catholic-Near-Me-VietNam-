@@ -155,3 +155,8 @@ def test_detail_flags_ambiguous_names():
     uniq = next(c for c in churches() if counts[c["name_norm"]] == 1)
     assert client.get(f"/api/churches/{dup['slug']}").json()["name_ambiguous"] is True
     assert client.get(f"/api/churches/{uniq['slug']}").json()["name_ambiguous"] is False
+
+
+def test_static_files_are_revalidated():
+    for path in ("/", "/js/app.js", "/css/style.css", f"/nha-tho/{churches()[0]['slug']}", "/de-nghi-cap-nhat"):
+        assert client.get(path).headers.get("cache-control") == "no-cache", path

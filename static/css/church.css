@@ -156,13 +156,13 @@
 /* Lịch lễ: mỗi giờ là một chip nhỏ, hàng sáng lên khi rê chuột. */
 .sched { margin: 0 0 14px; }
 .sched-row {
-  display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: baseline;
+  display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: baseline;
   padding: 10px 10px; margin: 0 -10px; border-radius: var(--r-xs);
   transition: background-color var(--t-fast);
 }
 .sched-row + .sched-row { border-top: 1px solid var(--line); }
 .sched-row:hover { background: var(--paper-alt); }
-.sched dt { font-weight: 700; }
+.sched dt { font-weight: 700; white-space: nowrap; }
 .sched dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .time {
   display: inline-block; min-width: 54px; padding: 2px 10px; text-align: center;
@@ -244,13 +244,6 @@
 .request-church { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-md); }
 .request-church:empty { display: none; }
 .request-church p { margin: 0 0 8px; }
-
-@media (min-width: 1100px) {
-  .church { max-width: 1040px; }
-  .church .hero { max-width: 760px; }
-  .blocks { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
-  .blocks > .block:nth-child(n + 4) { grid-column: 1 / -1; }
-}
 
 @media (max-width: 860px) {
   .church, .request { padding: 16px 14px 120px; }

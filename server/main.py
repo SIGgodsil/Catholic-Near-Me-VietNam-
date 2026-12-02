@@ -36,6 +36,16 @@ LLM_QUOTA = ("Hôm nay trợ lý đã trả lời quá nhiều câu hỏi nên t
              "Bạn vẫn dùng bản đồ bình thường; hãy thử hỏi lại sau.")
 
 
+@app.middleware("http")
+async def revalidate_static(request: Request, call_next):
+    """Trang và file tĩnh luôn hỏi lại server (ETag) trước khi dùng cache.
+    Không có header này, trình duyệt tự đoán thời hạn cache và có thể ghép HTML mới với JS cũ sau khi cập nhật."""
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok", "churches": len(churches()), "scope_note": SCOPE_NOTE,
