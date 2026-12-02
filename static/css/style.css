@@ -112,7 +112,8 @@ body.page-home { height: 100%; display: flex; flex-direction: column; }
 
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; flex-shrink: 0; }
 .brand-mark { width: 26px; height: 26px; fill: var(--accent); transition: transform var(--t-slow) var(--ease-bounce); }
-.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.12); }
+/* Thánh giá chỉ phóng to, không nghiêng. */
+.brand:hover .brand-mark { transform: scale(1.18); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-weight: 700; font-size: 22px; letter-spacing: 0.2px; }
 .brand-sub { font-size: 14px; font-style: italic; color: var(--muted); }
@@ -331,13 +332,25 @@ body.is-pinning .legend, body.is-pinning .chat-fab { opacity: 0; pointer-events:
 }
 .pin--upcoming { color: var(--upcoming); }
 .pin-host:hover .pin, .pin.is-active { transform: translateY(-5px) scale(1.12); }
+/* Ghim đỏ (lễ sắp diễn ra) phóng to rõ hơn khi rê chuột. */
+.pin-host:hover .pin.pin--upcoming { transform: scale(1.35); }
 .pin-host:hover .pin-shadow, .pin.is-active .pin-shadow { transform: translateY(5px) scale(0.7); opacity: 0.6; }
 .pin-host:hover .pin-body { fill: var(--accent-dark); }
 .pin-host:hover .pin--upcoming .pin-body { fill: #8f1c13; }
 
 /* Rơi nhẹ xuống từng ghim khi có kết quả. */
-.pin--drop { animation: pin-drop 480ms var(--ease-bounce) both; animation-delay: var(--drop-delay, 0ms); }
+.pin--drop { animation: pin-drop 480ms var(--ease-bounce) backwards; animation-delay: var(--drop-delay, 0ms); }
 @keyframes pin-drop { from { transform: translateY(-28px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+/* Ghim đỏ nảy mỗi khi xuất hiện (tìm mới, tự làm mới mỗi 60 giây) để báo có lễ sắp diễn ra. */
+.pin--bounce { animation: pin-bounce 900ms var(--ease) backwards; animation-delay: var(--drop-delay, 0ms); }
+@keyframes pin-bounce {
+  0% { transform: translateY(-30px); opacity: 0; }
+  30% { transform: translateY(0) scale(1.12, 0.86); opacity: 1; }
+  50% { transform: translateY(-14px) scale(0.95, 1.06); }
+  68% { transform: translateY(0) scale(1.06, 0.94); }
+  84% { transform: translateY(-5px); }
+  100% { transform: none; opacity: 1; }
+}
 /* Nảy khi được bấm. */
 .pin--tap { animation: pin-tap 420ms var(--ease); }
 @keyframes pin-tap {

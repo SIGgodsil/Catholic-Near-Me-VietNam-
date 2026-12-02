@@ -43,7 +43,7 @@
 .cover.is-ready:not(.is-empty) .cover-fallback { visibility: hidden; }
 .cover.is-empty .cover-img { display: none; }
 
-/* Hình minh họa mặt tiền: nét vẽ hiện dần khi trang mở, thánh giá lắc nhẹ khi rê chuột. */
+/* Hình minh họa mặt tiền: nét vẽ hiện dần khi trang mở, thánh giá phóng to nhẹ khi rê chuột. */
 .facade { width: min(72%, 420px); height: auto; overflow: visible; }
 .facade-lines { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .facade-lines > * { stroke-dasharray: 600; stroke-dashoffset: 0; animation: draw 1.4s var(--ease) both; }
@@ -51,11 +51,10 @@
 .facade-lines > :nth-child(3n) { animation-delay: 240ms; }
 @keyframes draw { from { stroke-dashoffset: 600; } }
 .facade-cross, .facade-door { transform-box: fill-box; transition: transform var(--t-slow) var(--ease-bounce); }
-.facade-cross { transform-origin: 50% 100%; }
 .facade-door { transform-origin: 50% 100%; }
-.cover-frame:hover .facade-cross { animation: sway 900ms var(--ease); }
+.facade-cross { transform-origin: 50% 50%; }
+.cover-frame:hover .facade-cross { transform: scale(1.25); }
 .cover-frame:hover .facade-door { transform: scaleY(1.06); }
-@keyframes sway { 25% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
 .cover-empty-text {
   position: absolute; right: 16px; bottom: 12px;
   font-size: 14px; font-style: italic; color: var(--accent);

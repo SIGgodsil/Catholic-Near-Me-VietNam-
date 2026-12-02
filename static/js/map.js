@@ -19,9 +19,9 @@ const PIN_SVG = `
 const FLAG_SVG = `<svg class="pin-flag" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h1.5v13H3z"/><path class="pin-flag-cloth" d="M4.5 2h8.2l-2 3.2 2 3.3H4.5z"/></svg>`;
 
 function churchIcon(c, { saved, dropDelay }) {
-  const cls = ["pin", c.next_mass && "pin--upcoming", saved && "pin--saved", dropDelay != null && "pin--drop"]
-    .filter(Boolean)
-    .join(" ");
+  // Ghim đỏ luôn nảy khi xuất hiện; ghim thường chỉ rơi xuống khi có kết quả tìm mới.
+  const enter = c.next_mass ? !reducedMotion() && "pin--bounce" : dropDelay != null && "pin--drop";
+  const cls = ["pin", c.next_mass && "pin--upcoming", saved && "pin--saved", enter].filter(Boolean).join(" ");
   const style = dropDelay != null ? ` style="--drop-delay:${dropDelay}ms"` : "";
   return L.divIcon({
     className: "pin-host",
@@ -108,7 +108,7 @@ export function createMap(element, { onChurchSelect, isSaved = () => false } = {
   function tapPin(marker) {
     const pin = marker.getElement()?.querySelector(".pin");
     if (!pin || reducedMotion()) return;
-    pin.classList.remove("pin--drop", "pin--tap");
+    pin.classList.remove("pin--drop", "pin--bounce", "pin--tap");
     void pin.offsetWidth;
     pin.classList.add("pin--tap");
     pin.addEventListener("animationend", () => pin.classList.remove("pin--tap"), { once: true });
