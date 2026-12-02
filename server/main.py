@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.answer import MAX_DETAILED
-from src.bot import SCOPE_NOTE, answer
+from src.bot import NEAR_RADIUS_KM, SCOPE_NOTE, answer
 from src.config import GEMINI_API_KEY, GEMINI_MODEL
 from src.db import church_by_church_id, churches
 from src.llm import LLMError
@@ -146,6 +146,8 @@ class ChatRequest(BaseModel):
     session_id: str | None = Field(None, max_length=64)
     lat: float | None = Field(None, ge=-90, le=90)
     lon: float | None = Field(None, ge=-180, le=180)
+    # Bán kính người dùng đang chọn trên bản đồ, dùng cho câu hỏi "gần tôi". Cùng giới hạn với API nearby.
+    radius_km: float | None = Field(None, gt=0, le=20)
 
 
 class ResetRequest(BaseModel):
@@ -158,7 +160,8 @@ def chat(req: ChatRequest) -> dict:
     sid = req.session_id if req.session_id and re.fullmatch(r"[0-9a-f]{32}", req.session_id) else sessions.new_id()
     near = (req.lat, req.lon) if req.lat is not None and req.lon is not None else None
     try:
-        r = answer(req.message.strip(), context=sessions.get(sid), near=near)
+        r = answer(req.message.strip(), context=sessions.get(sid), near=near,
+                   radius_km=req.radius_km or NEAR_RADIUS_KM)
     except LLMError as e:
         log.warning("Gemini lỗi: %s", e)
         raise HTTPException(503, LLM_QUOTA if e.quota else LLM_DOWN) from e

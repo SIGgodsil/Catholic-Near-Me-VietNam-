@@ -25,7 +25,7 @@ class BotResponse:
 SCOPE_NOTE = ("Dữ liệu hiện có 1425 nhà thờ thuộc Tổng Giáo phận Sài Gòn và các giáo phận Long Xuyên, Cần Thơ, "
               "Vĩnh Long, Xuân Lộc, Bà Rịa, Phú Cường, Mỹ Tho.")
 
-NEAR_RADIUS_KM = 3.0
+NEAR_RADIUS_KM = 3.0  # mặc định khi giao diện không gửi bán kính người dùng đang chọn
 # "gần tôi", "gần đây", "gần nhất", "quanh đây"...
 _NEAR_RE = re.compile(
     r"\bgan\s+(?:toi|day|nha|minh|em|chau|nhat|khu nay|cho nay)\b|\b(?:quanh|xung quanh|lan can)\s+(?:day|toi|nha)\b")
@@ -47,15 +47,22 @@ def _context_note(f: Filters, info: ContextInfo, prev_hits: int) -> str:
     return f"_Hiểu theo câu trước: {', '.join(parts)}._" if parts else ""
 
 
-def _near_ids(near: tuple[float, float]) -> list[int]:
-    """Nhà thờ trong NEAR_RADIUS_KM quanh vị trí, gần nhất trước."""
-    hits = within_radius(churches(), *near, NEAR_RADIUS_KM, lambda c: (c["latitude"], c["longitude"]))
+def _near_ids(near: tuple[float, float], radius_km: float) -> list[int]:
+    """Nhà thờ trong bán kính radius_km quanh vị trí, gần nhất trước."""
+    hits = within_radius(churches(), *near, radius_km, lambda c: (c["latitude"], c["longitude"]))
     return [c["id"] for c, _ in hits]
 
 
+def radius_text(km: float) -> str:
+    """0.5 -> '500 m', 3 -> '3 km', 1.5 -> '1,5 km' (khớp nhãn thanh trượt trên giao diện)."""
+    return f"{round(km * 1000)} m" if km < 1 else f"{km:g}".replace(".", ",") + " km"
+
+
 def answer(question: str, use_llm_intro: bool = False, model: str = GEMINI_MODEL,
-           context: Context | None = None, near: tuple[float, float] | None = None) -> BotResponse:
-    """near: (vĩ độ, kinh độ) của người dùng nếu có, dùng cho câu hỏi "gần tôi" và để ghi khoảng cách."""
+           context: Context | None = None, near: tuple[float, float] | None = None,
+           radius_km: float = NEAR_RADIUS_KM) -> BotResponse:
+    """near: (vĩ độ, kinh độ) của người dùng nếu có, dùng cho câu hỏi "gần tôi" và để ghi khoảng cách.
+    radius_km: bán kính người dùng đang chọn trên bản đồ, áp cho câu hỏi "gần tôi"."""
     t0 = time.time()
     f, debug = extract(question, model)
     debug["t_extract"] = round(time.time() - t0, 1)
@@ -73,13 +80,13 @@ def answer(question: str, use_llm_intro: bool = False, model: str = GEMINI_MODEL
         if near is None:
             resp = BotResponse("Mình chưa biết vị trí của bạn. Bạn bấm “Tìm nhà thờ gần tôi” trên bản đồ, hoặc cho mình "
                                "biết quận, phường hay tên đường để mình tìm nhà thờ gần đó nhé.", status="clarify")
-        elif not (ids := _near_ids(near)):
-            resp = BotResponse(f"Không có nhà thờ nào trong bán kính {NEAR_RADIUS_KM:g} km quanh vị trí của bạn. "
-                               f"{SCOPE_NOTE}", status="not_found")
+        elif not (ids := _near_ids(near, radius_km)):
+            resp = BotResponse(f"Không có nhà thờ nào trong bán kính {radius_text(radius_km)} quanh vị trí của bạn. "
+                               f"Bạn thử chọn bán kính lớn hơn trên bản đồ. {SCOPE_NOTE}", status="not_found")
         else:
             f.church_ids = ids
-            near_note = f"_Các nhà thờ trong bán kính {NEAR_RADIUS_KM:g} km quanh vị trí của bạn, gần nhất trước._"
-            debug["near"] = {"radius_km": NEAR_RADIUS_KM, "n": len(ids)}
+            near_note = f"_Các nhà thờ trong bán kính {radius_text(radius_km)} quanh vị trí của bạn, gần nhất trước._"
+            debug["near"] = {"radius_km": radius_km, "n": len(ids)}
 
     if resp is None:
         f, info = apply_context(question, f, context)

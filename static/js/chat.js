@@ -1,7 +1,7 @@
 // Cửa sổ chat. Chỉ hỏi đáp trên dataset; gửi kèm vị trí nếu có (trang chủ: vị trí người dùng,
 // trang chi tiết: vị trí nhà thờ đang xem), không điều khiển bản đồ.
 // Khung chat được dựng bằng JS để trang chủ và trang chi tiết không phải lặp markup.
-import { esc, safeUrl } from "./format.js";
+import { esc, formatDistance, safeUrl } from "./format.js";
 import { state } from "./state.js";
 
 const SESSION_KEY = "cnm-chat-session";
@@ -164,12 +164,31 @@ els.log.addEventListener("click", (e) => {
   if (chip && !busy) ask(chip.textContent);
 });
 
+// Bán kính cho câu hỏi "gần tôi": trang chủ lấy từ thanh trượt; trang chi tiết lấy lựa chọn đã lưu
+// (lần tìm gần nhất trong phiên, nếu không có thì lựa chọn nhớ trong localStorage).
+function currentRadiusKm() {
+  if (state.radiusKm) return state.radiusKm;
+  try {
+    const last = JSON.parse(sessionStorage.getItem("lastLocation") || "null");
+    if (last?.radiusKm > 0) return last.radiusKm;
+    const saved = Number(localStorage.getItem("radiusKm"));
+    if (saved > 0) return saved;
+  } catch {
+    // Storage bị chặn: để server dùng bán kính mặc định.
+  }
+  return null;
+}
+
 function updateSubtitle() {
   const loc = state.location;
+  const radius = currentRadiusKm();
   els.subtitle.textContent = loc
-    ? `${loc.chatLabel || "Đang dùng vị trí"}: ${loc.label || "vị trí của bạn"}`
+    ? `${loc.chatLabel || "Đang dùng vị trí"}: ${loc.label || "vị trí của bạn"}` +
+      (radius ? `, bán kính ${formatDistance(radius)}` : "")
     : "Trả lời dựa trên dữ liệu có sẵn";
 }
+
+document.addEventListener("chat:context", updateSubtitle);
 
 // ---------- Gửi câu hỏi ----------
 
@@ -201,6 +220,8 @@ async function ask(question) {
 
   const body = { message: text, session_id: sessionId };
   if (state.location) Object.assign(body, { lat: state.location.lat, lon: state.location.lon });
+  const radius = currentRadiusKm();
+  if (radius) body.radius_km = radius;
 
   try {
     const res = await fetch("/api/chat", {

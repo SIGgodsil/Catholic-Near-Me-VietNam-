@@ -43,6 +43,18 @@ def test_near_me_far_away(fake_llm):
     assert r.status == "not_found" and "3 km" in r.text
 
 
+def test_near_me_uses_chosen_radius(fake_llm):
+    small = bot.answer("nhà thờ gần tôi", near=TAN_DINH, radius_km=0.5)
+    big = bot.answer("nhà thờ gần tôi", near=TAN_DINH, radius_km=5)
+    assert small.hits and all(h.distance_km <= 0.5 for h in small.hits)
+    assert "bán kính 500 m" in small.text and "bán kính 5 km" in big.text
+    assert len(big.hits) > len(small.hits) and max(h.distance_km for h in big.hits) > 3
+
+
+def test_radius_text():
+    assert [bot.radius_text(k) for k in (0.5, 1, 2, 3, 5, 1.5)] == ["500 m", "1 km", "2 km", "3 km", "5 km", "1,5 km"]
+
+
 def test_follow_up_keeps_nearby_churches(fake_llm):
     first = bot.answer("nhà thờ gần tôi", near=TAN_DINH)
     again = bot.answer("trong đó nhà thờ nào có lễ", near=TAN_DINH, context=first.context)
@@ -54,14 +66,19 @@ def test_follow_up_keeps_nearby_churches(fake_llm):
 def test_chat_api_session_and_location(monkeypatch):
     seen = {}
 
-    def fake_answer(q, context=None, near=None):
-        seen.update(q=q, context=context, near=near)
+    def fake_answer(q, context=None, near=None, radius_km=None):
+        seen.update(q=q, context=context, near=near, radius_km=radius_km)
         return bot.BotResponse("Trả lời thử", status="ok", context="ctx")
 
     monkeypatch.setattr(main, "answer", fake_answer)
     r1 = client.post("/api/chat", json={"message": "  xin chào  ", "lat": TAN_DINH[0], "lon": TAN_DINH[1]}).json()
     assert r1["reply"] == "Trả lời thử" and len(r1["session_id"]) == 32
     assert seen["q"] == "xin chào" and seen["near"] == TAN_DINH and seen["context"] is None
+    assert seen["radius_km"] == bot.NEAR_RADIUS_KM  # không gửi bán kính thì dùng mặc định
+
+    client.post("/api/chat", json={"message": "gần tôi", "lat": TAN_DINH[0], "lon": TAN_DINH[1], "radius_km": 0.5})
+    assert seen["radius_km"] == 0.5
+    assert client.post("/api/chat", json={"message": "x", "radius_km": 50}).status_code == 422
 
     client.post("/api/chat", json={"message": "tiếp", "session_id": r1["session_id"]})
     assert seen["context"] == "ctx" and seen["near"] is None
@@ -101,7 +118,7 @@ def test_chat_api_rejects_empty_and_too_long():
 
 
 def test_chat_api_ignores_malformed_session_id(monkeypatch):
-    monkeypatch.setattr(main, "answer", lambda q, context=None, near=None: bot.BotResponse("ok"))
+    monkeypatch.setattr(main, "answer", lambda q, context=None, near=None, radius_km=None: bot.BotResponse("ok"))
     r = client.post("/api/chat", json={"message": "hi", "session_id": "../../etc"}).json()
     assert r["session_id"] != "../../etc" and len(r["session_id"]) == 32
 

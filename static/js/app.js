@@ -60,6 +60,10 @@ function loadRadius() {
 }
 
 let radiusKm = loadRadius();
+state.radiusKm = radiusKm;
+
+// Báo cho cửa sổ chat cập nhật dòng "Đang dùng vị trí…, bán kính …".
+const announceContext = () => document.dispatchEvent(new CustomEvent("chat:context"));
 
 const sliderKm = () => RADIUS_CHOICES_KM[Number(els.radiusSlider.value)] ?? DEFAULT_RADIUS_KM;
 
@@ -80,6 +84,8 @@ els.radiusSlider.addEventListener("change", () => {
   const value = sliderKm();
   if (value === radiusKm) return;
   radiusKm = value;
+  state.radiusKm = value;
+  announceContext();
   storageSet(localStorage, RADIUS_STORAGE_KEY, String(value));
   const loc = state.location;
   if (loc) searchAround(loc.lat, loc.lon, loc);
@@ -246,6 +252,7 @@ async function refresh() {
 async function searchAround(lat, lon, { label, accuracyM, warning, pinned = false } = {}) {
   clearInterval(refreshTimer);
   state.location = { lat, lon, label, accuracyM, warning, pinned };
+  announceContext();
   storageSet(sessionStorage, LAST_LOCATION_KEY, JSON.stringify({ lat, lon, label, pinned, radiusKm }));
   map.showUser(lat, lon, { radiusKm, accuracyM, label, pinned });
   map.showChurches([]);
@@ -389,6 +396,7 @@ function restore() {
   if (!last || !Number.isFinite(last.lat) || !Number.isFinite(last.lon)) return showIntro();
   if (RADIUS_CHOICES_KM.includes(last.radiusKm)) {
     radiusKm = last.radiusKm;
+    state.radiusKm = radiusKm;
     els.radiusSlider.value = String(RADIUS_CHOICES_KM.indexOf(radiusKm));
     showSliderValue();
   }
