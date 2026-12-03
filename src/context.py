@@ -1,4 +1,6 @@
-"""Ghép bộ lọc của câu hỏi nối tiếp với ngữ cảnh câu trước bằng luật cố định (không đưa lịch sử chat cho LLM)."""
+"""Ngữ cảnh hội thoại: bộ lọc câu trước (ghép bằng luật cố định) và 2 lượt hỏi gần nhất.
+LLM chỉ thấy 2 lượt gần nhất để hiểu câu nói tắt ("nhà thờ thứ hai", "nhà thờ lúc nãy");
+tên nhà thờ LLM lấy từ đó phải khớp một nhà thờ đã trả lời, rồi được đổi thành mã nhà thờ."""
 import re
 from dataclasses import dataclass, field, replace
 
@@ -20,10 +22,49 @@ _ALL_RE = re.compile(r"\b(?:tat ca|toan bo|moi nha tho|bat ky nha tho)\b")
 _REF_NAMES = {"do", "day", "ay", "nay", "kia", "nha tho do", "nha tho nay", "nha tho ay", "giao xu do"}
 
 
+HISTORY_TURNS = 2       # số lượt hỏi trước chatbot nhớ
+HISTORY_MAX_HITS = 20   # số nhà thờ mỗi lượt được nhớ (đủ cho "nhà thờ thứ ...")
+
+
+@dataclass
+class Turn:
+    question: str
+    hits: list[tuple[int, str]] = field(default_factory=list)   # (id, tên) theo thứ tự đã trả lời
+
+
 @dataclass
 class Context:
     filters: Filters
     hit_ids: list[int] = field(default_factory=list)
+    turns: list[Turn] = field(default_factory=list)   # tối đa HISTORY_TURNS lượt, cũ trước
+
+
+def add_turn(turns: list[Turn], question: str, hits: list[tuple[int, str]]) -> list[Turn]:
+    return [*turns, Turn(question, hits[:HISTORY_MAX_HITS])][-HISTORY_TURNS:]
+
+
+def history_text(turns: list[Turn]) -> str:
+    """Lịch sử ngắn gửi cho LLM. Chỉ có câu hỏi và tên nhà thờ đã trả lời (đánh số cho "nhà thờ thứ hai")."""
+    lines = []
+    for t in turns:
+        lines.append(f"Người dùng hỏi: {t.question}")
+        if t.hits:
+            names = "; ".join(f"{i}. {name}" for i, (_, name) in enumerate(t.hits[:10], 1))
+            more = f" (và {len(t.hits) - 10} nhà thờ khác)" if len(t.hits) > 10 else ""
+            lines.append(f"Trợ lý trả lời về: {names}{more}")
+        else:
+            lines.append("Trợ lý không tìm thấy nhà thờ nào.")
+    return "\n".join(lines)
+
+
+def history_church_ids(name: str, turns: list[Turn]) -> tuple[list[int], str] | None:
+    """Tên LLM lấy từ lịch sử -> (mã nhà thờ, tên đầy đủ) nếu khớp đúng một tên đã trả lời. Lượt mới nhất ưu tiên."""
+    key = norm(name)
+    for t in reversed(turns):
+        found = {(i, n) for i, n in t.hits if norm(n) == key} or {(i, n) for i, n in t.hits if key and key in norm(n)}
+        if len({n for _, n in found}) == 1:
+            return sorted(i for i, _ in found), next(iter(found))[1]
+    return None
 
 
 @dataclass
@@ -35,6 +76,11 @@ class ContextInfo:
 
     def any(self) -> bool:
         return self.entity or self.restricted or self.days or self.time
+
+
+def is_reference(question: str) -> bool:
+    """Câu nhắc tới nhà thờ ở câu trước: "nhà thờ đó", "trong đó", "ở đó"."""
+    return bool(_REF_RE.search(norm(question)))
 
 
 def has_entity(f: Filters) -> bool:

@@ -1,10 +1,11 @@
-"""Ghép câu trả lời từ kết quả truy vấn. Mọi giờ lễ/địa chỉ hiển thị đều lấy trực tiếp từ DB."""
+"""Ghép câu trả lời từ kết quả truy vấn. Mọi giờ lễ/địa chỉ hiển thị đều lấy trực tiếp từ DB;
+phần lời Gemini viết chỉ được dùng khi mọi con số trong đó có trong dữ liệu."""
 import re
 
 from .config import GEMINI_MODEL
-from .db import ChurchHit, Filters
+from .db import ChurchHit, Filters, churches
 from .extract import PERIODS
-from .llm import generate
+from .llm import LLMError, generate
 from .normalize import DAY_LABELS
 
 MAX_DETAILED = 8
@@ -70,8 +71,13 @@ def schedule_groups(masses: dict[int, list[str]]) -> list[tuple[str, list[str]]]
     return groups
 
 
+def church_link(h: ChurchHit) -> str:
+    """Tên nhà thờ dạng link tới trang chi tiết; giao diện bắt link /nha-tho/ để mở trang và ghim bản đồ."""
+    return f"[{h.name}](/nha-tho/{h.slug})" if h.slug else h.name
+
+
 def hit_markdown(h: ChurchHit, show_schedule: bool = True) -> str:
-    out = [f"**{h.name}** — {h.address}" + (f" _(cách {fmt_km(h.distance_km)})_" if h.distance_km is not None else "")]
+    out = [f"**{church_link(h)}** — {h.address}" + (f" _(cách {fmt_km(h.distance_km)})_" if h.distance_km is not None else "")]
     if show_schedule:
         out += [f"- {line}" for line in schedule_lines(h.masses)] or ["- (không có giờ lễ phù hợp)"]
     if h.mass_url:
@@ -82,7 +88,7 @@ def hit_markdown(h: ChurchHit, show_schedule: bool = True) -> str:
 def hits_table(hits: list[ChurchHit]) -> list[dict]:
     rows = []
     for h in hits:
-        row = {"Nhà thờ": h.name, "Địa chỉ": h.address}
+        row = {"Nhà thờ": h.name, "slug": h.slug, "Địa chỉ": h.address}
         if h.distance_km is not None:
             row["Khoảng cách"] = fmt_km(h.distance_km)
         rows.append({**row, "Giờ lễ": "; ".join(schedule_lines(h.masses)), "Nguồn": h.mass_url})
@@ -97,20 +103,67 @@ def template_intro(f: Filters, hits: list[ChurchHit]) -> str:
     return f"Tìm thấy {len(hits)} nhà thờ phù hợp{cond}:"
 
 
+REPLY_SYSTEM = """Bạn là trợ lý tra cứu nhà thờ Công giáo và giờ lễ. Người dùng phần lớn là người cao tuổi.
+Hệ thống đã tra DỮ LIỆU cho câu hỏi. Hãy viết 1 đến 3 câu tiếng Việt trả lời THẲNG vào câu hỏi, giọng ấm áp, tự nhiên, xưng "mình", gọi "bạn".
+Quy tắc bắt buộc:
+- Chỉ dùng thông tin có trong DỮ LIỆU. Không thêm giờ lễ, địa chỉ, số điện thoại, tên người, năm hay chi tiết nào khác.
+- Giờ lễ viết đúng như dữ liệu và in đậm, vd **17:30**.
+- Danh sách chi tiết (địa chỉ, toàn bộ giờ lễ) sẽ hiện ngay bên dưới câu của bạn, nên đừng chép lại cả lịch; chỉ nêu phần đúng ý câu hỏi.
+- Dữ liệu chỉ có giờ lễ thường lệ trong tuần. Nếu câu hỏi về điều dữ liệu không có (lễ Giáng Sinh, Tuần Thánh, lễ đặc biệt, tên cha xứ...), nói rõ dữ liệu chưa có và mời xem thông báo của giáo xứ.
+- Không chào hỏi, không dùng tiêu đề, không chèn đường link."""
+
+_INFO_FIELDS = (("diocese", "giáo phận"), ("deanery", "giáo hạt"), ("patron", "bổn mạng/lễ quan thầy"),
+                ("founded", "năm thành lập"), ("phone", "điện thoại"))
+_CLOCK_RE = re.compile(r"\b(\d{1,2}):(\d{2})\b")
+_NUMBER_RE = re.compile(r"\d+(?=(\s*(?:giờ|h\b|g\b))?)")
+SMALL_COUNT = 20   # "2 lễ chiều", "thứ 7": số nhỏ không đi kèm "giờ" được phép dù không có trong dữ liệu
+
+
+def reply_facts(f: Filters, hits: list[ChurchHit]) -> str:
+    """DỮ LIỆU đưa cho Gemini: chỉ những gì đã tra ra, kèm vài trường thông tin của từng nhà thờ."""
+    by_id = {c["id"]: c for c in churches()}
+    cond = " – ".join(x for x in (describe_place_filter(f), describe_time_filter(f)) if x)
+    timed = bool(f.days) or f.time_from is not None or f.time_to is not None
+    lines = [f"Điều kiện đã lọc: {cond or 'không có'}", f"Số nhà thờ tìm thấy: {len(hits)}"]
+    for i, h in enumerate(hits[:MAX_DETAILED], 1):
+        c = by_id.get(h.id, {})
+        items = [f"{i}. {h.name}", f"địa chỉ: {h.address or 'không có'}"]
+        items += [f"{label}: {c[k]}" for k, label in _INFO_FIELDS if c.get(k)]
+        if h.distance_km is not None:
+            items.append(f"cách: {fmt_km(h.distance_km)}")
+        sched = "; ".join(schedule_lines(h.masses)) or "không có giờ lễ phù hợp"
+        items.append(f"giờ lễ{' (chỉ các lễ khớp điều kiện)' if timed else ''}: {sched}")
+        lines.append(" | ".join(items))
+    if len(hits) > MAX_DETAILED:
+        lines.append(f"(còn {len(hits) - MAX_DETAILED} nhà thờ khác trong bảng bên dưới)")
+    return "\n".join(lines)
+
+
+def grounded_reply(text: str, facts: str, question: str) -> bool:
+    """Mọi giờ và con số trong câu trả lời phải có trong dữ liệu (hoặc câu hỏi); không có link."""
+    if re.search(r"https?://|www\.", text, re.I):
+        return False
+    source = f"{facts}\n{question}"
+    allowed_clock = {(int(h), m) for h, m in _CLOCK_RE.findall(source)}
+    if any((int(h), m) not in allowed_clock for h, m in _CLOCK_RE.findall(text)):
+        return False
+    allowed = set(re.findall(r"\d+", source))
+    for m in _NUMBER_RE.finditer(_CLOCK_RE.sub(" ", text)):
+        n, with_hour = m.group(0), bool(m.group(1))
+        if n not in allowed and (with_hour or int(n) > SMALL_COUNT):
+            return False
+    return True
+
+
 def llm_intro(question: str, f: Filters, hits: list[ChurchHit], model: str = GEMINI_MODEL) -> str | None:
-    """1–2 câu mở đầu tự nhiên. Bị loại nếu LLM chèn giờ giấc (chỉ bảng dữ liệu được nêu giờ)."""
-    base = template_intro(f, hits).rstrip(":")
-    text = generate(
-        (
-            "Bạn là trợ lý tra cứu giờ lễ nhà thờ Công giáo. Người dùng hỏi một câu, hệ thống đã tra cứu và có "
-            "CÂU GỐC tóm tắt kết quả. Hãy viết lại CÂU GỐC thành 1 câu tiếng Việt tự nhiên, thân thiện, trả lời "
-            "đúng ý câu hỏi. Giữ nguyên số lượng và điều kiện; nếu có lọc buổi/thứ thì nói là 'có lễ' vào lúc đó. "
-            "KHÔNG thêm giờ lễ, địa chỉ, tên nhà thờ hay thông tin nào không có trong CÂU GỐC. "
-            "Chi tiết sẽ được hiển thị ngay bên dưới câu của bạn."),
-        f"Câu hỏi: {question}\nCÂU GỐC: {base}",
-        model=model, temperature=0.2, max_tokens=120,
-    ).strip().strip('"')
-    # Chỉ chấp nhận các con số đã có trong câu gốc (số lượng, giờ của điều kiện lọc).
-    if not text or set(re.findall(r"\d+", text)) - set(re.findall(r"\d+", base)):
+    """Câu trả lời tự nhiên đặt trên danh sách chi tiết. None (dùng câu mẫu) khi Gemini lỗi hoặc nêu số liệu
+    không có trong dữ liệu."""
+    facts = reply_facts(f, hits)
+    try:
+        text = generate(REPLY_SYSTEM, f"Câu hỏi: {question}\n\nDỮ LIỆU:\n{facts}",
+                        model=model, temperature=0.3, max_tokens=800).strip().strip('"')
+    except LLMError:
+        return None
+    if not text or not grounded_reply(text, facts, question):
         return None
     return text

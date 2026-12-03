@@ -511,6 +511,11 @@ body.is-pinning .legend, body.is-pinning .chat-fab { opacity: 0; pointer-events:
 .msg p:last-child { margin-bottom: 0; }
 .msg ul { margin: 2px 0 6px; padding-left: 18px; }
 .msg a { color: var(--accent); text-underline-offset: 2px; }
+/* Tên nhà thờ trong câu trả lời: bấm để mở trang chi tiết và ghim bản đồ. Gạch chân rõ cho người lớn tuổi biết bấm được. */
+.msg a.chat-church { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.msg a.chat-church:hover, .msg a.chat-church:focus-visible { text-decoration-color: currentColor; background: rgba(31, 58, 95, 0.08); border-radius: 3px; }
+/* Tên luôn hiện trên ghim nhà thờ chọn từ chatbot */
+.leaflet-tooltip.focus-label { font-size: 16px; font-weight: 700; padding: 4px 10px; }
 .msg-user { align-self: flex-end; background: var(--accent); color: var(--paper); border-bottom-right-radius: 4px; transform-origin: 100% 100%; }
 .msg-user a { color: var(--paper); }
 .msg-bot { align-self: flex-start; background: var(--paper); border: 1px solid var(--line); border-bottom-left-radius: 4px; transform-origin: 0 100%; }

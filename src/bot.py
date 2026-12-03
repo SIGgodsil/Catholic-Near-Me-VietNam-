@@ -5,9 +5,11 @@ from dataclasses import dataclass, field
 from .answer import (MAX_DETAILED, describe_place_filter, describe_time_filter, hit_markdown, hits_table,
                      llm_intro, template_intro)
 from .config import GEMINI_MODEL
-from .context import Context, ContextInfo, apply_context, has_entity
+from .context import (Context, ContextInfo, add_turn, apply_context, has_entity, history_church_ids, history_text,
+                      is_reference)
 from .db import ChurchHit, Filters, churches, search, suggest_names
 from .extract import extract
+from .faith import FAITH_FAIL, FAITH_NOTE, faith_answer
 from .geo import haversine_km, within_radius
 from .normalize import norm
 
@@ -17,7 +19,7 @@ class BotResponse:
     text: str
     hits: list[ChurchHit] = field(default_factory=list)
     table: list[dict] = field(default_factory=list)
-    status: str = "ok"          # ok | not_found | clarify | out_of_scope
+    status: str = "ok"          # ok | not_found | clarify | out_of_scope | faith (hỏi về đạo, Gemini trả lời)
     debug: dict = field(default_factory=dict)
     context: Context | None = None   # truyền lại vào answer() ở lượt sau
 
@@ -61,11 +63,19 @@ def radius_text(km: float) -> str:
 def answer(question: str, use_llm_intro: bool = False, model: str = GEMINI_MODEL,
            context: Context | None = None, near: tuple[float, float] | None = None,
            radius_km: float = NEAR_RADIUS_KM) -> BotResponse:
-    """near: (vĩ độ, kinh độ) của người dùng nếu có, dùng cho câu hỏi "gần tôi" và để ghi khoảng cách.
+    """use_llm_intro: Gemini viết câu trả lời tự nhiên từ dữ liệu đã tra (có kiểm tra, sai thì dùng câu mẫu).
+    near: (vĩ độ, kinh độ) của người dùng nếu có, dùng cho câu hỏi "gần tôi" và để ghi khoảng cách.
     radius_km: bán kính người dùng đang chọn trên bản đồ, áp cho câu hỏi "gần tôi"."""
     t0 = time.time()
-    f, debug = extract(question, model)
+    turns = context.turns if context else []
+    f, debug = extract(question, model, history=history_text(turns))
     debug["t_extract"] = round(time.time() - t0, 1)
+    history_note = ""
+    # Tên lấy từ lịch sử ("nhà thờ thứ hai") -> đúng nhà thờ đã trả lời, không tìm lại theo tên (dễ trùng tên).
+    if debug.get("name_from_history") and (found := history_church_ids(f.name, turns)):
+        f.church_ids, f.name = found
+        history_note = f"_Hiểu theo các câu trước: {f.name}._"
+        f.name = None
 
     asks_near = bool(_NEAR_RE.search(norm(question)))
     if asks_near:
@@ -88,6 +98,13 @@ def answer(question: str, use_llm_intro: bool = False, model: str = GEMINI_MODEL
             near_note = f"_Các nhà thờ trong bán kính {radius_text(radius_km)} quanh vị trí của bạn, gần nhất trước._"
             debug["near"] = {"radius_km": radius_km, "n": len(ids)}
 
+    # Hỏi về đạo nói chung: Gemini trả lời, không đụng tới dữ liệu nhà thờ và không đổi bộ lọc của hội thoại.
+    if resp is None and f.intent == "giao_ly" and not has_entity(f) and not asks_near and not is_reference(question):
+        text = faith_answer(question, history_text(turns), model)
+        resp = BotResponse(f"{text}\n\n{FAITH_NOTE}" if text else FAITH_FAIL, status="faith")
+    if f.intent == "giao_ly":
+        f.intent = "thong_tin"  # hỏi về đạo nhưng gắn với nhà thờ cụ thể ("bổn mạng nhà thờ đó") -> tra dữ liệu
+
     if resp is None:
         f, info = apply_context(question, f, context)
         if info.any():
@@ -96,14 +113,15 @@ def answer(question: str, use_llm_intro: bool = False, model: str = GEMINI_MODEL
         resp = _answer(question, f, use_llm_intro, model, near)
         if near_note and resp.status == "ok":
             resp.text = f"{near_note}\n\n{resp.text}"
-        note = _context_note(f, info, len(context.hit_ids) if context else 0)
+        note = history_note or _context_note(f, info, len(context.hit_ids) if context else 0)
         if note and resp.status != "clarify":
             resp.text = f"{note}\n\n{resp.text}"
         if resp.status in ("ok", "not_found"):
             resp.context = Context(f, [h.id for h in resp.hits])
-    # Câu hỏi lại/ngoài phạm vi không làm mất ngữ cảnh cũ.
+    # Câu hỏi lại/ngoài phạm vi không làm mất bộ lọc cũ, nhưng vẫn được ghi vào lịch sử 2 lượt.
     if resp.context is None:
-        resp.context = context
+        resp.context = Context(context.filters, context.hit_ids) if context else Context(Filters())
+    resp.context.turns = add_turn(turns, question, [(h.id, h.name) for h in resp.hits])
     resp.debug = {**debug, **resp.debug, "t_total": round(time.time() - t0, 1)}
     return resp
 
@@ -112,7 +130,8 @@ def _answer(question: str, f: Filters, use_llm_intro: bool, model: str,
             near: tuple[float, float] | None = None) -> BotResponse:
     # Không xét thứ/giờ ở đây: "hôm nay thời tiết..." vẫn sinh ra bộ lọc ngày từ luật.
     if f.intent == "khac" and not has_entity(f):
-        return BotResponse("Mình chỉ hỗ trợ tra cứu nhà thờ và giờ lễ. " + SCOPE_NOTE, status="out_of_scope")
+        return BotResponse("Mình chỉ trả lời được về nhà thờ, giờ lễ và đạo Công giáo. Bạn thử hỏi "
+                           "“giờ lễ Tân Định” hoặc “Mùa Vọng là gì?” nhé.", status="out_of_scope")
 
     if not has_entity(f) and f.intent in ("gio_le", "thong_tin") and not _has_time(f):
         return BotResponse("Bạn muốn xem giờ lễ của nhà thờ/giáo xứ nào? Bạn có thể hỏi theo tên "
