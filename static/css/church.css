@@ -39,6 +39,43 @@
 .cover.is-ready .cover-img { opacity: 1; }
 .cover.is-ready .cover-img.is-fading { opacity: 0; }
 .cover-frame:hover .cover-img { transform: scale(1.03); }
+.cover.is-ready:not(.is-empty) .cover-img { cursor: zoom-in; }
+/* Nút "Phóng to" có chữ ở góc trên phải ảnh bìa */
+.zoom-btn {
+  position: absolute; top: 12px; right: 12px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 16px;
+  border: 0; border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.6); color: #fff;
+  font: 700 16px var(--font); cursor: pointer;
+}
+.zoom-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.zoom-btn:hover { background: rgba(0, 0, 0, 0.8); }
+.cover.is-empty .zoom-btn { display: none; }
+
+/* ---------- Xem ảnh phóng to ---------- */
+body.lb-open { overflow: hidden; }
+.lightbox {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: #111; color: #fff;
+}
+.lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; }
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.9); }
+.lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.lb-count { font-size: 20px; font-weight: 700; }
+.lb-stage { position: relative; margin: 0; min-height: 0; overflow: hidden; padding: 0 12px; }
+.lb-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lb-credit { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-size: 15px;
+  padding: 2px 10px; border-radius: var(--r-pill); background: rgba(0, 0, 0, 0.6); }
+.lb-credit:empty { display: none; }
+.lb-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px 20px; }
+.lb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 8px 22px;
+  border: 2px solid #fff; border-radius: var(--r-pill); background: transparent; color: #fff;
+  font: 700 19px var(--font); cursor: pointer;
+}
+.lb-btn svg { flex: none; width: 26px; height: 26px; fill: currentColor; }
+.lb-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.lb-btn:focus-visible { outline: 3px solid var(--saved); outline-offset: 3px; }
+.lb-nav .lb-btn { width: 100%; padding: 8px 10px; font-size: 20px; white-space: nowrap; }
 .cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
 .cover.is-ready:not(.is-empty) .cover-fallback { visibility: hidden; }
 .cover.is-empty .cover-img { display: none; }

@@ -37,6 +37,10 @@ const ICONS = {
   chevron: `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>`,
   edit: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.2V21h3.8L17.8 9.9l-3.7-3.7zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7z"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>`,
+  zoom: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1 2h2v2h2v2h-2v2H9v-2H7V9h2z"/></svg>`,
+  prev: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>`,
+  next: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>`,
+  close: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg>`,
   chat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>`,
 };
 
@@ -91,6 +95,7 @@ function heroHtml(c) {
                  ${photos[0].width && photos[0].height ? `width="${photos[0].width}" height="${photos[0].height}"` : ""}>`
             : ""}
           <div class="cover-fallback">${FACADE_SVG}<span class="cover-empty-text">Chưa có ảnh nhà thờ này</span></div>
+          ${photos.length ? `<button type="button" class="zoom-btn fx-ripple" aria-label="Phóng to ảnh">${ICONS.zoom}<span>Phóng to</span></button>` : ""}
           <span class="credit"></span>
         </div>
         ${thumbs ? `<figcaption class="cover-meta">${thumbs}</figcaption>` : ""}
@@ -282,10 +287,16 @@ function wirePhotos(c) {
     figure.classList.remove("is-ready");
     credit.innerHTML = "";
   });
+  let current = 0;
+  // Bấm ảnh bìa hoặc nút "Phóng to": xem ảnh lớn, đi tiếp bằng nút trái/phải.
+  const zoom = () => openLightbox(photos, current, c.name);
+  root.querySelector(".zoom-btn")?.addEventListener("click", zoom);
+  img.addEventListener("click", zoom);
   root.querySelector(".thumbs")?.addEventListener("click", (e) => {
     const btn = e.target.closest(".thumb");
     if (!btn) return;
-    const p = photos[Number(btn.dataset.i)];
+    current = Number(btn.dataset.i);
+    const p = photos[current];
     root.querySelectorAll(".thumb").forEach((t) => t.setAttribute("aria-pressed", String(t === btn)));
     const swap = () => {
       figure.classList.remove("is-empty");
@@ -299,6 +310,63 @@ function wirePhotos(c) {
       img.classList.remove("is-fading");
     }, 200);
   });
+}
+
+// ---------- Xem ảnh phóng to ----------
+
+function openLightbox(photos, start, name) {
+  if (!photos.length) return;
+  const many = photos.length > 1;
+  const dlg = document.createElement("dialog");
+  dlg.className = "lightbox";
+  dlg.setAttribute("aria-label", `Ảnh nhà thờ ${name}`);
+  dlg.innerHTML = `
+    <div class="lb-top">
+      <span class="lb-count" aria-live="polite"></span>
+      <button type="button" class="lb-btn lb-close fx-ripple">${ICONS.close}<span>Đóng</span></button>
+    </div>
+    <figure class="lb-stage">
+      <img class="lb-img" alt="">
+      <figcaption class="lb-credit"></figcaption>
+    </figure>
+    ${many ? `<div class="lb-nav">
+      <button type="button" class="lb-btn lb-prev fx-ripple">${ICONS.prev}<span>Ảnh trước</span></button>
+      <button type="button" class="lb-btn lb-next fx-ripple"><span>Ảnh sau</span>${ICONS.next}</button>
+    </div>` : ""}`;
+  document.body.append(dlg);
+  const imgEl = dlg.querySelector(".lb-img");
+  let i = start;
+  const show = () => {
+    const p = photos[i];
+    imgEl.src = p.url;
+    imgEl.alt = `Nhà thờ ${name}, ảnh ${i + 1}`;
+    dlg.querySelector(".lb-count").textContent = many ? `Ảnh ${i + 1} / ${photos.length}` : "";
+    dlg.querySelector(".lb-credit").textContent = p.credit ? `Ảnh: ${p.credit}` : "";
+  };
+  const go = (d) => {
+    i = (i + d + photos.length) % photos.length;
+    show();
+  };
+  dlg.querySelector(".lb-close").addEventListener("click", () => dlg.close());
+  dlg.querySelector(".lb-prev")?.addEventListener("click", () => go(-1));
+  dlg.querySelector(".lb-next")?.addEventListener("click", () => go(1));
+  // Bấm vào nền tối (ngoài ảnh và nút) cũng đóng.
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg || e.target.classList.contains("lb-stage")) dlg.close();
+  });
+  dlg.addEventListener("keydown", (e) => {
+    if (!many) return;
+    if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "ArrowRight") go(1);
+  });
+  dlg.addEventListener("close", () => {
+    document.body.classList.remove("lb-open");
+    dlg.remove();
+  });
+  show();
+  document.body.classList.add("lb-open");
+  dlg.showModal();
+  dlg.querySelector(many ? ".lb-next" : ".lb-close").focus();
 }
 
 function wireActions(c) {
