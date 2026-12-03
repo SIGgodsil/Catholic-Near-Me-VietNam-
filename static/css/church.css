@@ -305,6 +305,8 @@ body.lb-open { overflow: hidden; }
   .hero-sub, .hero-addr { font-size: 18px; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .hero-actions .btn { min-height: 56px; font-size: 18px; }
+  /* Không có số điện thoại hợp lệ: nút Chỉ đường trải hết hàng. */
+  .hero-actions .btn-wide { grid-column: 1 / -1; }
   .cover-frame { aspect-ratio: 2 / 1; }
   .block h2 { font-size: 24px; }
   .block .note, .source { font-size: 17px; }

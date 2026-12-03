@@ -2,7 +2,7 @@
 import { fetchChurch, fetchChurchById } from "./api.js";
 import {
   LITURGY_NOTE, churchUrl, directionsUrl, esc, formatDistance, nextMassHtml, parishIfDifferent, safeUrl, shortTime,
-  telHref,
+  formatPhone, telHref, validPhone,
 } from "./format.js";
 import { copyLink, reducedMotion, replay, toast } from "./fx.js";
 import { isSaved, listSaved, onSavedChange, refreshSaved, toggleSaved } from "./saved.js";
@@ -79,6 +79,7 @@ function heroHtml(c) {
   const from = lastLocation();
   const dist = from && c.lat != null ? `Cách bạn ${formatDistance(haversineKm(from, c))}` : null;
   const saved = isSaved(c.church_id);
+  const tel = telHref(c.phone);
   const photos = c.photos || [];
   const thumbs = photos.length > 1
     ? `<div class="thumbs" role="group" aria-label="Chọn ảnh">${photos
@@ -104,8 +105,8 @@ function heroHtml(c) {
       ${line2 ? `<p class="hero-sub">${esc(line2)}</p>` : ""}
       <p class="hero-addr">${[c.address && esc(c.address), dist && `<span class="hero-dist">${esc(dist)}</span>`].filter(Boolean).join(" · ")}</p>
       <div class="hero-actions">
-        ${c.lat != null ? `<a class="btn btn-primary fx-ripple" href="${esc(directionsUrl(c.lat, c.lon))}" target="_blank" rel="noopener noreferrer">${ICONS.directions}Chỉ đường</a>` : ""}
-        ${c.phone && telHref(c.phone) ? `<a class="btn btn-secondary btn-call fx-ripple" href="${esc(telHref(c.phone))}">${ICONS.phone}Gọi điện</a>` : ""}
+        ${c.lat != null ? `<a class="btn btn-primary fx-ripple ${tel ? "" : "btn-wide"}" href="${esc(directionsUrl(c.lat, c.lon))}" target="_blank" rel="noopener noreferrer">${ICONS.directions}Chỉ đường</a>` : ""}
+        ${tel ? `<a class="btn btn-secondary btn-call fx-ripple" href="${esc(tel)}">${ICONS.phone}Gọi điện</a>` : ""}
         <button id="save-btn" class="btn btn-secondary btn-save fx-ripple" type="button" aria-pressed="${saved}">
           ${ICONS.flag}<span class="save-label">${saved ? "Đã lưu" : "Lưu"}</span>
           <span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -149,7 +150,7 @@ function sacramentsHtml(c) {
 }
 
 function infoHtml(c) {
-  const tel = c.phone && telHref(c.phone);
+  const tel = telHref(c.phone);
   const web = safeUrl(c.website);
   const parishUrl = safeUrl(c.parish_url);
   const host = (u) => new URL(u).hostname.replace(/^www\./, "");
@@ -158,7 +159,7 @@ function infoHtml(c) {
     ["Năm thành lập", c.founded && esc(c.founded)],
     ["Giáo hạt", c.deanery && esc(c.deanery)],
     ["Giáo phận", c.diocese && esc(c.diocese)],
-    ["Điện thoại", tel && `<a class="text-link" href="${esc(tel)}">${esc(c.phone)}</a>`],
+    ["Điện thoại", tel && `<a class="text-link" href="${esc(tel)}">${esc(formatPhone(validPhone(c.phone)))}</a>`],
     ["Email", c.email && `<a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`],
     ["Website", web && `<a class="text-link" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(host(web))}</a>`],
     ["Trang giáo xứ", parishUrl && `<a class="text-link" href="${esc(parishUrl)}" target="_blank" rel="noopener noreferrer">${esc(host(parishUrl))}</a>`],

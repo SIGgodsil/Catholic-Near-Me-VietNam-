@@ -22,9 +22,25 @@ export function safeUrl(url) {
   }
 }
 
+// Chỉ nhận số đủ 10 chữ số, bắt đầu bằng 0. Ô có nhiều số (cách nhau bởi - / , ;) thì lấy số hợp lệ đầu tiên.
+// Trả về chuỗi 10 chữ số, hoặc null nếu không có số nào hợp lệ.
+export function validPhone(phone) {
+  if (!phone) return null;
+  for (const part of String(phone).split(/[-–\/,;]| hoặc /)) {
+    const digits = part.replace(/\D/g, "");
+    if (/^0\d{9}$/.test(digits)) return digits;
+  }
+  return null;
+}
+
+// Hiển thị dạng 0xxx xxx xxx cho dễ đọc.
+export function formatPhone(digits) {
+  return `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+}
+
 export function telHref(phone) {
-  const digits = String(phone).replace(/[^\d+]/g, "");
-  return digits.length >= 6 ? `tel:${digits}` : null;
+  const digits = validPhone(phone);
+  return digits ? `tel:${digits}` : null;
 }
 
 // Không truyền origin: Google Maps tự dùng vị trí thật của người dùng (đúng cả khi họ chỉ ghim một vị trí để xem).
