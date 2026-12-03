@@ -157,10 +157,10 @@ osm:way/373719793,3,https://giaoduong.com/asset/uploads/2026/10/nha-tho-giao-xu-
 osm:node/3375861775,1,https://giaoduong.com/asset/uploads/2026/10/nha-tho-tan-lap-tp-thu-duc.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-lap-quan-2/,1120,630,2026-12-02,khac
 osm:node/3375861775,2,https://giaoduong.com/asset/uploads/2026/10/nha-tho-giao-xu-tan-lap-phuong-binh-trung-mat-tien-1.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-lap-quan-2/,960,540,2026-12-02,mat-tien
 osm:node/3375861775,3,https://giaoduong.com/asset/uploads/2026/10/nha-tho-giao-xu-tan-lap-phuong-binh-trung-mat-tien-2.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-lap-quan-2/,960,540,2026-12-02,mat-tien-khac
-osm:way/421603557,1,/img/nha-tho/tan-phu-sai-gon/mat-tien.webp,manual,,,1151,768,2026-12-03,mat-tien
-osm:way/421603557,2,/img/nha-tho/tan-phu-sai-gon/thanh-le.webp,manual,Báo Thanh Niên,,2000,1334,2026-12-03,noi-that
-osm:way/421603557,3,/img/nha-tho/tan-phu-sai-gon/noi-that.webp,manual,,,960,720,2026-12-03,noi-that
-osm:way/421603557,4,https://giaoduong.com/asset/uploads/2026/10/nha-tho-tan-phu-tphcm.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-phu-tphcm/,960,540,2026-12-02,khac
+osm:way/421603557,1,https://giaoduong.com/asset/uploads/2026/10/nha-tho-tan-phu-tphcm.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-phu-tphcm/,960,540,2026-12-03,mat-tien
+osm:way/421603557,2,/img/nha-tho/tan-phu-sai-gon/mat-tien.webp,manual,,,1151,768,2026-12-03,mat-tien
+osm:way/421603557,3,/img/nha-tho/tan-phu-sai-gon/thanh-le.webp,manual,Báo Thanh Niên,,2000,1334,2026-12-03,noi-that
+osm:way/421603557,4,/img/nha-tho/tan-phu-sai-gon/noi-that.webp,manual,,,960,720,2026-12-03,noi-that
 osm:way/421603557,5,https://giaoduong.com/asset/uploads/2026/10/nha-tho-giao-xu-tan-phu-phuong-tan-thanh-mat-tien-p266-1.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-phu-tphcm/,960,540,2026-12-02,mat-tien
 osm:way/421603557,6,https://giaoduong.com/asset/uploads/2026/10/nha-tho-giao-xu-tan-phu-phuong-tan-thanh-goc-ben-p266-1.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-phu-tphcm/,960,540,2026-12-02,goc-ben
 osm:way/609063637,1,https://giaoduong.com/asset/uploads/2026/10/nha-tho-giao-xu-tan-phu-hoa-goc-ben-p267-1.webp,giaoduong,giaoduong.com,https://giaoduong.com/nha-tho/nha-tho-tan-phu-hoa-tan-phu-tphcm/,960,540,2026-12-02,goc-ben
