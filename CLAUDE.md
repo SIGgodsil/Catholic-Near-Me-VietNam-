@@ -3,7 +3,7 @@
 Web tìm nhà thờ Công giáo gần vị trí người dùng (bản đồ Leaflet/OSM) và chatbot tiếng Việt (Gemini) trả lời giờ lễ từ dataset. Chi tiết người dùng xem README.md.
 
 ## Cấu trúc
-- `server/`: FastAPI (`main.py` là app, `nominatim.py` tìm địa chỉ, `sessions.py` phiên chat)
+- `server/`: FastAPI (`main.py` là app, `nominatim.py` tìm địa chỉ). Server không lưu phiên chat: ngữ cảnh do trình duyệt giữ và gửi lại
 - `src/`: logic chatbot và truy vấn (`bot.py`, `llm.py` gọi Gemini, `db.py` SQLite, `nearby.py`, `schedule.py` giờ lễ, `geo.py`)
 - `static/`: frontend thuần HTML/CSS/JS, không có bước build
 - `scripts/`: scraper (`scrape_*.py`), gộp dữ liệu (`merge_complete.py`), tạo DB (`build_db.py`)

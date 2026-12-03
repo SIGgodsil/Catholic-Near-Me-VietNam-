@@ -4,8 +4,8 @@
 import datetime as dt
 import html
 import logging
-import re
 from pathlib import Path
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse
@@ -15,20 +15,19 @@ from pydantic import BaseModel, Field
 from src.answer import MAX_DETAILED
 from src.bot import NEAR_RADIUS_KM, SCOPE_NOTE, answer
 from src.config import CHAT_NATURAL, GEMINI_API_KEY, GEMINI_MODEL
+from src.context import HISTORY_MAX_HITS, HISTORY_TURNS, from_dict, to_dict
 from src.db import church_by_church_id, churches
 from src.llm import LLMError
 from src.nearby import DEFAULT_RADIUS_KM, church_detail, find_nearby
 from src.schedule import TZ, UPCOMING_WINDOW_MIN, now_vn
 
 from .nominatim import GeocodeError, geocode
-from .sessions import SessionStore
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 log = logging.getLogger("catholic_near_me")
 
 app = FastAPI(title="Catholic Near Me")
-sessions = SessionStore()
 
 LLM_DOWN = ("Trợ lý đang tạm nghỉ vì không kết nối được với mô hình AI. "
             "Bạn vẫn dùng bản đồ bình thường; hãy thử hỏi lại sau ít phút.")
@@ -141,27 +140,52 @@ def geocode_address(q: str = Query(min_length=3, max_length=200)) -> dict:
         raise HTTPException(502, str(e)) from e
 
 
+Name = Annotated[str | None, Field(None, max_length=200)]
+Minute = Annotated[int | None, Field(None, ge=0, le=24 * 60)]
+
+
+class ChatFilters(BaseModel):
+    intent: Literal["gio_le", "liet_ke", "thong_tin", "giao_ly", "khac"] = "liet_ke"
+    name: Name = None
+    district: Name = None
+    ward: Name = None
+    place: Name = None
+    diocese: Name = None
+    days: list[Annotated[int, Field(ge=0, le=6)]] = Field([], max_length=7)
+    time_from: Minute = None
+    time_to: Minute = None
+    church_ids: list[int] | None = Field(None, max_length=3000)
+
+
+class ChatTurn(BaseModel):
+    q: str = Field(max_length=500)
+    hits: list[tuple[int, Annotated[str, Field(max_length=200)]]] = Field([], max_length=HISTORY_MAX_HITS)
+
+
+class ChatContext(BaseModel):
+    """Ngữ cảnh do chính server trả về ở câu trước, trình duyệt gửi lại. Chỉ ảnh hưởng câu trả lời của người gửi."""
+    filters: ChatFilters
+    hit_ids: list[int] = Field([], max_length=3000)
+    turns: list[ChatTurn] = Field([], max_length=HISTORY_TURNS)
+
+
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=500)
-    session_id: str | None = Field(None, max_length=64)
+    context: ChatContext | None = None
     lat: float | None = Field(None, ge=-90, le=90)
     lon: float | None = Field(None, ge=-180, le=180)
     # Bán kính người dùng đang chọn trên bản đồ, dùng cho câu hỏi "gần tôi". Cùng giới hạn với API nearby.
     radius_km: float | None = Field(None, gt=0, le=20)
 
 
-class ResetRequest(BaseModel):
-    session_id: str = Field(max_length=64)
-
-
 @app.post("/api/chat")
 def chat(req: ChatRequest) -> dict:
     """Chatbot chỉ trả lời từ dataset. Vị trí (nếu có) dùng cho câu hỏi "gần tôi".
     Chatbot chỉ đổi bản đồ khi người dùng bấm tên nhà thờ trong câu trả lời."""
-    sid = req.session_id if req.session_id and re.fullmatch(r"[0-9a-f]{32}", req.session_id) else sessions.new_id()
+    ctx = from_dict(req.context.model_dump()) if req.context else None
     near = (req.lat, req.lon) if req.lat is not None and req.lon is not None else None
     try:
-        r = answer(req.message.strip(), use_llm_intro=CHAT_NATURAL, context=sessions.get(sid), near=near,
+        r = answer(req.message.strip(), use_llm_intro=CHAT_NATURAL, context=ctx, near=near,
                    radius_km=req.radius_km or NEAR_RADIUS_KM)
     except LLMError as e:
         log.warning("Gemini lỗi: %s", e)
@@ -169,9 +193,8 @@ def chat(req: ChatRequest) -> dict:
     except Exception as e:
         log.exception("Lỗi khi trả lời câu hỏi")
         raise HTTPException(500, "Xin lỗi, mình gặp lỗi khi xử lý câu hỏi này. Bạn thử hỏi cách khác nhé.") from e
-    sessions.put(sid, r.context)
     return {
-        "session_id": sid,
+        "context": to_dict(r.context) if r.context else None,
         "status": r.status,
         "reply": r.text,
         "table": r.table if len(r.table) > MAX_DETAILED else [],
@@ -179,12 +202,6 @@ def chat(req: ChatRequest) -> dict:
         "churches": [{"slug": h.slug, "name": h.name, "lat": h.lat, "lon": h.lon}
                      for h in r.hits if h.slug and h.lat is not None and h.lon is not None],
     }
-
-
-@app.post("/api/chat/reset")
-def chat_reset(req: ResetRequest) -> dict:
-    sessions.drop(req.session_id)
-    return {"ok": True}
 
 
 # Đặt sau cùng để không che các route /api.

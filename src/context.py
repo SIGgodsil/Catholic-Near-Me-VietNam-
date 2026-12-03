@@ -115,3 +115,15 @@ def apply_context(question: str, f: Filters, ctx: Context | None) -> tuple[Filte
         if f.time_from is None and f.time_to is None and (prev.time_from is not None or prev.time_to is not None):
             f.time_from, f.time_to, info.time = prev.time_from, prev.time_to, True
     return f, info
+
+
+def to_dict(ctx: Context) -> dict:
+    """Ngữ cảnh gửi về trình duyệt; trình duyệt gửi lại kèm câu hỏi sau (server không lưu gì, chạy được trên Vercel)."""
+    return {"filters": dict(ctx.filters.__dict__), "hit_ids": list(ctx.hit_ids),
+            "turns": [{"q": t.question, "hits": [list(h) for h in t.hits]} for t in ctx.turns]}
+
+
+def from_dict(d: dict) -> Context:
+    """Ngược lại to_dict. d đã được kiểm tra kiểu và giới hạn kích thước ở API (server/main.py)."""
+    return Context(Filters(**d["filters"]), list(d.get("hit_ids", [])),
+                   [Turn(t["q"], [(int(i), str(n)) for i, n in t.get("hits", [])]) for t in d.get("turns", [])])

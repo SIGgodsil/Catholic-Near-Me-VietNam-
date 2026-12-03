@@ -120,16 +120,16 @@ def test_reply_links_church_names(monkeypatch):
 
 # ---------- API ----------
 
-def test_chat_api_session_and_location(monkeypatch):
+def test_chat_api_location_and_radius(monkeypatch):
     seen = {}
 
     def fake_answer(q, context=None, near=None, radius_km=None, **kw):
         seen.update(q=q, context=context, near=near, radius_km=radius_km)
-        return bot.BotResponse("Trả lời thử", status="ok", context="ctx")
+        return bot.BotResponse("Trả lời thử", status="ok")
 
     monkeypatch.setattr(main, "answer", fake_answer)
     r1 = client.post("/api/chat", json={"message": "  xin chào  ", "lat": TAN_DINH[0], "lon": TAN_DINH[1]}).json()
-    assert r1["reply"] == "Trả lời thử" and len(r1["session_id"]) == 32
+    assert r1["reply"] == "Trả lời thử" and r1["context"] is None
     assert seen["q"] == "xin chào" and seen["near"] == TAN_DINH and seen["context"] is None
     assert seen["radius_km"] == bot.NEAR_RADIUS_KM  # không gửi bán kính thì dùng mặc định
 
@@ -137,12 +137,32 @@ def test_chat_api_session_and_location(monkeypatch):
     assert seen["radius_km"] == 0.5
     assert client.post("/api/chat", json={"message": "x", "radius_km": 50}).status_code == 422
 
-    client.post("/api/chat", json={"message": "tiếp", "session_id": r1["session_id"]})
-    assert seen["context"] == "ctx" and seen["near"] is None
 
-    client.post("/api/chat/reset", json={"session_id": r1["session_id"]})
-    client.post("/api/chat", json={"message": "lại", "session_id": r1["session_id"]})
-    assert seen["context"] is None
+def test_chat_api_context_round_trip(monkeypatch):
+    # Server không lưu gì: ngữ cảnh trả về ở câu trước được trình duyệt gửi lại (chạy được trên Vercel).
+    seen = scripted_extract(monkeypatch, {
+        "giờ lễ Tân Định": ({"intent": "gio_le", "name": "Tân Định"}, {}),
+        "nhà thờ đó chiều Chúa Nhật": ({"intent": "gio_le", "days": [6], "time_from": 780, "time_to": 1079}, {}),
+    })
+    monkeypatch.setattr(main, "CHAT_NATURAL", False)
+    r1 = client.post("/api/chat", json={"message": "giờ lễ Tân Định"}).json()
+    assert r1["context"]["filters"]["name"] == "Tân Định" and r1["context"]["turns"][0]["q"] == "giờ lễ Tân Định"
+    r2 = client.post("/api/chat", json={"message": "nhà thờ đó chiều Chúa Nhật", "context": r1["context"]}).json()
+    assert "giờ lễ Tân Định" in seen[1]                         # LLM thấy câu trước
+    assert r2["status"] == "ok" and "Tân Định" in r2["reply"] and "16:00" in r2["reply"]
+    assert [t["q"] for t in r2["context"]["turns"]] == ["giờ lễ Tân Định", "nhà thờ đó chiều Chúa Nhật"]
+
+
+def test_chat_api_rejects_bad_context():
+    ok = {"filters": {"intent": "gio_le"}, "hit_ids": [], "turns": []}
+    bad = [
+        {**ok, "filters": {"intent": "gio_le", "days": [9]}},
+        {**ok, "filters": {"intent": "xoa_db"}},
+        {**ok, "turns": [{"q": "a", "hits": []}] * 3},
+        {**ok, "turns": [{"q": "a" * 501, "hits": []}]},
+    ]
+    for ctx in bad:
+        assert client.post("/api/chat", json={"message": "hi", "context": ctx}).status_code == 422, ctx
 
 
 def test_chat_api_llm_down(monkeypatch):
@@ -181,11 +201,6 @@ def test_chat_api_returns_church_coordinates(monkeypatch):
     r = client.post("/api/chat", json={"message": "hi"}).json()
     assert r["churches"] == [{"slug": "tan-dinh", "name": "Tân Định", "lat": 10.79, "lon": 106.69}]
 
-
-def test_chat_api_ignores_malformed_session_id(monkeypatch):
-    monkeypatch.setattr(main, "answer", lambda q, **kw: bot.BotResponse("ok"))
-    r = client.post("/api/chat", json={"message": "hi", "session_id": "../../etc"}).json()
-    assert r["session_id"] != "../../etc" and len(r["session_id"]) == 32
 
 
 def test_church_count_matches_scope_note():
