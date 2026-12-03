@@ -20,7 +20,7 @@ PERIODS = {"sang": (0, 10 * 60 + 59), "trua": (11 * 60, 12 * 60 + 59),
 
 
 class LLMFilters(BaseModel):
-    y_dinh: Literal["gio_le", "liet_ke", "thong_tin", "khac"]
+    y_dinh: Literal["gio_le", "liet_ke", "thong_tin", "giao_ly", "khac"]
     ten_nha_tho: str | None = Field(None, description="Tên nhà thờ/giáo xứ, bỏ chữ 'nhà thờ', 'giáo xứ'")
     quan: str | None = None
     phuong: str | None = None
@@ -36,7 +36,7 @@ SYSTEM_PROMPT = """Bạn là bộ phân tích câu hỏi cho chatbot tra cứu n
 Nhiệm vụ DUY NHẤT: đọc câu hỏi tiếng Việt (có thể gõ không dấu, sai chính tả) và trả về JSON bộ lọc. Không trả lời câu hỏi.
 
 Các trường:
-- y_dinh: "gio_le" (hỏi giờ lễ), "liet_ke" (liệt kê/tìm nhà thờ theo điều kiện), "thong_tin" (hỏi địa chỉ, link, thông tin một nhà thờ), "khac" (không liên quan nhà thờ/giờ lễ).
+- y_dinh: "gio_le" (hỏi giờ lễ), "liet_ke" (liệt kê/tìm nhà thờ theo điều kiện), "thong_tin" (hỏi địa chỉ, link, điện thoại, bổn mạng, năm thành lập... của một nhà thờ cụ thể), "giao_ly" (hỏi về đạo Công giáo nói chung: giáo lý, bí tích, Thánh lễ, mùa phụng vụ, ngày lễ trong năm, kinh nguyện, các thánh, phong tục đạo; không gắn với nhà thờ cụ thể nào), "khac" (không liên quan nhà thờ/giờ lễ/đạo Công giáo).
 - ten_nha_tho: tên riêng của nhà thờ/giáo xứ, giữ nguyên cách người dùng viết, bỏ các chữ "nhà thờ", "giáo xứ", "gx".
 - quan: quận/huyện/thành phố cấp quận (vd "Gò Vấp", "quận 3", "Thủ Đức"). Nếu người dùng viết "quận 3" thì ghi "quận 3".
 - phuong: phường/xã (vd "phường 7", "An Hội Đông").
@@ -46,6 +46,7 @@ Các trường:
 - buoi: "sang", "trua", "chieu", "toi" nếu có nhắc buổi, ngược lại null.
 - gio_tu, gio_den: chỉ điền khi có giờ cụ thể, dạng HH:MM. "sau 17h" -> gio_tu "17:00". "trước 7 giờ" -> gio_den "07:00". "khoảng 6h" -> gio_tu "05:30", gio_den "06:30".
 Chỉ điền thông tin có trong câu hỏi. Không đoán thêm. Không chắc thì để null.
+Có thể có LỊCH SỬ (tối đa 2 lượt hỏi trước). Chỉ dùng lịch sử khi câu hỏi hiện tại chỉ tới MỘT nhà thờ đã nhắc mà không nêu tên (vd "nhà thờ thứ hai", "nhà thờ đầu tiên", "nhà thờ lúc nãy", "nhà thờ hỏi trước đó"): khi đó ten_nha_tho = đúng tên nhà thờ đó trong lịch sử. Câu hỏi chỉ nói chung "nhà thờ đó", "các nhà thờ đó", "trong đó", "còn ... thì sao" thì không lấy tên từ lịch sử. Các trường khác và thu, buoi, gio_tu, gio_den chỉ lấy từ câu hỏi hiện tại.
 
 Ví dụ:
 Q: Giờ lễ nhà thờ Tân Định?
@@ -66,11 +67,16 @@ Q: nhà thờ ở phường 7 quận Tân Bình có lễ sau 18h không
 {"y_dinh":"liet_ke","ten_nha_tho":null,"quan":"Tân Bình","phuong":"phường 7","dia_diem":null,"giao_phan":null,"thu":[],"buoi":null,"gio_tu":"18:00","gio_den":null}
 Q: Nhà thờ trên đường Lê Văn Sỹ
 {"y_dinh":"liet_ke","ten_nha_tho":null,"quan":null,"phuong":null,"dia_diem":"Lê Văn Sỹ","giao_phan":null,"thu":[],"buoi":null,"gio_tu":null,"gio_den":null}
+Q: Mùa Vọng là gì?
+{"y_dinh":"giao_ly","ten_nha_tho":null,"quan":null,"phuong":null,"dia_diem":null,"giao_phan":null,"thu":[],"buoi":null,"gio_tu":null,"gio_den":null}
+Q: Bổn mạng giáo xứ Chợ Quán là ai?
+{"y_dinh":"thong_tin","ten_nha_tho":"Chợ Quán","quan":null,"phuong":null,"dia_diem":null,"giao_phan":null,"thu":[],"buoi":null,"gio_tu":null,"gio_den":null}
 Q: Hôm nay trời có mưa không?
 {"y_dinh":"khac","ten_nha_tho":null,"quan":null,"phuong":null,"dia_diem":null,"giao_phan":null,"thu":[],"buoi":null,"gio_tu":null,"gio_den":null}"""
 
-def llm_extract(question: str, model: str = GEMINI_MODEL) -> LLMFilters:
-    text = generate(SYSTEM_PROMPT, f"Q: {question}", model=model, json_schema=LLMFilters.model_json_schema())
+def llm_extract(question: str, model: str = GEMINI_MODEL, history: str = "") -> LLMFilters:
+    user = f"LỊCH SỬ:\n{history}\n\nQ: {question}" if history else f"Q: {question}"
+    text = generate(SYSTEM_PROMPT, user, model=model, json_schema=LLMFilters.model_json_schema())
     return LLMFilters.model_validate_json(text)
 
 
@@ -160,8 +166,10 @@ def _grounded(value: str | None, question: str) -> str | None:
     return value.strip() if v_core in q or fuzz.partial_ratio(v_core, q) >= 85 else None
 
 
-def extract(question: str, model: str = GEMINI_MODEL) -> tuple[Filters, dict]:
-    llm = llm_extract(question, model)
+def extract(question: str, model: str = GEMINI_MODEL, history: str = "") -> tuple[Filters, dict]:
+    """history: các lượt hỏi trước (context.history_text). Chỉ tên nhà thờ được phép lấy từ đó;
+    debug["name_from_history"] báo tên không có trong câu hỏi mà lấy từ lịch sử."""
+    llm = llm_extract(question, model, history)
     debug = {"llm": llm.model_dump()}
 
     days = rule_days(question)
@@ -187,9 +195,12 @@ def extract(question: str, model: str = GEMINI_MODEL) -> tuple[Filters, dict]:
         t_from = p_from if t_from is None else max(t_from, p_from)
         t_to = p_to if t_to is None else min(t_to, p_to)
 
+    name = _grounded(llm.ten_nha_tho, question)
+    if not name and history and (name := _grounded(llm.ten_nha_tho, history)):
+        debug["name_from_history"] = True
     f = Filters(
         intent=llm.y_dinh,
-        name=_grounded(llm.ten_nha_tho, question),
+        name=name,
         district=_grounded(llm.quan, question),
         ward=_grounded(llm.phuong, question),
         place=_grounded(llm.dia_diem, question),

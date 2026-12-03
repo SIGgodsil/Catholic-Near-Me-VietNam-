@@ -1,10 +1,15 @@
 // Cửa sổ chat. Chỉ hỏi đáp trên dataset; gửi kèm vị trí nếu có (trang chủ: vị trí người dùng,
-// trang chi tiết: vị trí nhà thờ đang xem), không điều khiển bản đồ.
+// trang chi tiết: vị trí nhà thờ đang xem). Bấm tên nhà thờ trong câu trả lời: mở trang chi tiết và
+// ghim bản đồ trang chủ tới nhà thờ đó (khi quay lại). Nội dung chat giữ qua các trang trong cùng phiên.
 // Khung chat được dựng bằng JS để trang chủ và trang chi tiết không phải lặp markup.
-import { esc, formatDistance, safeUrl } from "./format.js";
+import { churchUrl, esc, formatDistance, safeUrl } from "./format.js";
 import { state } from "./state.js";
 
 const SESSION_KEY = "cnm-chat-session";
+const LOG_KEY = "cnm-chat-log"; // nội dung khung chat, để quay lại từ trang chi tiết vẫn thấy cuộc trò chuyện
+const CHURCHES_KEY = "cnm-chat-churches"; // slug -> {name, lat, lon} của các nhà thờ bot đã nhắc
+const FOCUS_KEY = "focusChurch"; // nhà thờ cần ghim trên bản đồ trang chủ (app.js đọc cùng khóa)
+const CHURCH_PATH_RE = /^\/nha-tho\/[a-z0-9-]+$/;
 const REQUEST_TIMEOUT_MS = 150_000;
 const SLOW_HINT_MS = 12_000;
 const EXAMPLES = [
@@ -12,6 +17,7 @@ const EXAMPLES = [
   "Nhà thờ nào gần tôi có lễ tối nay?",
   "Lễ sáng Chúa Nhật ở Gò Vấp",
   "Nhà thờ trên đường Lê Văn Sỹ",
+  "Mùa Vọng là gì?",
 ];
 
 const CHAT_MARKUP = `
@@ -86,11 +92,45 @@ function saveSession(id) {
   }
 }
 
+function storageJson(key, fallback) {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) || "null") ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function storagePut(key, value) {
+  try {
+    sessionStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
+  } catch {
+    // Storage đầy hoặc bị chặn: chỉ mất phần nhớ qua trang.
+  }
+}
+
+const knownChurches = storageJson(CHURCHES_KEY, {});
+
+function rememberChurches(list = []) {
+  for (const c of list) {
+    if (c?.slug && Number.isFinite(c.lat) && Number.isFinite(c.lon)) {
+      knownChurches[c.slug] = { name: c.name, lat: c.lat, lon: c.lon };
+    }
+  }
+  storagePut(CHURCHES_KEY, knownChurches);
+}
+
+const saveLog = () => storagePut(LOG_KEY, els.log.innerHTML);
+
 // ---------- Hiển thị markdown đơn giản do bot sinh ra (đã escape trước) ----------
+
+function churchLink(label, slug) {
+  return `<a class="chat-church" href="${esc(churchUrl(slug))}" data-slug="${esc(slug)}">${label}</a>`;
+}
 
 function inline(text) {
   return esc(text)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+      if (CHURCH_PATH_RE.test(href)) return churchLink(label, href.slice("/nha-tho/".length));
       const url = safeUrl(href.replace(/&amp;/g, "&"));
       if (!url) return label;
       const shown = label.startsWith("http") ? new URL(url).hostname : label;
@@ -129,7 +169,7 @@ function renderTable(rows) {
     .map((r) => {
       const src = safeUrl(r["Nguồn"]);
       return `<li>
-        <strong>${esc(r["Nhà thờ"])}</strong>${r["Khoảng cách"] ? ` <span class="chat-dist">${esc(r["Khoảng cách"])}</span>` : ""}
+        <strong>${r.slug ? churchLink(esc(r["Nhà thờ"]), r.slug) : esc(r["Nhà thờ"])}</strong>${r["Khoảng cách"] ? ` <span class="chat-dist">${esc(r["Khoảng cách"])}</span>` : ""}
         ${r["Địa chỉ"] ? `<div class="chat-muted">${esc(r["Địa chỉ"])}</div>` : ""}
         ${r["Giờ lễ"] ? `<div>${esc(r["Giờ lễ"])}</div>` : ""}
         ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">Nguồn</a>` : ""}
@@ -147,6 +187,7 @@ function addMessage(role, html, extraClass = "") {
   div.innerHTML = html;
   els.log.append(div);
   els.log.scrollTop = els.log.scrollHeight;
+  if (!extraClass.includes("is-typing")) saveLog();
   return div;
 }
 
@@ -154,7 +195,7 @@ function welcome() {
   const chips = EXAMPLES.map((q) => `<button type="button" class="chat-chip fx-ripple">${esc(q)}</button>`).join("");
   addMessage(
     "bot",
-    `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 7 giáo phận miền Nam. Câu trả lời chỉ dựa trên dữ liệu có sẵn.</p>
+    `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 7 giáo phận miền Nam (theo dữ liệu có sẵn), và trả lời các câu hỏi chung về đạo Công giáo.</p>
      <p>Bạn có thể hỏi:</p><div class="chat-chips">${chips}</div>`,
   );
 }
@@ -162,7 +203,24 @@ function welcome() {
 els.log.addEventListener("click", (e) => {
   const chip = e.target.closest(".chat-chip");
   if (chip && !busy) ask(chip.textContent);
+  const link = e.target.closest("a.chat-church");
+  if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) openChurchFromChat(e, link);
 });
+
+// Bấm tên nhà thờ: ghim bản đồ tới nhà thờ đó (trang chủ ghim ngay, và ghim lại khi quay về từ trang chi tiết)
+// rồi mở trang chi tiết trong cùng tab (người cao tuổi dễ lạc khi có tab mới).
+function openChurchFromChat(e, link) {
+  const slug = link.dataset.slug;
+  const c = knownChurches[slug];
+  if (c) {
+    const focus = { slug, ...c };
+    storagePut(FOCUS_KEY, focus);
+    document.dispatchEvent(new CustomEvent("chat:church", { detail: focus }));
+  }
+  saveLog();
+  e.preventDefault();
+  location.href = link.href;
+}
 
 // Bán kính cho câu hỏi "gần tôi": trang chủ lấy từ thanh trượt; trang chi tiết lấy lựa chọn đã lưu
 // (lần tìm gần nhất trong phiên, nếu không có thì lựa chọn nhớ trong localStorage).
@@ -238,6 +296,7 @@ async function ask(question) {
       return;
     }
     saveSession(data.session_id);
+    rememberChurches(data.churches);
     addMessage("bot", renderMarkdown(data.reply) + renderTable(data.table));
   } catch (err) {
     typing.remove();
@@ -330,7 +389,21 @@ async function resetConversation() {
   saveSession(null);
   els.log.innerHTML = "";
   welcome();
+  for (const k of Object.keys(knownChurches)) delete knownChurches[k];
+  storagePut(CHURCHES_KEY, knownChurches);
   els.input.focus();
+}
+
+// Quay lại từ trang khác: hiện lại cuộc trò chuyện cũ (khung chat vẫn đóng để thấy bản đồ).
+// Chỉ khôi phục khi còn phiên ở server; nội dung là HTML do chính trang này dựng (đã escape).
+try {
+  const savedLog = sessionId && sessionStorage.getItem(LOG_KEY);
+  if (savedLog) {
+    els.log.innerHTML = savedLog;
+    els.log.querySelectorAll(".is-typing").forEach((el) => el.remove());
+  }
+} catch {
+  // Storage bị chặn: bắt đầu khung chat trống.
 }
 
 els.fab.addEventListener("click", open);

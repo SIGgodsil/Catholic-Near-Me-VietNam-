@@ -53,11 +53,13 @@ export function createMap(element, { onChurchSelect, onPinTap, useCard = () => f
 
   const userLayer = L.layerGroup().addTo(map);
   const churchLayer = L.layerGroup().addTo(map);
+  const focusLayer = L.layerGroup().addTo(map); // nhà thờ chọn từ chatbot nhưng nằm ngoài kết quả tìm
   const markers = new Map(); // id -> { marker, church }
   let radiusCircle = null;
 
   function showUser(lat, lon, { radiusKm, accuracyM, label, pinned = false, animate = true }) {
     userLayer.clearLayers();
+    focusLayer.clearLayers();
     if (accuracyM && accuracyM > 30 && !pinned) {
       L.circle([lat, lon], { radius: accuracyM, color: "#2563eb", weight: 1, fillOpacity: 0.08, interactive: false })
         .addTo(userLayer);
@@ -147,8 +149,32 @@ export function createMap(element, { onChurchSelect, onPinTap, useCard = () => f
     tapPin(m.marker);
   }
 
+  // Ghim bản đồ tới một nhà thờ (bấm tên trong câu trả lời của chatbot). Có trong kết quả thì dùng ghim sẵn có
+  // (trả về church để trang chủ mở thẻ/popup); không có thì cắm ghim riêng kèm tên luôn hiện.
+  function focusChurch({ slug, name, lat, lon }, { url, useCardFor } = {}) {
+    const found = [...markers.values()].find((m) => m.church.slug === slug);
+    if (found) {
+      tapPin(found.marker);
+      if (useCardFor) {
+        setActive(found.church.id);
+        return useCardFor(found.church);
+      }
+      map.setView(found.marker.getLatLng(), Math.max(map.getZoom(), 16), { animate: false });
+      found.marker.openPopup();
+      return;
+    }
+    focusLayer.clearLayers();
+    const marker = L.marker([lat, lon], { icon: churchIcon({}, { saved: false }), title: name, alt: name, zIndexOffset: 800 })
+      .bindTooltip(name, { permanent: true, direction: "top", offset: [0, -40], className: "focus-label" })
+      .on("click", () => url && (location.href = url))
+      .addTo(focusLayer);
+    map.setView([lat, lon], Math.max(map.getZoom(), 16), { animate: false });
+    marker.getElement()?.querySelector(".pin")?.classList.add("is-active");
+  }
+
   return {
     leaflet: map,
+    focusChurch,
     showUser,
     showChurches,
     openChurch,

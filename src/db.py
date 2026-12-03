@@ -52,6 +52,9 @@ class ChurchHit:
     score: float = 100.0
     masses: dict[int, list[str]] = field(default_factory=dict)
     distance_km: float | None = None   # có khi biết vị trí người dùng
+    slug: str = ""                     # trang /nha-tho/<slug>
+    lat: float | None = None
+    lon: float | None = None
 
 
 @dataclass
@@ -302,5 +305,6 @@ def search(f: Filters) -> SearchResult:
         if has_time_filter and not m:
             continue
         hits.append(ChurchHit(c["id"], c["name"], c["parish_name"], c["address"],
-                              c["parish_url"], c["mass_url"], kind, score, m))
+                              c["parish_url"], c["mass_url"], kind, score, m,
+                              slug=c.get("slug") or "", lat=c["latitude"], lon=c["longitude"]))
     return SearchResult(hits, unknown, notes)

@@ -469,7 +469,43 @@ document.addEventListener("keydown", (e) => {
 
 // ---------- Khởi động: quay lại từ trang chi tiết thì khôi phục vị trí và bán kính ----------
 
-function restore() {
+// Nhà thờ người dùng bấm trong câu trả lời của chatbot (chat.js lưu trước khi mở trang chi tiết).
+const FOCUS_KEY = "focusChurch";
+
+function focusChurch(c) {
+  if (!c || !Number.isFinite(c.lat) || !Number.isFinite(c.lon)) return;
+  exitPinMode();
+  if (isPhone()) setView("map");
+  map.invalidateSize();
+  map.focusChurch(c, { url: churchUrl(c.slug), useCardFor: isPhone() ? showMapCard : null });
+}
+
+function takeFocus() {
+  let c = null;
+  try {
+    c = JSON.parse(storageGet(sessionStorage, FOCUS_KEY) || "null");
+  } catch {
+    c = null;
+  }
+  try {
+    sessionStorage.removeItem(FOCUS_KEY);
+  } catch {
+    // Storage bị chặn: không có gì để xóa.
+  }
+  return c;
+}
+
+document.addEventListener("chat:church", (e) => focusChurch(e.detail));
+// Trình duyệt giữ nguyên trang khi bấm Quay lại (bfcache): ghim lại nhà thờ vừa bấm.
+window.addEventListener("pageshow", (e) => e.persisted && focusChurch(takeFocus()));
+
+async function restore() {
+  const focus = takeFocus();
+  await restoreLocation();
+  focusChurch(focus);
+}
+
+async function restoreLocation() {
   let last = null;
   try {
     last = JSON.parse(storageGet(sessionStorage, LAST_LOCATION_KEY) || "null");
@@ -482,7 +518,7 @@ function restore() {
     state.radiusKm = radiusKm;
     showRadius();
   }
-  searchAround(last.lat, last.lon, { label: last.label, pinned: last.pinned });
+  await searchAround(last.lat, last.lon, { label: last.label, pinned: last.pinned });
 }
 
 restore();
