@@ -23,9 +23,9 @@ def test_combine_limits_order_and_credit():
               {"church_id": "khong-co", "position": "1", "url": "https://example.org/b.jpg"}]
     out = bp.combine(["big", "small", "unsure", "none"], {"big"}, manual, GD, MATCHES, "2026-12-02")
     big = [p for p in out if p["church_id"] == "big"]
-    assert [p["position"] for p in big] == [1, 2, 3, 4, 5]                    # nổi tiếng: tối đa 5
+    assert [p["position"] for p in big] == [1, 2, 3, 4, 5, 6]                 # nổi tiếng: 5 + 1 ảnh tay
     assert big[0]["url"] == "https://example.org/tay.jpg" and big[0]["source"] == "manual"
-    assert [p["url"] for p in big[1:]] == [f"{U}1-1.webp", f"{U}1-2.webp", f"{U}1-3.webp", f"{U}1-4.webp"]
+    assert [p["url"] for p in big[1:]] == [f"{U}1-1.webp", f"{U}1-2.webp", f"{U}1-3.webp", f"{U}1-4.webp", f"{U}2-1.webp"]
     small = [p for p in out if p["church_id"] == "small"]
     assert len(small) == bp.NORMAL_MAX                                        # nhà thờ thường: tối đa 3
     assert small[0]["credit"] == "giaoduong.com" and small[0]["page_url"].startswith("https://giaoduong.com/")

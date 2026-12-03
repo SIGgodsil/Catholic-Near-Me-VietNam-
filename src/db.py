@@ -113,7 +113,7 @@ def photos_of(church_pk: int) -> list[dict]:
         with _connect() as con:
             rows = con.execute(
                 "SELECT url, credit, page_url, width, height FROM church_photos WHERE church_id = ?"
-                " ORDER BY position LIMIT 5", (church_pk,)).fetchall()
+                " ORDER BY position LIMIT 10", (church_pk,)).fetchall()
     except sqlite3.OperationalError:
         return []
     return [{k: r[k] for k in r.keys() if r[k] is not None} for r in rows]

@@ -7,6 +7,7 @@ Chạy từ thư mục gốc dự án (sau scrape_giaoduong.py và match_giaoduo
 Số ảnh mỗi nhà thờ:
     nhà thờ nổi tiếng (data/processed/church_famous.csv): mục tiêu và tối đa FAMOUS_MAX ảnh
     nhà thờ khác: mục tiêu 1 ảnh, tối đa NORMAL_MAX ảnh
+    ảnh thêm tay được cộng thêm, không chiếm chỗ của ảnh tự thu thập
 church_famous.csv (church_id,display_name,diocese,reason) được tạo lần đầu theo luật trong FAMOUS_RULES và
 FAMOUS_IDS (chính tòa, đền thánh, trung tâm hành hương, nhà thờ nổi tiếng); sau đó là file sửa tay, script không
 ghi đè.
@@ -128,7 +129,7 @@ def _int(v) -> int | None:
 
 def combine(church_ids: list[str], famous: set[str], manual: list[dict], gd_photos: list[dict],
             matches: list[dict], today: str = "") -> list[dict]:
-    """Ảnh cuối, mỗi nhà thờ tối đa FAMOUS_MAX/NORMAL_MAX ảnh, position đánh lại 1..n."""
+    """Ảnh cuối, mỗi nhà thờ tối đa FAMOUS_MAX/NORMAL_MAX ảnh cộng số ảnh tay, position đánh lại 1..n."""
     known = set(church_ids)
     gd_by_id: dict[str, list[dict]] = defaultdict(list)
     for p in sorted(gd_photos, key=lambda p: _int(p.get("position")) or 0):
@@ -149,7 +150,7 @@ def combine(church_ids: list[str], famous: set[str], manual: list[dict], gd_phot
                       "checked_at": p.get("fetched_at") or today, "kind": p.get("kind", "")}
                      for p in gd_by_id.get(gid, [])]
         seen, pos = set(), 0
-        limit = FAMOUS_MAX if cid in famous else NORMAL_MAX
+        limit = (FAMOUS_MAX if cid in famous else NORMAL_MAX) + len(man_by.get(cid, []))
         for p in cand:
             url = p["url"].strip()
             if url in seen:
