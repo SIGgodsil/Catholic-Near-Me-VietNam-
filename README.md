@@ -61,7 +61,7 @@ Không nên dùng `--reload`, vì trên Windows chế độ này đôi khi bị 
 | Bán kính 3 km | Tính bằng Haversine ở backend, vẽ vòng tròn trên bản đồ. Không có nhà thờ nào trong bán kính thì báo rõ |
 | Popup | Tên, giáo xứ, địa chỉ, khoảng cách, giờ lễ gộp theo ngày, liên hệ, link nguồn, chỉ đường (OSM). Trường trống bị ẩn |
 | Lễ sắp diễn ra | Ghim đỏ khi có lễ bắt đầu trong [bây giờ, bây giờ + 120 phút] theo giờ Asia/Ho_Chi_Minh, tính cả trường hợp qua nửa đêm. Trang tự làm mới mỗi phút |
-| Chatbot | Nút góc phải dưới. Đã định vị thì câu hỏi “gần tôi” tìm trong 3 km quanh vị trí đó. Chatbot không điều khiển bản đồ. Khi không gọi được Gemini hoặc hết hạn mức miễn phí (lỗi 429) sẽ hiện thông báo lỗi thân thiện |
+| Chatbot | Nút góc phải dưới. Đã định vị thì câu hỏi “gần tôi” tìm trong 3 km quanh vị trí đó. Bấm tên nhà thờ trong câu trả lời để mở trang chi tiết; quay lại trang chủ thì bản đồ ghim tới nhà thờ đó. Khi không gọi được Gemini hoặc hết hạn mức miễn phí (lỗi 429) sẽ hiện thông báo lỗi thân thiện |
 
 **Thử giao diện ở giờ khác:** mở `http://localhost:8000/?at=2026-10-25T16:30` để giả lập thời điểm (giờ VN) khi tính lễ sắp diễn ra.
 
@@ -72,8 +72,7 @@ Không nên dùng `--reload`, vì trên Windows chế độ này đôi khi bị 
 | `GET /api/health` | Số nhà thờ, model, `llm`: `ok` nếu đã đặt `GEMINI_API_KEY`, `no_key` nếu chưa (không gọi Gemini để khỏi tốn hạn mức) |
 | `GET /api/churches/nearby?lat=&lon=&radius_km=3[&at=]` | Nhà thờ trong bán kính (tối đa 20 km), gần nhất trước, kèm `next_mass` nếu có lễ trong 2 giờ tới |
 | `GET /api/geocode?q=` | Tìm tọa độ từ địa chỉ (Nominatim) |
-| `POST /api/chat` | `{message, session_id?, lat?, lon?}` → `{reply, status, session_id, table}` |
-| `POST /api/chat/reset` | `{session_id}`: xóa ngữ cảnh hội thoại |
+| `POST /api/chat` | `{message, context?, lat?, lon?, radius_km?}` → `{reply, status, context, table, churches}`. `context` là ngữ cảnh server trả ở câu trước, trình duyệt gửi lại nguyên văn; bỏ đi là bắt đầu hội thoại mới |
 
 Tài liệu tự sinh xem tại http://localhost:8000/docs.
 
@@ -84,6 +83,7 @@ Tài liệu tự sinh xem tại http://localhost:8000/docs.
 | `GEMINI_API_KEY` | trống (bắt buộc) | Key Gemini API |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model dùng cho chatbot. Flash-Lite có hạn mức miễn phí cao hơn Flash/Pro |
 | `GEMINI_TIMEOUT` | `30` | Giây chờ tối đa mỗi lần gọi |
+| `CHAT_NATURAL` | `1` | `0` để tắt câu trả lời tự nhiên do Gemini viết (đỡ 1 lần gọi Gemini mỗi câu hỏi) |
 | `CHURCH_CSV` / `CHURCH_DB` | xem `src/config.py` | Dataset nguồn / file SQLite |
 | `NOMINATIM_CONTACT` | trống | Email liên hệ gắn vào User-Agent (Nominatim khuyến khích) |
 | `NOMINATIM_VIEWBOX` | vùng TP.HCM | Vùng ưu tiên khi tìm địa chỉ |
@@ -131,11 +131,17 @@ Câu hỏi
   → luật cố định kiểm tra lại: thứ/buổi/giờ lấy bằng regex; tên/địa điểm phải xuất hiện trong câu hỏi
   → "gần tôi" + có vị trí → giới hạn trong các nhà thờ cách ≤ 3 km                       [src/bot.py]
   → truy vấn SQLite có tham số + so khớp không dấu / sai nhẹ (rapidfuzz)                 [src/db.py]
-  → câu trả lời: giờ lễ, địa chỉ, link lấy thẳng từ DB                                   [src/answer.py]
+  → Gemini viết 1–3 câu trả lời tự nhiên từ dữ liệu đã tra; giờ/số không có trong dữ liệu thì bỏ  [src/answer.py]
+  → danh sách chi tiết: giờ lễ, địa chỉ, link lấy thẳng từ DB                            [src/answer.py]
+Câu hỏi chung về đạo Công giáo (ý định giao_ly) → Gemini trả lời từ kiến thức chung, ghi rõ là
+giải đáp chung; bị loại nếu có giờ cụ thể, số điện thoại, link                         [src/faith.py]
 ```
 
 LLM không bao giờ viết SQL và không tự đưa ra giờ lễ. Câu hỏi nối tiếp được xử lý bằng luật ghép bộ lọc
-(`src/context.py`), không đưa lịch sử chat cho LLM. Ngữ cảnh lưu trên server theo `session_id`, trong RAM, hết hạn sau 2 giờ.
+(`src/context.py`); Gemini còn thấy 2 lượt hỏi gần nhất (câu hỏi + tên nhà thờ đã trả lời) để hiểu "nhà thờ thứ hai",
+"nhà thờ lúc nãy", và tên lấy từ đó phải khớp nhà thờ đã trả lời. Server không lưu ngữ cảnh: nó trả ngữ cảnh kèm câu
+trả lời, trình duyệt giữ trong `sessionStorage` và gửi lại ở câu sau (chạy được trên Vercel, nơi bộ nhớ server không giữ
+giữa các lần gọi). Ngữ cảnh gửi lên được kiểm tra kiểu và kích thước, và chỉ ảnh hưởng câu trả lời của chính người gửi.
 
 ### Quy ước
 
@@ -165,11 +171,11 @@ chatbot/
   run.ps1              chạy server
   server/main.py       FastAPI: API + phục vụ static/
   server/nominatim.py  proxy Nominatim (rate limit, cache)
-  server/sessions.py   ngữ cảnh hội thoại theo phiên
   static/              index.html, css/style.css, js/ (app, map, popup, chat, api, format, state)
   scripts/build_db.py  CSV → data/churches.db
   src/                 logic dùng chung (chatbot, tìm kiếm, khoảng cách, lịch lễ)
     config.py, normalize.py, extract.py, context.py, db.py, answer.py, bot.py
+    faith.py           câu hỏi chung về đạo Công giáo
     llm.py             gọi Gemini API (REST qua httpx)
     geo.py             Haversine, lọc bán kính
     nearby.py          dữ liệu nhà thờ cho bản đồ

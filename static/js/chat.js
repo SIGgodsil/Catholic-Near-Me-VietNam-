@@ -5,7 +5,7 @@
 import { churchUrl, esc, formatDistance, safeUrl } from "./format.js";
 import { state } from "./state.js";
 
-const SESSION_KEY = "cnm-chat-session";
+const CONTEXT_KEY = "cnm-chat-context"; // ngữ cảnh câu hỏi nối tiếp do server trả về
 const LOG_KEY = "cnm-chat-log"; // nội dung khung chat, để quay lại từ trang chi tiết vẫn thấy cuộc trò chuyện
 const CHURCHES_KEY = "cnm-chat-churches"; // slug -> {name, lat, lon} của các nhà thờ bot đã nhắc
 const FOCUS_KEY = "focusChurch"; // nhà thờ cần ghim trên bản đồ trang chủ (app.js đọc cùng khóa)
@@ -70,23 +70,25 @@ const els = {
 
 let busy = false;
 
-// ---------- Phiên (ngữ cảnh câu hỏi nối tiếp nằm ở server) ----------
+// ---------- Ngữ cảnh câu hỏi nối tiếp ----------
+// Server không lưu gì (Vercel không giữ bộ nhớ giữa các lần gọi): server trả ngữ cảnh kèm câu trả lời,
+// trình duyệt giữ lại và gửi kèm câu hỏi sau.
 
-function loadSession() {
+function loadContext() {
   try {
-    return sessionStorage.getItem(SESSION_KEY);
+    return JSON.parse(sessionStorage.getItem(CONTEXT_KEY) || "null");
   } catch {
     return null;
   }
 }
 
-let sessionId = loadSession();
+let chatContext = loadContext();
 
-function saveSession(id) {
-  sessionId = id;
+function saveContext(ctx) {
+  chatContext = ctx || null;
   try {
-    if (id) sessionStorage.setItem(SESSION_KEY, id);
-    else sessionStorage.removeItem(SESSION_KEY);
+    if (chatContext) sessionStorage.setItem(CONTEXT_KEY, JSON.stringify(chatContext));
+    else sessionStorage.removeItem(CONTEXT_KEY);
   } catch {
     // Trình duyệt chặn storage: vẫn chat được, chỉ mất ngữ cảnh khi tải lại trang.
   }
@@ -276,7 +278,7 @@ async function ask(question) {
   const ctrl = new AbortController();
   const timeout = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
 
-  const body = { message: text, session_id: sessionId };
+  const body = { message: text, context: chatContext };
   if (state.location) Object.assign(body, { lat: state.location.lat, lon: state.location.lon });
   const radius = currentRadiusKm();
   if (radius) body.radius_km = radius;
@@ -295,7 +297,7 @@ async function ask(question) {
       addMessage("bot", `<p>${esc(detail)}</p>`, "is-error");
       return;
     }
-    saveSession(data.session_id);
+    saveContext(data.context);
     rememberChurches(data.churches);
     addMessage("bot", renderMarkdown(data.reply) + renderTable(data.table));
   } catch (err) {
@@ -379,14 +381,7 @@ function toggleMinimize() {
 
 async function resetConversation() {
   if (busy) return;
-  if (sessionId) {
-    fetch("/api/chat/reset", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ session_id: sessionId }),
-    }).catch(() => {});
-  }
-  saveSession(null);
+  saveContext(null);
   els.log.innerHTML = "";
   welcome();
   for (const k of Object.keys(knownChurches)) delete knownChurches[k];
@@ -395,9 +390,9 @@ async function resetConversation() {
 }
 
 // Quay lại từ trang khác: hiện lại cuộc trò chuyện cũ (khung chat vẫn đóng để thấy bản đồ).
-// Chỉ khôi phục khi còn phiên ở server; nội dung là HTML do chính trang này dựng (đã escape).
+// Nội dung là HTML do chính trang này dựng (đã escape).
 try {
-  const savedLog = sessionId && sessionStorage.getItem(LOG_KEY);
+  const savedLog = sessionStorage.getItem(LOG_KEY);
   if (savedLog) {
     els.log.innerHTML = savedLog;
     els.log.querySelectorAll(".is-typing").forEach((el) => el.remove());
