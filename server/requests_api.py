@@ -1,6 +1,7 @@
 """Đề nghị cập nhật công khai: không tài khoản, không xác nhận email. Đề nghị vào thẳng hàng chờ duyệt."""
 import datetime as dt
 import hashlib
+import os
 import re
 from contextlib import closing
 from pathlib import Path
@@ -134,16 +135,23 @@ class SubmitRequest(BaseModel):
         return v
 
 
+def client_ip(request: Request) -> str:
+    """Trên Vercel request đi qua proxy: IP thật nằm ở header x-real-ip do Vercel đặt (người gửi không giả được)."""
+    if os.getenv("VERCEL") and request.headers.get("x-real-ip"):
+        return request.headers["x-real-ip"]
+    return request.client.host if request.client else ""
+
+
 def ip_hash(request: Request) -> str:
-    ip = request.client.host if request.client else ""
+    ip = client_ip(request)
     return hashlib.sha256(f"{ip}{ADMIN_SECRET_KEY}".encode()).hexdigest()
 
 
-def _check_rate(con, request: Request, email: str | None) -> None:
+def _check_rate(request: Request, email: str | None) -> None:
     since = (now_vn() - dt.timedelta(hours=1)).isoformat(timespec="seconds")
-    if admin_db.count_since(con, "ip_hash", ip_hash(request), since) >= MAX_PER_IP_PER_HOUR:
+    if admin_db.count_since("ip_hash", ip_hash(request), since) >= MAX_PER_IP_PER_HOUR:
         raise HTTPException(429, TOO_MANY)
-    if email and admin_db.count_since(con, "sender_email", email, since) >= MAX_PER_EMAIL_PER_HOUR:
+    if email and admin_db.count_since("sender_email", email, since) >= MAX_PER_EMAIL_PER_HOUR:
         raise HTTPException(429, TOO_MANY)
 
 
@@ -177,10 +185,9 @@ def submit(req: SubmitRequest, request: Request) -> dict:
     changes = req.payload.changes_from(snapshot)
     if not changes and not req.note:
         raise HTTPException(422, NO_CHANGE)
-    with closing(admin_db.connect()) as con:
-        _check_rate(con, request, req.sender_email)
-        admin_db.add_request(con, {
-            "church_id": req.church_id, "section": req.section, "payload": changes, "snapshot": snapshot,
-            "sender_name": req.sender_name, "sender_role": req.sender_role, "sender_email": req.sender_email,
-            "note": req.note, "ip_hash": ip_hash(request)})
+    _check_rate(request, req.sender_email)
+    admin_db.add_request({
+        "church_id": req.church_id, "section": req.section, "payload": changes, "snapshot": snapshot,
+        "sender_name": req.sender_name, "sender_role": req.sender_role, "sender_email": req.sender_email,
+        "note": req.note, "ip_hash": ip_hash(request)})
     return {"message": THANKS}

@@ -10,8 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.admin_db import apply_update, approved_updates, current_values
-from src.config import ADMIN_DB, DB_PATH, SOURCE_CSV, UPDATES_CSV
+from src.admin_db import apply_update, approved_state, current_values
+from src.admin_store import StoreError, existing_store
+from src.config import DB_PATH, SOURCE_CSV, UPDATES_CSV
 from src.slug import assign_slugs
 from src.normalize import DAY_EN, norm, norm_district, norm_name, norm_ward, parse_address, time_to_minutes
 
@@ -43,8 +44,11 @@ CREATE TABLE churches (
     mass_note TEXT,
     history TEXT,                  -- bài lược sử; để NULL, điền qua đề nghị cập nhật đã duyệt
     confession TEXT,               -- giờ giải tội, chữ tự do, chỉ có qua đề nghị cập nhật
-    adoration TEXT                 -- giờ chầu Thánh Thể, như trên
+    adoration TEXT,                -- giờ chầu Thánh Thể, như trên
+    updated_at TEXT                -- ngày duyệt đề nghị cập nhật gần nhất
 );
+-- last_event_id: sự kiện duyệt/hoàn tác cuối đã tính vào bản build này (src/live_updates.py)
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE masses (
     church_id INTEGER NOT NULL REFERENCES churches(id),
     dow INTEGER NOT NULL,          -- 0 = Thứ Hai ... 6 = Chúa Nhật
@@ -126,13 +130,18 @@ def _load_photos(con: sqlite3.Connection, ids: dict[str, int], photos_path: Path
     return dropped
 
 
-def _load_updates(admin_db: Path, updates_csv: Path | None) -> list[dict]:
-    """Cập nhật đã duyệt: từ admin.db, không có thì từ bản sao lưu CSV (máy mới)."""
-    updates = approved_updates(admin_db)
-    if updates is not None:
-        return updates
+def load_updates(store, updates_csv: Path | None) -> tuple[list[dict], int]:
+    """(cập nhật đã duyệt, id sự kiện cuối): từ nơi lưu (admin.db/Turso), không có thì từ bản sao lưu CSV (máy mới).
+    Không đọc được Turso thì không áp gì và để mốc 0: server sẽ tự áp lại mọi sự kiện khi chạy."""
+    if store is not None:
+        try:
+            return approved_state(store)
+        except StoreError as e:
+            print(f"Cảnh báo: không đọc được nơi lưu đề nghị ({e}), server sẽ tự áp dữ liệu đã duyệt khi chạy.")
+            return [], 0
+    rows = _read_csv(updates_csv) if updates_csv else []
     return [{"church_id": r["church_id"], "fields": json.loads(r["fields"]), "updated_at": r["updated_at"]}
-            for r in _read_csv(updates_csv)] if updates_csv else []
+            for r in rows], 0
 
 
 def _diffs(scraped: dict, approved: dict) -> list[tuple[str, str, str]]:
@@ -156,7 +165,7 @@ def _apply_approved(con: sqlite3.Connection, updates: list[dict], conflicts_path
             continue
         conflicts += [{"church_id": u["church_id"], "truong": k, "gia_tri_cao": old, "gia_tri_da_duyet": new,
                        "ngay_duyet": u["updated_at"]} for k, old, new in _diffs(scraped, u["fields"])]
-        apply_update(con, u["church_id"], u["fields"])
+        apply_update(con, u["church_id"], u["fields"], u["updated_at"])
     if conflicts_path:
         _write_conflicts(conflicts_path, conflicts)
     return len(updates) - missing, missing, len({c["church_id"] for c in conflicts})
@@ -173,7 +182,7 @@ def _write_conflicts(path: Path, conflicts: list[dict]) -> None:
 
 
 def build(csv_path: Path, db_path: Path, overrides_path: Path = SLUG_OVERRIDES_CSV,
-          photos_path: Path = PHOTOS_CSV, admin_db: Path = ADMIN_DB, updates_csv: Path | None = None,
+          photos_path: Path = PHOTOS_CSV, updates: tuple[list[dict], int] = ([], 0),
           conflicts_path: Path | None = None) -> None:
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -228,7 +237,9 @@ def build(csv_path: Path, db_path: Path, overrides_path: Path = SLUG_OVERRIDES_C
 
     photos_dropped = _load_photos(con, ids, photos_path)
     # Cuối cùng, ngay trước khi thay file: dữ liệu đã duyệt đè lên dữ liệu cào.
-    n_up, up_missing, up_conflicts = _apply_approved(con, _load_updates(admin_db, updates_csv), conflicts_path)
+    approved, last_event_id = updates
+    n_up, up_missing, up_conflicts = _apply_approved(con, approved, conflicts_path)
+    con.execute("INSERT INTO meta (key, value) VALUES ('last_event_id', ?)", (str(last_event_id),))
     con.commit()
     n_ph = con.execute("SELECT COUNT(*) FROM church_photos").fetchone()[0]
     n_ch = con.execute("SELECT COUNT(*) FROM churches").fetchone()[0]
@@ -246,4 +257,4 @@ def build(csv_path: Path, db_path: Path, overrides_path: Path = SLUG_OVERRIDES_C
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     build(Path(sys.argv[1]) if len(sys.argv) > 1 else SOURCE_CSV, DB_PATH,
-          updates_csv=UPDATES_CSV, conflicts_path=CONFLICTS_CSV)
+          updates=load_updates(existing_store(), UPDATES_CSV), conflicts_path=CONFLICTS_CSV)

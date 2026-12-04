@@ -5,7 +5,7 @@ from server.main import app
 from src import db
 from src.db import all_masses, churches
 
-pytestmark = pytest.mark.usefixtures("fresh_dbs")
+pytestmark = pytest.mark.usefixtures("fresh_dbs", "store_kind")
 PASSWORD = "mat-khau-thu"  # tests/conftest.py
 
 
@@ -113,3 +113,41 @@ def test_stale_flag_and_undo():
     assert admin.post(f"/api/quan-tri/de-nghi/{first}/hoan-tac", headers=headers).status_code == 200
     assert _masses(c) == original
     assert "updated_at" not in admin.get(f"/api/churches/{c['slug']}").json()
+
+
+def test_store_down_keeps_map_working(monkeypatch):
+    import httpx
+
+    from src import admin_store, config, live_updates
+
+    down = admin_store.TursoStore("libsql://hong.turso.io", "t",
+                                  httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500))))
+    monkeypatch.setattr(config, "TURSO_DATABASE_URL", "libsql://hong.turso.io")
+    monkeypatch.setattr(config, "TURSO_AUTH_TOKEN", "t")
+    monkeypatch.setattr(admin_store, "_turso", lambda: down)
+    monkeypatch.setattr(live_updates, "_checked_at", float("-inf"))
+    c = _church()
+    client = TestClient(app)
+    assert client.get("/api/churches/nearby", params={"lat": c["latitude"], "lon": c["longitude"]}).status_code == 200
+    r = client.post("/api/de-nghi", json={"church_id": c["church_id"], "payload": {"confession": "x"}})
+    assert r.status_code == 503 and "thử lại" in r.json()["detail"]
+
+
+def test_read_only_folder_uses_temp_copy(monkeypatch, tmp_path):
+    """Vercel: thư mục chứa churches.db chỉ đọc, server áp lần duyệt vào bản chép trong thư mục tạm."""
+    import os
+
+    real_access = os.access
+    monkeypatch.setattr(db.os, "access", lambda p, mode: False if mode == os.W_OK else real_access(p, mode))
+    monkeypatch.setattr(db.tempfile, "gettempdir", lambda: str(tmp_path))
+    db.reload()
+    c = _church()
+    rid = _submit(c, {"confession": "Thứ Bảy 17:00"})
+    admin, headers = _admin()
+    assert admin.post(f"/api/quan-tri/de-nghi/{rid}/duyet", json={}, headers=headers).status_code == 200
+    assert db.live_path().parent == tmp_path
+    assert admin.get(f"/api/churches/{c['slug']}").json()["confession"] == "Thứ Bảy 17:00"
+    with db.sqlite3.connect(db.DB_PATH) as base:  # bản gốc không bị ghi
+        assert base.execute("SELECT confession FROM churches WHERE church_id = ?", (c["church_id"],)).fetchone() == (None,)
+    monkeypatch.undo()
+    db.reload()
