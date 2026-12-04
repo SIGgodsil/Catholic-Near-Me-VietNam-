@@ -164,3 +164,14 @@ def test_vercel_without_turso_says_store_down(monkeypatch, store_kind):
     assert r.status_code == 503 and "thử lại" in r.json()["detail"]
     assert client.post("/api/quan-tri/dang-nhap", json={"password": PASSWORD}).status_code == 503
     assert client.get("/api/health").json()["de_nghi"] == "chua_cau_hinh"
+
+
+def test_notices_show_approvals_until_undone():
+    c = _church()
+    rid = _submit(c, {"masses": _sunday(c, ["6:30"])})
+    admin, headers = _admin()
+    admin.post(f"/api/quan-tri/de-nghi/{rid}/duyet", json={}, headers=headers)
+    [notice] = TestClient(app).get("/api/thong-bao").json()["items"]
+    assert notice["name"] == c["name"] and notice["what"] == "giờ lễ"
+    admin.post(f"/api/quan-tri/de-nghi/{rid}/hoan-tac", headers=headers)
+    assert TestClient(app).get("/api/thong-bao").json()["items"] == []

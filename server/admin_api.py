@@ -18,7 +18,7 @@ from src import admin_db, db, live_updates, mailer
 from src.config import ADMIN_PASSWORD, ADMIN_SECRET_KEY, SITE_URL
 from src.schedule import now_vn
 
-from .requests_api import UpdatePayload, current_values, ip_hash
+from .requests_api import UpdatePayload, current_values, ip_hash, refresh_notices
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -170,6 +170,7 @@ def _run_change(action, *args) -> dict:
     except admin_db.Conflict as e:
         raise HTTPException(409, str(e)) from None
     live_updates.refresh(force=True)
+    refresh_notices()
     return req
 
 
