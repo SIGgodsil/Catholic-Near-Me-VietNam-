@@ -1,4 +1,4 @@
-/* Trang chi tiết nhà thờ và trang chờ đề nghị cập nhật. Dùng chung token ở style.css. */
+/* Trang chi tiết nhà thờ (và thanh trên cùng, khung xương dùng chung với form đề nghị). Dùng chung token ở style.css. */
 
 .topbar--slim { justify-content: space-between; min-height: 56px; padding: 8px 20px; position: sticky; top: 0; }
 .topbar--slim .brand-name { font-size: 19px; }
@@ -14,7 +14,7 @@
 .back-link:hover { background: var(--paper-alt); color: var(--accent); }
 .back-link:hover svg { transform: translateX(-4px); }
 
-.church, .request { max-width: 760px; margin: 0 auto; padding: 24px 20px 120px; }
+.church { max-width: 760px; margin: 0 auto; padding: 24px 20px 120px; }
 
 /* ---------- Khung xương khi đang tải ---------- */
 .sk { background: var(--paper-alt); border-radius: var(--r-xs); margin-bottom: 14px; animation: sk-pulse 1.4s ease-in-out infinite; }
@@ -275,24 +275,11 @@ body.lb-open { overflow: hidden; }
 .error-state p { margin: 0; color: var(--muted); }
 .error-state .hero-actions { justify-content: center; }
 
-/* ---------- Trang chờ đề nghị cập nhật ---------- */
-.request h1 { margin: 12px 0 12px; font-size: 34px; line-height: 1.15; }
-.request-lead { font-size: 18px; }
-.request-badge {
-  display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: var(--r-pill);
-  background: var(--accent-faint); color: var(--accent-dark); font-size: 15px; font-weight: 700;
-}
-.request-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: dot-pulse-accent 2.4s ease-out infinite; }
-@keyframes dot-pulse-accent { 0% { box-shadow: 0 0 0 0 rgba(31, 58, 95, 0.4); } 70%, 100% { box-shadow: 0 0 0 8px rgba(31, 58, 95, 0); } }
-.request-church { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-md); }
-.request-church:empty { display: none; }
-.request-church p { margin: 0 0 8px; }
-
 @media (max-width: 860px) {
-  .church, .request { padding: 16px 14px 120px; }
+  .church { padding: 16px 14px 120px; }
   .topbar--slim { flex-wrap: nowrap; padding: 6px 14px; }
   .topbar--slim .brand-text { display: none; }
-  .hero h1, .request h1 { font-size: 28px; }
+  .hero h1 { font-size: 28px; }
   .hero-actions .btn { flex: 1 1 auto; }
   .block { padding: 18px 16px 20px; }
   .block h2 { font-size: 22px; }

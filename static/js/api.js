@@ -1,18 +1,31 @@
 // Gọi API của backend. Lỗi được chuyển thành Error có message tiếng Việt để hiện thẳng cho người dùng.
 
-async function getJson(url, fallbackMessage) {
+// Lỗi có status (0 = mất mạng) và detail (danh sách lỗi từng ô khi server trả 422).
+async function requestJson(url, fallbackMessage, init = {}) {
   let res;
   try {
-    res = await fetch(url, { headers: { Accept: "application/json" } });
+    res = await fetch(url, { ...init, headers: { Accept: "application/json", ...init.headers } });
   } catch {
-    throw Object.assign(new Error("Không kết nối được máy chủ. Kiểm tra kết nối rồi tải lại trang."), { status: 0 });
+    throw Object.assign(new Error("Không kết nối được máy chủ. Kiểm tra kết nối rồi thử lại."), { status: 0 });
   }
   if (!res.ok) {
-    const body = await res.json().catch(() => null);
-    const msg = typeof body?.detail === "string" ? body.detail : fallbackMessage;
-    throw Object.assign(new Error(msg), { status: res.status });
+    const detail = (await res.json().catch(() => null))?.detail;
+    const msg = typeof detail === "string" ? detail : fallbackMessage;
+    throw Object.assign(new Error(msg), { status: res.status, detail });
   }
   return res.json();
+}
+
+export function getJson(url, fallbackMessage) {
+  return requestJson(url, fallbackMessage);
+}
+
+export function postJson(url, body, fallbackMessage, headers = {}) {
+  return requestJson(url, fallbackMessage, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: JSON.stringify(body),
+  });
 }
 
 // Thử giao diện ở thời điểm khác: mở trang với ?at=2026-11-29T16:30
@@ -40,4 +53,9 @@ export function fetchChurchById(churchId) {
 
 export function fetchHealth() {
   return getJson("/api/health", "Không kết nối được máy chủ.");
+}
+
+export function fetchFormData(slug) {
+  const qs = new URLSearchParams({ church: slug });
+  return getJson(`/api/de-nghi/hien-tai?${qs}`, "Không tải được thông tin nhà thờ.");
 }

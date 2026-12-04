@@ -1,13 +1,19 @@
 # Kế hoạch: đề nghị cập nhật thông tin nhà thờ và trang duyệt của admin
 
-Ngày lập: 2026-11-30. Trạng thái: **chưa làm**. File này viết để giao cho một phiên Claude Code khác thực hiện.
+Ngày lập: 2026-11-30. Sửa lần cuối: 2026-12-04 (bỏ xác nhận email, form thân thiện người cao tuổi, thiết kế cho
+điện thoại trước; ghi lại các điểm đã đổi khi thực hiện). Trạng thái:
+**đã làm** trên nhánh `de-nghi-cap-nhat` (2026-12-04). Những chỗ làm khác bản plan ban đầu ghi ở mục "Điều chỉnh khi
+thực hiện" cuối file.
 Đọc `CLAUDE.md` trước. Giao diện, comment, commit message: tiếng Việt.
 
 ## Mục tiêu
 
 - Bất kỳ ai (cha xứ, thư ký giáo xứ, giáo dân) cũng gửi được **đề nghị cập nhật** giờ lễ và thông tin nhà thờ,
-  **không cần tài khoản, không đăng nhập**.
-- Người gửi phải **xác nhận email** (bấm link trong thư) thì đề nghị mới vào hàng chờ.
+  **không cần tài khoản, không đăng nhập, không cần xác nhận email**. Bấm "Gửi" là xong.
+- Người gửi nhập thay đổi bằng **form có sẵn từng ô, điền sẵn dữ liệu hiện tại** (không phải gõ chữ tự do), dễ
+  dùng cho **người cao tuổi** (người dùng chính của web): chữ to, nút có chữ, không ô nào bắt buộc.
+- **Thiết kế cho điện thoại trước.** Hầu hết người gửi dùng điện thoại; màn hình máy tính chỉ cần hiển thị gọn
+  gàng, không có chức năng riêng.
 - **Chỉ admin (chủ dự án, một người)** xem, duyệt hoặc từ chối. Duyệt xong, web và chatbot dùng dữ liệu mới ngay.
 - Dữ liệu đã duyệt **không bao giờ mất** khi cào lại và chạy lại `scripts/build_db.py`.
 
@@ -28,10 +34,14 @@ chi tiết đã chạy. Nếu chưa → dừng, báo người dùng là cần l�
 | Vấn đề | Quyết định |
 |---|---|
 | Đăng nhập | **Người dùng thường không đăng nhập.** Không có tài khoản, mật khẩu, link mời, phân quyền theo giáo xứ |
-| Xác minh người gửi | **Chỉ mức 1: xác nhận email** (dự án còn nhỏ). Chưa xác minh qua email/điện thoại chính thức của giáo xứ, chưa có mã giáo xứ |
+| Xác minh người gửi | **Không xác nhận email** (chốt 2026-12-04, để người cao tuổi gửi được dễ nhất). Đề nghị vào thẳng hàng chờ. Chống rác bằng ô bẫy bot + giới hạn tần suất; admin duyệt từng đề nghị nên rác không lên web |
+| Email người gửi | **Không bắt buộc**, chỉ dùng để báo kết quả duyệt/từ chối nếu người gửi muốn |
+| Cách nhập | **Form có sẵn ô**, điền sẵn dữ liệu hiện tại, người dùng chỉ sửa chỗ sai. Giờ lễ chọn bằng hai ô chọn to Giờ ▾ / Phút ▾. Không dùng ô chữ tự do làm cách nhập chính (chỉ có ô "Ghi chú thêm" không bắt buộc) |
+| Thiết bị | **Điện thoại trước** (chốt 2026-12-04): thiết kế và kiểm tra ở màn hình 360–375px trước, rồi mới tới máy tính. Áp dụng cho cả form công khai và trang admin (admin cũng duyệt được trên điện thoại) |
 | Người duyệt | Một admin duy nhất, bảo vệ bằng mật khẩu trong biến môi trường |
 | Nơi lưu | DB riêng `data/admin.db` (nguồn gốc), đồng thời áp vào `data/churches.db` để web/chatbot đọc như cũ |
 | Ảnh | Không nhận ảnh trong form |
+| Nút "✓ Giờ lễ này đúng" | Chưa làm lần này (xem "Ngoài phạm vi") |
 | Nhãn hiển thị | Không ghi "Cập nhật bởi giáo xứ" (chưa xác minh được). Ghi "Cập nhật ngày …, theo đề nghị của người dùng, đã được kiểm duyệt" |
 
 ## Hiện trạng liên quan (đã khảo sát)
@@ -54,18 +64,16 @@ chi tiết đã chạy. Nếu chưa → dừng, báo người dùng là cần l�
 Trang chi tiết nhà thờ ── "Đề nghị cập nhật" ──► /de-nghi-cap-nhat?church=<slug>&muc=gio-le
         │
         ▼
-Form (điền sẵn dữ liệu hiện tại) ── gửi ──► requests: cho_xac_nhan ── thư có link ──► người gửi
-                                                                                         │
-                                           requests: cho_duyet ◄── /xac-nhan/<token> ────┘
+Form (điền sẵn dữ liệu hiện tại) ── Gửi ──► requests: cho_duyet ── "Cảm ơn bạn!" (không cần làm gì thêm)
                                                    │
                                    /quan-tri (admin) ── Duyệt ──► church_updates (admin.db)
                                                    │                    │
-                                                   │                    └─► áp vào churches.db + reload()
-                                                   └── Từ chối (kèm lý do) ──► thư báo người gửi
+                                                   │                    ├─► áp vào churches.db + reload()
+                                                   │                    └─► thư báo (nếu có email)
+                                                   └── Từ chối (kèm lý do) ──► thư báo (nếu có email)
 ```
 
-Trạng thái `requests.status`: `cho_xac_nhan` → `cho_duyet` → `da_duyet` | `tu_choi`. Đề nghị `cho_xac_nhan` quá
-7 ngày thì xoá (dọn lúc server khởi động hoặc mỗi lần có đề nghị mới).
+Trạng thái `requests.status`: `cho_duyet` → `da_duyet` | `tu_choi`; `da_duyet` → `hoan_tac` khi admin hoàn tác.
 
 ## Các bước thực hiện
 
@@ -86,23 +94,15 @@ CREATE TABLE IF NOT EXISTS requests (
     section TEXT NOT NULL,            -- 'gio-le' | 'giai-toi' | 'luoc-su' (mục người dùng mở form)
     payload TEXT NOT NULL,            -- JSON: chỉ các trường người gửi đã đổi (xem Bước 2)
     snapshot TEXT NOT NULL,           -- JSON: giá trị hiện tại lúc gửi, để admin so sánh và phát hiện lệch
-    sender_name TEXT,
-    sender_role TEXT,                 -- 'linh-muc' | 'thu-ky' | 'ban-hanh-giao' | 'giao-dan' | 'khac'
-    sender_email TEXT NOT NULL,
-    note TEXT,                        -- lời nhắn cho admin
-    status TEXT NOT NULL,             -- cho_xac_nhan | cho_duyet | da_duyet | tu_choi
+    sender_name TEXT,                 -- không bắt buộc
+    sender_role TEXT,                 -- không bắt buộc: 'linh-muc' | 'thu-ky' | 'ban-hanh-giao' | 'giao-dan' | 'khac'
+    sender_email TEXT,                -- không bắt buộc, chỉ để báo kết quả
+    note TEXT,                        -- "Ghi chú thêm" cho admin, không bắt buộc
+    status TEXT NOT NULL,             -- cho_duyet | da_duyet | tu_choi | hoan_tac
     reject_reason TEXT,
     ip_hash TEXT,                     -- sha256(ip + ADMIN_SECRET_KEY), chỉ để giới hạn tần suất
     created_at TEXT NOT NULL,
-    confirmed_at TEXT,
     decided_at TEXT
-);
-
-CREATE TABLE IF NOT EXISTS email_tokens (
-    token_hash TEXT PRIMARY KEY,      -- sha256 của token, không lưu token gốc
-    request_id INTEGER NOT NULL REFERENCES requests(id),
-    expires_at TEXT NOT NULL,         -- 24 giờ
-    used_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS church_updates (
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS church_updates (
 CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY,
     at TEXT NOT NULL,
-    action TEXT NOT NULL,             -- 'gui' | 'xac_nhan' | 'duyet' | 'tu_choi' | 'hoan_tac' | 'dang_nhap_admin'
+    action TEXT NOT NULL,             -- 'gui' | 'duyet' | 'tu_choi' | 'hoan_tac' | 'dang_nhap_admin'
     request_id INTEGER,
     church_id TEXT,
     detail TEXT
@@ -123,7 +123,8 @@ CREATE TABLE IF NOT EXISTS audit_log (
 ```
 
 - `church_updates.fields` gộp dần: duyệt đề nghị mới chỉ đè các khoá có trong `payload`, khoá cũ giữ nguyên.
-  Trước khi gộp, ghi bản `fields` cũ vào `audit_log.detail` để **hoàn tác** được.
+  Khi duyệt, `audit_log.detail` lưu `payload` đã duyệt, dòng `church_updates` cũ (`prev`) và giá trị đang hiển thị
+  của các trường sắp đổi (`prev_values`) để **hoàn tác** trả về đúng như trước ngay lập tức.
 - Thời gian lưu ISO 8601 giờ Việt Nam (dùng cách `src/` đang xử lý múi giờ, `tzdata` đã có).
 
 ### Bước 2. Trường trong form và kiểm tra dữ liệu
@@ -140,13 +141,17 @@ CREATE TABLE IF NOT EXISTS audit_log (
 | `patron`, `founded` | chuỗi | cột cùng tên | ≤ 100 ký tự |
 | `history` | chuỗi nhiều dòng | `churches.history` | ≤ 5.000 ký tự, chỉ văn bản thuần |
 
+Thông tin người gửi (ngoài `payload`): `sender_name` ≤ 100, `sender_role` thuộc danh sách trên, `sender_email`
+đúng định dạng email **nếu có nhập**, `note` ≤ 1.000 ký tự. **Tất cả đều không bắt buộc.**
+
 - Giờ lễ thay **cả lịch**, không trộn từng ngày, để không lẫn giờ cũ với giờ mới.
 - Giờ giải tội và chầu là **chữ tự do** ở giai đoạn này (ví dụ "Thứ Bảy 16:00–17:00; trước mỗi thánh lễ"). Trang
   chi tiết của plan revamp (mục 4.4) đã đọc `confession`/`adoration` nếu có. Thêm hai trường này vào
   `GET /api/churches/{slug}`.
 - Mọi chữ người dùng nhập **phải escape khi hiển thị** (lược sử hiện công khai). Hiển thị bằng `textContent`, xuống
   dòng bằng CSS `white-space: pre-line`, không dùng `innerHTML`.
-- Đề nghị không đổi gì so với `snapshot` → báo "Bạn chưa thay đổi thông tin nào", không lưu.
+- Đề nghị không đổi gì so với `snapshot` **và** không có `note` → báo "Bạn chưa thay đổi thông tin nào", không
+  lưu. (Chỉ có `note` mà không đổi ô nào thì vẫn nhận, để người gửi báo được điều form không có chỗ nhập.)
 
 ### Bước 3. `scripts/build_db.py`: thêm cột và áp lại dữ liệu đã duyệt
 
@@ -162,18 +167,19 @@ CREATE TABLE IF NOT EXISTS audit_log (
   `admin.db`).
 - **Báo lệch:** với mỗi nhà thờ có `church_updates`, so dữ liệu vừa cào với giá trị đã duyệt. Khác nhau → in
   danh sách và ghi `data/interim/admin_conflicts.csv` (`church_id, truong, gia_tri_cao, gia_tri_da_duyet,
-  ngay_duyet`). Bản đã duyệt **vẫn thắng**; file này để admin biết giáo xứ có thể lại đổi giờ.
+  ngay_duyet`); giờ lễ so từng ngày, `truong` là `masses.6` (Chúa Nhật), `masses.0` (Thứ Hai)… Bản đã duyệt **vẫn thắng**; file này để admin biết giáo xứ có thể lại đổi giờ.
 - In tổng kết: "Áp 12 cập nhật đã duyệt, 1 nhà thờ không còn trong dữ liệu, 3 nhà thờ lệch với dữ liệu cào".
 
 ### Bước 4. Gửi email `src/mailer.py`
 
-- `smtplib` + `email.message` (thư viện chuẩn). Cấu hình qua biến môi trường: `SMTP_HOST`, `SMTP_PORT`,
+- `smtplib` + `email.message` (thư viện chuẩn), STARTTLS. Cấu hình qua biến môi trường: `SMTP_HOST`, `SMTP_PORT`,
   `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `SITE_URL` (để tạo link tuyệt đối). Gợi ý cho người dùng: Gmail App
   Password hoặc Brevo (gói miễn phí).
-- **Thiếu cấu hình SMTP** (máy dev): không gửi, in link xác nhận ra log server, để vẫn thử được toàn bộ luồng.
+- **Chỉ gửi thư báo kết quả, và chỉ khi người gửi có để lại email.** Không có thư xác nhận.
+- **Thiếu cấu hình SMTP** (máy dev hoặc chưa cài): không gửi, in nội dung thư ra log server (mức WARNING, vì uvicorn
+  mặc định ẩn log INFO của app). Web vẫn chạy bình
+  thường, toàn bộ luồng gửi → duyệt vẫn dùng được.
 - Thư tiếng Việt, văn bản thuần:
-  - Xác nhận: "Bạn vừa đề nghị cập nhật thông tin nhà thờ <tên>. Bấm link sau trong 24 giờ để gửi đề nghị tới
-    người kiểm duyệt: <link>. Nếu không phải bạn, hãy bỏ qua thư này."
   - Đã duyệt: "Đề nghị cập nhật nhà thờ <tên> đã được duyệt và hiển thị trên trang: <link trang chi tiết>. Cảm ơn
     bạn."
   - Từ chối: kèm lý do admin nhập.
@@ -184,15 +190,15 @@ CREATE TABLE IF NOT EXISTS audit_log (
 Đặt router **trước** `app.mount("/")`.
 
 - `GET /de-nghi-cap-nhat` → `static/request.html` (thay trang chờ của plan revamp Bước 7).
+- `GET /api/de-nghi/hien-tai?church=<slug>` → `{church_id, slug, name, diocese, values}`; `values` có cùng dạng với
+  `snapshot` (giờ lễ đủ 7 ngày dạng `H:MM`, trường chữ rỗng là chưa có) để form điền sẵn.
 - `POST /api/de-nghi`: body `{church_id, section, payload, sender_name, sender_role, sender_email, note, website_hp}`.
-  - `website_hp` là ô ẩn bẫy bot: có giá trị → trả 200 giả, không lưu.
+  - `website_hp` là ô ẩn bẫy bot: có giá trị → trả 201 giả, không lưu.
   - Server tự lấy `snapshot` từ `churches.db` (không tin snapshot từ client).
-  - Giới hạn: tối đa **5 đề nghị/giờ** theo `ip_hash` và **3 đề nghị/giờ** theo email; vượt → 429 "Bạn gửi hơi
-    nhiều, vui lòng thử lại sau." Đếm bằng truy vấn bảng `requests`, không cần thêm thư viện.
-  - Trả 202 + "Đã gửi. Vui lòng mở email và bấm link xác nhận trong 24 giờ."
-- `GET /xac-nhan/{token}`: token hợp lệ, chưa dùng, chưa hết hạn → `cho_duyet`, trả trang HTML ngắn "Đã xác nhận.
-  Đề nghị của bạn đang chờ kiểm duyệt." Sai/hết hạn/đã dùng → trang báo lỗi tương ứng (không lộ đề nghị có tồn tại
-  hay không). Token: `secrets.token_urlsafe(32)`, lưu sha256.
+  - Giới hạn: tối đa **5 đề nghị/giờ** theo `ip_hash`, và **3 đề nghị/giờ** theo email nếu có email; vượt → 429
+    "Bạn gửi hơi nhiều, vui lòng thử lại sau." Đếm bằng truy vấn bảng `requests`, không cần thêm thư viện.
+  - Hợp lệ → lưu với `status = 'cho_duyet'`, ghi `audit_log` ('gui'), trả 201 + "Cảm ơn bạn! Chúng tôi sẽ kiểm tra
+    và cập nhật trong vài ngày."
 
 ### Bước 6. Admin (`server/admin_api.py`)
 
@@ -204,17 +210,23 @@ CREATE TABLE IF NOT EXISTS audit_log (
 - Dependency `require_admin` cho mọi API dưới `/api/quan-tri/`. Các API ghi (POST) kiểm tra thêm header
   `X-CSRF-Token` khớp với giá trị lưu trong cookie phiên.
 - API:
-  - `GET /api/quan-tri/de-nghi?status=cho_duyet` → danh sách (tên nhà thờ, giáo phận, mục, người gửi, thời gian).
-  - `GET /api/quan-tri/de-nghi/{id}` → chi tiết: `snapshot`, `payload`, **giá trị hiện tại** trong `churches.db`,
-    cờ `stale` nếu hiện tại khác `snapshot` (có đề nghị khác đã được duyệt sau khi người này gửi).
+  - `GET /api/quan-tri/de-nghi?status=cho_duyet` → danh sách (tên nhà thờ, giáo phận, mục, người gửi nếu có,
+    thời gian).
+  - `GET /api/quan-tri/de-nghi/{id}` → chi tiết: `snapshot`, `payload`, `note`, **giá trị hiện tại** trong
+    `churches.db`, cờ `stale` nếu hiện tại khác `snapshot` (có đề nghị khác đã được duyệt sau khi người này gửi).
   - `POST /api/quan-tri/de-nghi/{id}/duyet` (cho phép admin sửa `payload` trước khi duyệt, kiểm tra lại bằng cùng
     model Bước 2) → trong một lần: cập nhật `church_updates` (admin.db) → `apply_update` vào `churches.db` →
-    `src.db.reload()` → ghi `audit_log` → gửi thư báo.
+    `src.db.reload()` → ghi `audit_log` → gửi thư báo nếu có email.
     Nếu ghi `churches.db` lỗi thì không đổi trạng thái đề nghị và báo lỗi cho admin.
+    Đề nghị chỉ có `note`, `payload` rỗng: admin phải dùng "Sửa rồi duyệt" (duyệt `payload` rỗng → 422).
   - `POST /api/quan-tri/de-nghi/{id}/tu-choi` (bắt buộc lý do).
-  - `POST /api/quan-tri/cap-nhat/{church_id}/hoan-tac` → khôi phục `fields` trước đó từ `audit_log`. Nếu không còn
-    bản trước (cập nhật đầu tiên) thì xoá dòng `church_updates` và báo admin "Dữ liệu gốc sẽ trở lại sau lần chạy
-    build_db tiếp theo".
+  - `POST /api/quan-tri/de-nghi/{id}/hoan-tac` → chỉ cho lần duyệt **gần nhất** của nhà thờ đó (nếu không: 409),
+    để không đè lên các lần duyệt sau. Trả `church_updates` về dòng trước đó (hoặc xoá nếu là lần duyệt đầu) và ghi
+    lại `prev_values` vào `churches.db`, nên trang nhà thờ trở lại như cũ ngay, không phải chờ build. Đề nghị
+    chuyển sang `hoan_tac`.
+  - `GET /api/quan-tri/phien` → `{csrf}` nếu cookie còn hạn (trang admin dùng khi tải lại), 401 nếu chưa đăng nhập.
+  - Chi tiết đề nghị trả thêm `can_undo` và `approved_payload` (bản admin thực sự đã duyệt, có thể khác bản gốc khi
+    "Sửa rồi duyệt").
 - Ghi rõ trong code và README: **muốn chạy lại `build_db.py` thì tắt server trước** (trên Windows, thay file DB khi
   server đang mở kết nối có thể lỗi; dữ liệu đã duyệt vẫn an toàn trong `admin.db` và được áp lại).
 
@@ -222,28 +234,112 @@ CREATE TABLE IF NOT EXISTS audit_log (
 
 Dùng token và component của plan revamp (`style.css`, nút pill, `--r-md`…). CSS riêng: `static/css/forms.css`.
 
-**`static/request.html` + `static/js/request.js`** (form công khai):
-- Đọc `?church=<slug>&muc=...`, gọi `GET /api/churches/{slug}` để lấy tên và dữ liệu hiện tại, điền sẵn form.
-  Không có `church` hoặc slug sai → "Không tìm thấy nhà thờ này" + link về bản đồ.
-- Đầu trang: "Đề nghị cập nhật thông tin – <Tên nhà thờ>", câu giải thích: "Thông tin bạn gửi sẽ được kiểm duyệt
-  trước khi hiển thị. Chúng tôi chỉ dùng email để xác nhận và báo kết quả."
+**Nguyên tắc chung: điện thoại trước** (áp dụng cho `request.html` và `admin.html`):
+- Viết CSS cho màn hình hẹp trước (một cột, rộng 100%), rồi dùng `@media (min-width: 768px)` để căn giữa nội dung
+  trong khung rộng tối đa ~600px trên máy tính. Không làm bố cục nhiều cột cho máy tính.
+- Kích thước chuẩn khi thiết kế: **360×740** (Android phổ biến) và **375×812** (iPhone). Màn hình nhỏ nhất phải
+  dùng được: **320px**, không tràn ngang, không chữ bị cắt.
+- `<meta name="viewport" content="width=device-width, initial-scale=1">`. **Không** chặn phóng to
+  (`user-scalable=no`, `maximum-scale=1`): người cao tuổi hay phóng to để đọc.
+- Chữ trong mọi ô nhập và ô chọn **≥ 16px** (dưới 16px iPhone tự phóng to trang khi bấm vào ô). Chữ thường ≥ 18px.
+- Vùng bấm (nút, ô chọn, tiêu đề mục thu gọn) cao **≥ 48px**, cách nhau ≥ 8px để không bấm nhầm ô bên cạnh.
+- **Nút chính dính ở đáy màn hình** ("Gửi đề nghị", hoặc "Duyệt"/"Từ chối" ở trang admin): thanh cố định đáy, có
+  `padding-bottom: env(safe-area-inset-bottom)` cho iPhone có thanh vuốt. Thêm khoảng trống cuối trang bằng chiều
+  cao thanh để thanh không che ô cuối. Khi bàn phím đang mở (đang gõ vào ô chữ), ẩn thanh này đi để không che ô
+  đang nhập; dùng `visualViewport` để phát hiện, trình duyệt không hỗ trợ thì giữ nút ở cuối trang như bình thường.
+- Ô nhập dùng đúng loại để bàn phím điện thoại hiện phù hợp: email `type="email" inputmode="email"
+  autocomplete="email"`, điện thoại nhà thờ `type="tel" inputmode="tel"`, website `type="url" inputmode="url"`, họ
+  tên `autocomplete="name"`.
+- Giờ lễ dùng `<select>` gốc của trình duyệt: trên điện thoại nó mở danh sách chọn to của hệ điều hành, dễ bấm hơn
+  mọi ô tự vẽ.
+- Mở một mục thu gọn → cuộn mục đó lên đầu màn hình. Báo lỗi → cuộn tới ô lỗi đầu tiên, chừa chỗ cho thanh dính.
+- **Lưu nháp** vào `sessionStorage` mỗi khi đổi một ô, khôi phục khi tải lại trang (điện thoại hay tự tải lại tab
+  khi chuyển ứng dụng, ví dụ người dùng ra ngoài xem lịch rồi quay lại). Xoá nháp khi gửi thành công.
+- Không thư viện JS, không font tải thêm; trang phải nhẹ để mở nhanh trên mạng 3G/4G yếu.
+- Không dùng kéo/vuốt, không di chuột (hover) mới hiện chức năng, không cửa sổ bật lên nhỏ.
+
+**`static/request.html` + `static/js/request.js`** (form công khai, thiết kế cho người cao tuổi):
+
+Hình dung trên điện thoại:
+
+```
+┌─────────────────────────────────────┐
+│  Đề nghị cập nhật                   │
+│  Nhà thờ Tân Phú                    │
+│  Bạn chỉ cần sửa chỗ chưa đúng,     │
+│  rồi bấm "Gửi đề nghị" ở cuối trang.│
+├─────────────────────────────────────┤
+│  GIỜ THÁNH LỄ                       │
+│  Chúa Nhật                          │
+│    [  6 ▾ ] : [ 00 ▾ ]   [ Xoá ]    │
+│    [ 17 ▾ ] : [ 00 ▾ ]   [ Xoá ]    │
+│    [ + Thêm giờ lễ ]                │
+│  Thứ Hai                            │
+│    [  5 ▾ ] : [ 00 ▾ ]   [ Xoá ]    │
+│    [ + Thêm giờ lễ ]                │
+│  [ Chép giờ Thứ Hai sang            │
+│    Thứ Ba – Thứ Bảy ]               │
+│  ... (Thứ Ba → Thứ Bảy)             │
+├─────────────────────────────────────┤
+│  ▸ Giờ giải tội và chầu  (bấm mở)   │
+│  ▸ Điện thoại, website   (bấm mở)   │
+│  ▸ Lược sử nhà thờ       (bấm mở)   │
+├─────────────────────────────────────┤
+│  Ghi chú thêm (nếu có)              │
+│  ▸ Thông tin của bạn (nếu muốn)     │
+│      Họ tên, Bạn là…, Email         │
+╞═════════════════════════════════════╡
+│  [         GỬI ĐỀ NGHỊ          ]   │ ← thanh dính đáy màn hình
+└─────────────────────────────────────┘
+```
+
+- Đầu trang gọn: nút "‹ Quay lại" (về trang nhà thờ) + tên nhà thờ, không có thanh menu lớn chiếm chỗ.
+- Một hàng giờ lễ trên màn hình 320px: `[Giờ ▾] : [Phút ▾]  [Xoá]` phải vừa một dòng; nếu không vừa thì nút "Xoá"
+  xuống dòng dưới, không thu nhỏ chữ.
+
+- Đọc `?church=<slug>&muc=...`, gọi `GET /api/de-nghi/hien-tai?church=<slug>` để lấy tên và dữ liệu hiện tại, **điền sẵn mọi ô**.
+  Không có `church` hoặc slug sai → "Không tìm thấy nhà thờ này" + nút "Về bản đồ".
+- Đầu trang: "Đề nghị cập nhật – <Tên nhà thờ>", câu hướng dẫn: "Bạn chỉ cần sửa chỗ chưa đúng, rồi bấm "Gửi đề
+  nghị" ở cuối trang. Thông tin sẽ được kiểm duyệt trước khi hiển thị."
 - Mục mở sẵn theo `muc` (`gio-le` → Giờ Thánh lễ, `giai-toi` → Giờ giải tội & chầu, `luoc-su` → Lược sử & thông
-  tin); các mục khác thu gọn (`<details>`), vẫn sửa được.
-- **Lưới giờ lễ**: 7 hàng (Thứ Hai … Chúa Nhật), mỗi hàng là các ô giờ (`<input type="time">`) + nút "Thêm giờ",
-  nút xoá từng giờ. Nút **"Chép lịch Thứ Hai sang Thứ Ba – Thứ Bảy"**. Ô đã thay đổi so với dữ liệu hiện tại có
-  viền `--accent`.
-- Phần người gửi: Họ tên (không bắt buộc), Vai trò (select), Email (bắt buộc), Lời nhắn (không bắt buộc).
-- Gửi thành công → thay form bằng thông báo xác nhận email. Lỗi kiểm tra → hiện ngay dưới ô sai, focus vào ô đầu
-  tiên bị lỗi.
-- Dùng được bằng bàn phím, mọi ô có `<label>`, mobile 375px không tràn ngang.
+  tin); các mục khác thu gọn bằng `<details>`, tiêu đề có chữ "(bấm mở)", vẫn sửa được.
+- **Giờ lễ:** 7 nhóm xếp dọc, **Chúa Nhật đứng đầu** rồi Thứ Hai … Thứ Bảy (thứ tự quen thuộc khi xem giờ lễ; dữ
+  liệu gửi đi vẫn đánh số 0 = Thứ Hai … 6 = Chúa Nhật).
+  - Mỗi giờ lễ là **hai ô `<select>` to: Giờ (0–23) và Phút (00, 05, 10 … 55)**. Không dùng
+    `<input type="time">` (trên điện thoại là vòng xoay nhỏ, khó bấm). Nếu dữ liệu hiện tại có phút không chia
+    hết cho 5 thì thêm đúng giá trị đó vào danh sách phút của ô đó.
+  - Nút có chữ: **"Xoá"** cạnh mỗi giờ, **"+ Thêm giờ lễ"** cuối mỗi ngày (giờ mới mặc định trống, phải chọn giờ),
+    **"Chép giờ Thứ Hai sang Thứ Ba – Thứ Bảy"**.
+  - Sắp xếp giờ trong một ngày theo thứ tự tăng dần khi gửi. Trùng giờ → báo ngay dưới ngày đó.
+- **Ô đã sửa** so với dữ liệu hiện tại: viền `--accent` và dòng chữ nhỏ "đã thay đổi". Giờ bị xoá vẫn hiện mờ
+  với nút "Hoàn lại" cho tới khi gửi, để người dùng không lỡ tay mất dữ liệu.
+- **"Ghi chú thêm (nếu có)"**: ô chữ nhiều dòng, để báo điều form không có chỗ nhập (ví dụ "Tháng 12 có thêm lễ
+  đêm").
+- **"Thông tin của bạn (nếu muốn)"**: thu gọn, gồm Họ tên, "Bạn là" (select: Linh mục, Thư ký giáo xứ, Ban hành
+  giáo, Giáo dân, Khác), Email kèm câu "Để báo cho bạn khi thông tin được cập nhật". **Không ô nào bắt buộc.**
+- Nút **"Gửi đề nghị"** to, đầy chiều ngang, nằm trên thanh dính đáy màn hình (luôn thấy, không phải cuộn tìm).
+  Chưa sửa ô nào và không có ghi chú → báo "Bạn chưa thay đổi thông tin nào" ngay trên nút. Bấm rồi thì nút đổi
+  thành "Đang gửi…" và khoá lại để không gửi hai lần.
+- Gửi thành công → thay form bằng màn hình lớn: "Cảm ơn bạn! Chúng tôi sẽ kiểm tra và cập nhật trong vài ngày." +
+  nút "Về trang nhà thờ". Lỗi kiểm tra → hiện ngay dưới ô sai bằng chữ dễ hiểu, focus vào ô đầu tiên bị lỗi.
+  Lỗi mạng → "Chưa gửi được, bạn bấm Gửi lại nhé", **giữ nguyên mọi ô đã nhập**.
+- Cho người cao tuổi: mọi nút có chữ (không chỉ biểu tượng), tương phản đủ đọc ngoài trời (người dùng hay mở
+  điện thoại ngay ở sân nhà thờ). Kích thước chữ, vùng bấm: theo "Nguyên tắc chung" ở trên.
+- Mọi ô có `<label>`, dùng được bằng bàn phím trên máy tính.
 
 **`static/admin.html` + `static/js/admin.js`** (chỉ admin):
-- Chưa đăng nhập → ô mật khẩu.
-- Danh sách đề nghị theo tab: Chờ duyệt (n) | Đã duyệt | Từ chối.
-- Chi tiết: **bảng so sánh** Trường | Hiện tại | Đề nghị, ô khác nhau tô `--accent-faint`; giờ lễ so theo từng
-  ngày. Cảnh báo vàng nếu `stale`. Thông tin người gửi, lời nhắn, link mở trang nhà thờ.
-- Nút "Duyệt", "Sửa rồi duyệt" (mở form như trang công khai, điền `payload`), "Từ chối" (bắt nhập lý do).
-- Mục "Đã duyệt" có nút "Hoàn tác" cho mỗi nhà thờ.
+Admin cũng duyệt trên điện thoại, nên trang này theo cùng "Nguyên tắc chung".
+- Chưa đăng nhập → ô mật khẩu (`autocomplete="current-password"` để trình duyệt điện thoại tự điền).
+- Danh sách đề nghị theo tab: Chờ duyệt (n) | Đã duyệt | Từ chối. Trên điện thoại, mỗi đề nghị là một thẻ xếp dọc
+  (tên nhà thờ, mục, thời gian gửi), bấm cả thẻ để mở. Không dùng bảng nhiều cột.
+- Chi tiết: **so sánh** Trường | Hiện tại | Đề nghị, ô khác nhau tô `--accent-faint`; giờ lễ so theo từng ngày.
+  Trên điện thoại không dùng bảng 3 cột: mỗi trường là một thẻ, dòng trên "Hiện tại", dòng dưới "Đề nghị". Mặc
+  định chỉ hiện các trường **có thay đổi**, nút "Xem tất cả" để hiện phần còn lại. **"Ghi chú thêm" của người gửi hiện nổi bật ở đầu.** Cảnh báo vàng nếu `stale`. Thông tin người gửi (nếu
+  có), link mở trang nhà thờ.
+- Nút "Duyệt", "Sửa rồi duyệt" (mở form như trang công khai, điền `payload`), "Từ chối" (bắt nhập lý do), đặt trên
+  thanh dính đáy màn hình. "Duyệt" và "Từ chối" hỏi lại một lần ("Duyệt đề nghị này?") để tránh bấm nhầm trên màn
+  hình cảm ứng. Đề nghị chỉ có ghi chú thì chỉ hiện "Sửa rồi duyệt" và "Từ chối".
+- Mục "Đã duyệt": đề nghị là lần duyệt gần nhất của nhà thờ có nút "Hoàn tác" (hỏi lại một lần).
 
 **Trang chi tiết nhà thờ** (`static/js/church.js` của plan revamp):
 - API chi tiết trả thêm `updated_at` (từ `church_updates`, nếu có). Hiện dưới bảng giờ lễ: **"Cập nhật ngày
@@ -256,34 +352,46 @@ Dùng token và component của plan revamp (`style.css`, nút pill, `--r-md`…
   mailer thay bằng hàm ghi thư vào danh sách trong bộ nhớ.
 - `tests/test_admin_db.py`: tạo bảng; gộp `fields` qua nhiều lần duyệt; hoàn tác; `apply_update` thay đúng lịch
   `masses`, không đụng nhà thờ khác.
-- `tests/test_requests_api.py`: gửi hợp lệ → `cho_xac_nhan` + có thư; payload sai giờ/khoá lạ → 422; không đổi gì →
-  từ chối; bẫy bot; giới hạn tần suất → 429; token đúng → `cho_duyet`; token hết hạn / dùng lại / sai → trang lỗi;
-  đề nghị `cho_xac_nhan` không hiện trong hàng chờ admin.
+- `tests/test_requests_api.py`: gửi hợp lệ **không có email** → 201, `cho_duyet` ngay, không có thư; gửi có email
+  sai định dạng → 422; payload sai giờ/khoá lạ → 422; không đổi gì và không ghi chú → từ chối; chỉ có ghi chú →
+  nhận; bẫy bot; giới hạn tần suất theo IP và theo email → 429.
 - `tests/test_admin_api.py`: không cookie → 401; sai mật khẩu nhiều lần → khoá; thiếu CSRF → 403; duyệt → API
   nearby và API chi tiết trả **dữ liệu mới ngay** (kiểm tra `reload()` được gọi); chatbot trả giờ mới
-  (`/api/chat` hoặc hàm `src/db.py`); từ chối bắt lý do; cờ `stale`.
+  (`/api/chat` hoặc hàm `src/db.py`); duyệt có email → có thư, không email → không thư; duyệt `payload` rỗng →
+  422; từ chối bắt lý do; cờ `stale`.
 - `tests/test_build_db.py` (hoặc mở rộng test có sẵn): build lại sau khi duyệt → dữ liệu đã duyệt vẫn còn; không
   có `admin.db` → build vẫn chạy; `church_id` không còn → cảnh báo; file `admin_conflicts.csv` đúng.
 
 ### Bước 9. Kiểm tra bằng trình duyệt
 
-Preview "catholic-near-me", không cấu hình SMTP (link xác nhận lấy từ log server):
-- Trang chi tiết → "Đề nghị cập nhật" → form điền sẵn đúng → sửa giờ Chúa Nhật → gửi → mở link từ log → vào
-  `/quan-tri` → đăng nhập → thấy bảng so sánh → Duyệt → trang chi tiết và popup bản đồ hiện giờ mới, có dòng
+Preview "catholic-near-me", không cấu hình SMTP (nội dung thư lấy từ log server). **Làm toàn bộ luồng dưới đây ở
+chế độ điện thoại trước** (`resize_window` preset `mobile`, 375×812), sau đó mới xem lại trên máy tính:
+- Trang chi tiết → "Đề nghị cập nhật" → form điền sẵn đúng → đổi một giờ Chúa Nhật bằng ô chọn Giờ/Phút, thêm một
+  giờ, xoá một giờ → gửi không nhập email → thấy màn hình "Cảm ơn bạn!" → vào `/quan-tri` → đăng nhập → đề nghị
+  có ngay trong "Chờ duyệt" → thấy bảng so sánh → Duyệt → trang chi tiết và popup bản đồ hiện giờ mới, có dòng
   "Cập nhật ngày …" → hỏi chatbot giờ lễ nhà thờ đó → trả lời giờ mới.
+- Gửi một đề nghị chỉ có ghi chú → admin "Sửa rồi duyệt" được.
 - Tắt server, chạy `build_db.py`, bật lại → giờ đã duyệt vẫn còn.
 - Hoàn tác → giờ cũ trở lại.
-- Mobile 375×812, bàn phím, console không lỗi. Chụp màn hình form, trang admin, trang chi tiết sau khi duyệt.
+- Kiểm tra thêm ở **360×740** và **320×640**: không tràn ngang (`document.documentElement.scrollWidth` ≤ chiều
+  rộng màn hình), hàng giờ lễ không vỡ, thanh nút dính đáy không che ô cuối cùng. Xoay ngang (812×375) vẫn dùng được.
+- Kiểm tra bằng `javascript_tool`: chữ trong ô nhập/ô chọn ≥ 16px, nút và ô chọn cao ≥ 48px.
+- Điền dở form → tải lại trang → các ô đã sửa vẫn còn (nháp `sessionStorage`). Gửi xong → tải lại → form về
+  dữ liệu gốc.
+- Trang admin trên điện thoại: danh sách là thẻ, phần so sánh đọc được không cần cuộn ngang, "Duyệt" hỏi lại.
+- Sau cùng xem trên máy tính (preset `desktop`): nội dung căn giữa, không vỡ bố cục. Bàn phím, console không lỗi.
+- Chụp màn hình **ở kích thước điện thoại**: form, trang admin (danh sách và chi tiết), trang chi tiết sau khi
+  duyệt; thêm một ảnh form trên máy tính.
 
 ## Thư viện và biến môi trường
 
 - Thêm vào `requirements.txt`: `itsdangerous` (ký cookie admin). Pydantic có sẵn trong FastAPI. Email, SQLite,
   `secrets`, `hmac`, `hashlib` dùng thư viện chuẩn.
 - Biến môi trường mới (ghi vào README, **không đưa giá trị vào code hay git**): `ADMIN_PASSWORD`,
-  `ADMIN_SECRET_KEY`, `ADMIN_DB` (tuỳ chọn), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`,
-  `SITE_URL`.
-- `.gitignore` đã có `data/*.db` nên `data/admin.db` (chứa email người gửi) không bị commit. Kiểm tra lại, đừng
-  đặt file này ở chỗ khác.
+  `ADMIN_SECRET_KEY`, `ADMIN_DB` (tuỳ chọn), và nếu muốn gửi thư báo kết quả: `SMTP_HOST`, `SMTP_PORT`,
+  `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `SITE_URL`.
+- `.gitignore` đã có `data/*.db` nên `data/admin.db` (có thể chứa email người gửi) không bị commit. Kiểm tra lại,
+  đừng đặt file này ở chỗ khác.
 
 ## Sao lưu
 
@@ -301,15 +409,40 @@ Làm trên nhánh mới (không làm trên `main`), không push khi chưa đư�
 
 ## Ngoài phạm vi lần này
 
+- Xác nhận email người gửi (đã bỏ ngày 2026-12-04). Chỉ cân nhắc lại nếu bị spam nhiều mà bẫy bot + giới hạn tần
+  suất không đủ; khi đó ưu tiên Cloudflare Turnstile (người dùng không phải làm gì) trước.
+- Nút một chạm "✓ Giờ lễ này đúng" dưới bảng giờ lễ.
 - Xác minh mạnh hơn: gửi mã tới email/điện thoại chính thức của giáo xứ, mã giáo xứ cấp cho người phụ trách, nhãn
   "Đã xác minh giáo xứ". Thiết kế bảng đã để chỗ: sau này thêm cột `verify_level` vào `requests`.
 - Nhiều admin, admin theo giáo phận.
-- Người gửi tải ảnh lên.
+- Người gửi tải ảnh lên (ví dụ ảnh bảng giờ lễ).
 - Lịch theo mùa (áp dụng từ ngày … đến ngày …) và bảng giờ giải tội/chầu có cấu trúc.
-- Captcha (chỉ thêm Cloudflare Turnstile nếu bẫy bot + giới hạn tần suất không đủ).
 
 ## Những điểm người thực hiện cần hỏi lại người dùng nếu gặp
 
 - Plan revamp UI Bước 1 chưa làm (thiếu slug, cột mới, API chi tiết).
-- Web sẽ chạy ở đâu (máy nhà hay máy chủ) và dùng dịch vụ SMTP nào; có `SITE_URL` công khai chưa.
+- Web sẽ chạy ở đâu (máy nhà hay máy chủ) và có muốn gửi thư báo kết quả không (dùng dịch vụ SMTP nào, có
+  `SITE_URL` công khai chưa).
 - Chatbot không trả giờ mới sau khi duyệt dù đã gọi `reload()` (có thể còn cache ở chỗ khác).
+
+## Điều chỉnh khi thực hiện (2026-12-04)
+
+- Điều kiện đầu vào đã đủ (slug, cột mới, API chi tiết có sẵn trên `main`), không phải dừng.
+- Form lấy dữ liệu từ API riêng `GET /api/de-nghi/hien-tai` thay vì API chi tiết, để có giờ lễ đủ 7 ngày đúng dạng
+  server so sánh. API chi tiết chỉ thêm `confession`, `adoration`, `updated_at`.
+- Hoàn tác theo từng đề nghị (lần duyệt gần nhất của nhà thờ), khôi phục ngay cả `churches.db`; thêm trạng thái
+  `hoan_tac` và tab "Đã hoàn tác" ở trang admin. Bỏ thông báo "dữ liệu gốc trở lại sau lần build".
+- Form có 3 mục thu gọn: Giờ Thánh lễ (kèm ghi chú giờ lễ), Giờ giải tội và chầu, Lược sử và liên lạc (bổn mạng,
+  năm thành lập, điện thoại, email, website, lược sử). Hình vẽ ở Bước 7 tách "Điện thoại, website" riêng, khi làm gộp
+  lại cho khớp ba giá trị `muc`.
+- Ở hàng giờ lễ không ghi chữ "đã thay đổi" (làm hàng rớt dòng trên 375px); hàng đổi có viền và nền màu nhấn,
+  dòng tên ngày có chữ "đã thay đổi". Giờ bị xoá hiện mờ, gạch ngang, nút "Hoàn lại".
+- Ô Giờ của giờ lễ mới có `required`: bấm Gửi khi chưa chọn giờ thì báo dưới ngày đó và đưa con trỏ vào đúng ô.
+- Phím Enter/"Đi" trên bàn phím điện thoại không gửi form (chỉ đóng bàn phím), tránh gửi khi chưa xong.
+- Màn hình thấp (xoay ngang, cao ≤ 500px): thanh trên cùng cuộn theo trang, thanh nút đáy mỏng lại.
+- Trang admin: thanh nút đáy xuống hai hàng ở màn hình < 360px ("Duyệt" một hàng, hai nút còn lại hàng dưới);
+  khoảng trống cuối trang tính theo chiều cao thật của thanh. "Sửa rồi duyệt" mở sẵn mục người gửi đã chọn.
+- Khoá đăng nhập sai 5 lần/15 phút giữ trong bộ nhớ server (khởi động lại server thì xoá).
+- Đã kiểm tra trên trình duyệt: luồng đầy đủ ở 375×812; 360×740 và 320×640 không tràn ngang, chữ ô nhập ≥ 16px,
+  vùng bấm ≥ 48px, thanh đáy không che ô cuối; xoay ngang 812×375; nháp `sessionStorage` khôi phục sau khi tải lại
+  và bị xoá sau khi gửi; build lại giữ dữ liệu đã duyệt; chatbot trả giờ mới; máy tính 1280×800 căn giữa.

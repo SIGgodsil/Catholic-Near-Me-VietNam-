@@ -3,13 +3,15 @@
 Chạy từ thư mục gốc dự án: python scripts\\build_db.py [đường_dẫn_csv]
 """
 import csv
+import json
 import sqlite3
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.config import DB_PATH, SOURCE_CSV
+from src.admin_db import apply_update, approved_updates, current_values
+from src.config import ADMIN_DB, DB_PATH, SOURCE_CSV, UPDATES_CSV
 from src.slug import assign_slugs
 from src.normalize import DAY_EN, norm, norm_district, norm_name, norm_ward, parse_address, time_to_minutes
 
@@ -39,7 +41,9 @@ CREATE TABLE churches (
     founded TEXT,                  -- năm thành lập
     deanery TEXT,                  -- giáo hạt
     mass_note TEXT,
-    history TEXT                   -- bài lược sử; để NULL, sau này điền qua đề nghị cập nhật đã duyệt
+    history TEXT,                  -- bài lược sử; để NULL, điền qua đề nghị cập nhật đã duyệt
+    confession TEXT,               -- giờ giải tội, chữ tự do, chỉ có qua đề nghị cập nhật
+    adoration TEXT                 -- giờ chầu Thánh Thể, như trên
 );
 CREATE TABLE masses (
     church_id INTEGER NOT NULL REFERENCES churches(id),
@@ -70,6 +74,8 @@ EXTRA_TEXT = {"patron": "patron", "founded": "founded", "deanery": "deanery_name
 PROCESSED = Path(__file__).resolve().parent.parent / "data" / "processed"
 SLUG_OVERRIDES_CSV = PROCESSED / "church_slugs_overrides.csv"
 PHOTOS_CSV = PROCESSED / "church_photos.csv"
+CONFLICTS_CSV = PROCESSED.parent / "interim" / "admin_conflicts.csv"
+CONFLICT_COLS = ["church_id", "truong", "gia_tri_cao", "gia_tri_da_duyet", "ngay_duyet"]
 REQUIRED = ["church_id", "display_name", "tgpsg_parish_name", "tgpsg_parish_address", "day_of_week", "mass_time"]
 
 
@@ -120,8 +126,55 @@ def _load_photos(con: sqlite3.Connection, ids: dict[str, int], photos_path: Path
     return dropped
 
 
+def _load_updates(admin_db: Path, updates_csv: Path | None) -> list[dict]:
+    """Cập nhật đã duyệt: từ admin.db, không có thì từ bản sao lưu CSV (máy mới)."""
+    updates = approved_updates(admin_db)
+    if updates is not None:
+        return updates
+    return [{"church_id": r["church_id"], "fields": json.loads(r["fields"]), "updated_at": r["updated_at"]}
+            for r in _read_csv(updates_csv)] if updates_csv else []
+
+
+def _diffs(scraped: dict, approved: dict) -> list[tuple[str, str, str]]:
+    """(trường, giá trị cào, giá trị đã duyệt) cho chỗ khác nhau; giờ lễ so theo từng ngày (masses.6 = Chúa Nhật)."""
+    out = [(k, scraped[k], v) for k, v in approved.items() if k != "masses" and scraped[k] != v]
+    for day, times in approved.get("masses", {}).items():
+        if scraped["masses"][day] != times:
+            out.append((f"masses.{day}", ", ".join(scraped["masses"][day]), ", ".join(times)))
+    return out
+
+
+def _apply_approved(con: sqlite3.Connection, updates: list[dict], conflicts_path: Path | None) -> tuple[int, int, int]:
+    """Áp dữ liệu đã duyệt lên dữ liệu vừa cào. Bản đã duyệt luôn thắng; chỗ khác nhau ghi ra conflicts_path
+    để admin biết giáo xứ có thể đã đổi giờ. Trả về (số áp, số không còn nhà thờ, số nhà thờ lệch)."""
+    conflicts, missing = [], 0
+    for u in updates:
+        scraped = current_values(con, u["church_id"])
+        if scraped is None:
+            missing += 1
+            print(f"Cảnh báo: cập nhật đã duyệt cho {u['church_id']} không còn nhà thờ trong dữ liệu, bỏ qua.")
+            continue
+        conflicts += [{"church_id": u["church_id"], "truong": k, "gia_tri_cao": old, "gia_tri_da_duyet": new,
+                       "ngay_duyet": u["updated_at"]} for k, old, new in _diffs(scraped, u["fields"])]
+        apply_update(con, u["church_id"], u["fields"])
+    if conflicts_path:
+        _write_conflicts(conflicts_path, conflicts)
+    return len(updates) - missing, missing, len({c["church_id"] for c in conflicts})
+
+
+def _write_conflicts(path: Path, conflicts: list[dict]) -> None:
+    path.unlink(missing_ok=True)
+    if conflicts:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, CONFLICT_COLS)
+            w.writeheader()
+            w.writerows(conflicts)
+
+
 def build(csv_path: Path, db_path: Path, overrides_path: Path = SLUG_OVERRIDES_CSV,
-          photos_path: Path = PHOTOS_CSV) -> None:
+          photos_path: Path = PHOTOS_CSV, admin_db: Path = ADMIN_DB, updates_csv: Path | None = None,
+          conflicts_path: Path | None = None) -> None:
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     missing = [c for c in REQUIRED if c not in (rows[0] if rows else {})]
@@ -174,6 +227,8 @@ def build(csv_path: Path, db_path: Path, overrides_path: Path = SLUG_OVERRIDES_C
         )
 
     photos_dropped = _load_photos(con, ids, photos_path)
+    # Cuối cùng, ngay trước khi thay file: dữ liệu đã duyệt đè lên dữ liệu cào.
+    n_up, up_missing, up_conflicts = _apply_approved(con, _load_updates(admin_db, updates_csv), conflicts_path)
     con.commit()
     n_ph = con.execute("SELECT COUNT(*) FROM church_photos").fetchone()[0]
     n_ch = con.execute("SELECT COUNT(*) FROM churches").fetchone()[0]
@@ -184,8 +239,11 @@ def build(csv_path: Path, db_path: Path, overrides_path: Path = SLUG_OVERRIDES_C
     print(f"Đã tạo {db_path}: {n_ch} nhà thờ, {n_ms} giờ lễ, bỏ qua {skipped} dòng lỗi, "
           f"{no_district} nhà thờ không tách được quận từ địa chỉ, "
           f"{n_ph} ảnh (bỏ {photos_dropped} ảnh không khớp nhà thờ).")
+    print(f"Áp {n_up} cập nhật đã duyệt, {up_missing} nhà thờ không còn trong dữ liệu, "
+          f"{up_conflicts} nhà thờ lệch với dữ liệu cào" + (f" (xem {conflicts_path})." if up_conflicts else "."))
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    build(Path(sys.argv[1]) if len(sys.argv) > 1 else SOURCE_CSV, DB_PATH)
+    build(Path(sys.argv[1]) if len(sys.argv) > 1 else SOURCE_CSV, DB_PATH,
+          updates_csv=UPDATES_CSV, conflicts_path=CONFLICTS_CSV)
