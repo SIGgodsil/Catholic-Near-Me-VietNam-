@@ -1,8 +1,12 @@
 """Tìm kiếm có cấu trúc trên SQLite. Mọi giá trị từ LLM chỉ đi vào tham số, không bao giờ vào câu SQL."""
+import os
 import re
+import shutil
 import sqlite3
+import tempfile
 from dataclasses import dataclass, field
 from functools import lru_cache
+from pathlib import Path
 
 from rapidfuzz import fuzz
 
@@ -65,10 +69,24 @@ class SearchResult:
     name_missing: bool = False   # chỉ khi lý do không tìm thấy là tên nhà thờ thì mới gợi ý tên gần giống
 
 
-def connect() -> sqlite3.Connection:
+def live_path() -> Path:
+    """Bản churches.db server dùng và áp sự kiện duyệt vào (live_updates.py). Thư mục chỉ đọc (Vercel) thì dùng
+    bản chép trong thư mục tạm; tên bản chép theo kích thước và giờ sửa nên deploy mới có bản mới."""
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Chưa có {DB_PATH}. Chạy scripts/build_db.py trước.")
-    con = sqlite3.connect(DB_PATH, check_same_thread=False)
+    if os.access(DB_PATH.parent, os.W_OK):
+        return DB_PATH
+    stat = DB_PATH.stat()
+    copy = Path(tempfile.gettempdir()) / f"cnm_live_{stat.st_size}_{int(stat.st_mtime)}.db"
+    if not copy.exists():
+        partial = copy.with_suffix(f".{os.getpid()}.tmp")
+        shutil.copyfile(DB_PATH, partial)
+        partial.replace(copy)
+    return copy
+
+
+def connect() -> sqlite3.Connection:
+    con = sqlite3.connect(live_path(), check_same_thread=False)
     con.row_factory = sqlite3.Row
     return con
 

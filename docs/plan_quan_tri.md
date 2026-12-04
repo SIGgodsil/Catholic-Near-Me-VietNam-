@@ -442,7 +442,18 @@ Làm trên nhánh mới (không làm trên `main`), không push khi chưa đư�
 - Màn hình thấp (xoay ngang, cao ≤ 500px): thanh trên cùng cuộn theo trang, thanh nút đáy mỏng lại.
 - Trang admin: thanh nút đáy xuống hai hàng ở màn hình < 360px ("Duyệt" một hàng, hai nút còn lại hàng dưới);
   khoảng trống cuối trang tính theo chiều cao thật của thanh. "Sửa rồi duyệt" mở sẵn mục người gửi đã chọn.
-- Khoá đăng nhập sai 5 lần/15 phút giữ trong bộ nhớ server (khởi động lại server thì xoá).
+- Khoá đăng nhập sai 5 lần/15 phút lưu trong nơi lưu đề nghị (bảng `login_failures`), để có hiệu lực trên mọi
+  server Vercel.
+- Deploy Vercel: ổ đĩa chỉ đọc, nhiều server chạy cùng lúc, nên `admin.db` không dùng được. Nơi lưu tách ra
+  `src/admin_store.py`: file SQLite trên máy, Turso (SQLite online qua HTTP) khi có `TURSO_DATABASE_URL` và
+  `TURSO_AUTH_TOKEN`. Cân nhắc dùng SQL Server Express có sẵn trên máy, nhưng Vercel không kết nối được vào máy cá
+  nhân nếu không mở cổng ra internet, nên chọn Turso.
+- Duyệt không ghi thẳng vào `churches.db` nữa: mỗi lần duyệt/hoàn tác ghi một sự kiện vào `audit_log` (kèm đủ dữ liệu
+  để áp), `src/live_updates.py` áp các sự kiện sau `meta.last_event_id` vào bản `churches.db` của server (bản chép
+  trong thư mục tạm nếu thư mục gốc chỉ đọc). Ngày "Cập nhật ngày…" lấy từ cột mới `churches.updated_at`.
+  `build_db.py` ghi mốc sự kiện cuối khi áp dữ liệu đã duyệt; không đọc được Turso thì để mốc 0 và server tự áp lại.
+- IP để chống gửi dồn lấy từ header `x-real-ip` khi chạy trên Vercel; cookie admin có cờ Secure khi
+  `x-forwarded-proto` là https.
 - Đã kiểm tra trên trình duyệt: luồng đầy đủ ở 375×812; 360×740 và 320×640 không tràn ngang, chữ ô nhập ≥ 16px,
   vùng bấm ≥ 48px, thanh đáy không che ô cuối; xoay ngang 812×375; nháp `sessionStorage` khôi phục sau khi tải lại
   và bị xoá sau khi gửi; build lại giữ dữ liệu đã duyệt; chatbot trả giờ mới; máy tính 1280×800 căn giữa.

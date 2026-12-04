@@ -91,7 +91,8 @@ Tài liệu tự sinh xem tại http://localhost:8000/docs.
 | `NOMINATIM_CONTACT` | trống | Email liên hệ gắn vào User-Agent (Nominatim khuyến khích) |
 | `NOMINATIM_VIEWBOX` | vùng TP.HCM | Vùng ưu tiên khi tìm địa chỉ |
 | `ADMIN_PASSWORD`, `ADMIN_SECRET_KEY` | trống | Bật trang `/quan-tri`. Thiếu một trong hai thì trang trả 503. `ADMIN_SECRET_KEY` là chuỗi ngẫu nhiên dài, dùng để ký cookie đăng nhập |
-| `ADMIN_DB` | `data/admin.db` | Nơi lưu đề nghị và dữ liệu đã duyệt |
+| `ADMIN_DB` | `data/admin.db` | Nơi lưu đề nghị và dữ liệu đã duyệt khi chạy trên máy |
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | trống | Có cả hai thì lưu đề nghị ở Turso thay cho `ADMIN_DB`. Bắt buộc khi deploy lên Vercel (xem dưới) |
 | `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `SITE_URL` | trống | Gửi thư báo kết quả duyệt cho người gửi có để lại email (ví dụ Gmail App Password hoặc Brevo). Thiếu `SMTP_HOST` thì nội dung thư chỉ ghi ra log server |
 
 Không đưa giá trị các biến này vào code hay Git.
@@ -102,13 +103,29 @@ Không đưa giá trị các biến này vào code hay Git.
   Người gửi chỉ sửa chỗ sai rồi bấm Gửi: không tài khoản, không xác nhận email, không ô nào bắt buộc.
 - Admin mở `/quan-tri` (đăng nhập bằng `ADMIN_PASSWORD`, dùng được trên điện thoại) để Duyệt, Sửa rồi duyệt, Từ chối
   hoặc Hoàn tác. Duyệt xong, trang nhà thờ, bản đồ và chatbot dùng dữ liệu mới ngay.
-- `data/admin.db` là nguồn gốc của dữ liệu đã duyệt (Git bỏ qua file này vì có email người gửi). Mỗi lần chạy
+- Nơi lưu đề nghị là nguồn gốc của dữ liệu đã duyệt: `data/admin.db` khi chạy trên máy (Git bỏ qua file này vì
+  có email người gửi), Turso khi có biến `TURSO_*`. Mỗi lần chạy
   `build_db.py`, dữ liệu đã duyệt được áp lại lên dữ liệu cào; chỗ nào khác dữ liệu cào được ghi vào
   `data/interim/admin_conflicts.csv` để biết giáo xứ có thể đã đổi giờ.
 - **Tắt server trước khi chạy `build_db.py`** (Windows không thay được file DB đang mở).
 - Sao lưu: `.venv\Scripts\python.exe scripts\export_updates.py` xuất dữ liệu đã duyệt (không có thông tin người
   gửi) ra `data/processed/church_updates.csv` để commit; `build_db.py` dùng file này khi máy chưa có `admin.db`.
   Muốn giữ cả lịch sử đề nghị thì chép `data/admin.db` định kỳ.
+
+### Chạy trên Vercel: lưu đề nghị ở Turso
+
+Ổ đĩa trên Vercel chỉ đọc và mất sau mỗi lần deploy, nên đề nghị phải lưu ở cơ sở dữ liệu online. Dự án dùng
+[Turso](https://turso.tech) (SQLite online, gói miễn phí đủ dùng), gọi qua HTTP nên không cần cài thêm thư viện.
+
+1. Tạo tài khoản Turso, tạo một database (chọn vùng gần Việt Nam, ví dụ Singapore hoặc Tokyo).
+2. Lấy URL database (dạng `libsql://ten-db-ten-ban.turso.io`) và tạo một token (Create Token, quyền đọc ghi).
+3. Trên Vercel, Settings → Environment Variables, thêm `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_PASSWORD`,
+   `ADMIN_SECRET_KEY` (chuỗi ngẫu nhiên dài) rồi Redeploy. Bảng trong Turso tự tạo ở lần dùng đầu.
+
+Cách hoạt động: lúc build, `build_db.py` đọc dữ liệu đã duyệt từ Turso và ghi vào `churches.db` mốc sự kiện cuối
+(`meta.last_event_id`). Mỗi lần duyệt/hoàn tác là một sự kiện trong Turso; mỗi server Vercel giữ một bản
+`churches.db` trong thư mục tạm và tự áp sự kiện mới (server vừa duyệt áp ngay, server khác trong vòng 30 giây).
+Turso tạm lỗi thì bản đồ và chatbot vẫn chạy, chỉ form và trang quản trị báo thử lại sau.
 
 ## Cập nhật dataset
 
@@ -203,7 +220,9 @@ chatbot/
     llm.py             gọi Gemini API (REST qua httpx)
     geo.py             Haversine, lọc bán kính
     nearby.py          dữ liệu nhà thờ cho bản đồ
-    admin_db.py        đề nghị cập nhật, dữ liệu đã duyệt (data/admin.db)
+    admin_db.py        đề nghị cập nhật, dữ liệu đã duyệt
+    admin_store.py     nơi lưu đề nghị: data/admin.db hoặc Turso
+    live_updates.py    áp lần duyệt mới vào churches.db của từng server
     mailer.py          thư báo kết quả duyệt
     schedule.py        lễ sắp diễn ra (Asia/Ho_Chi_Minh)
   tests/               pytest + eval.py (gọi Gemini thật, tốn hạn mức)

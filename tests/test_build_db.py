@@ -1,7 +1,7 @@
 import csv
 import sqlite3
 
-from scripts.build_db import build
+from scripts.build_db import build, load_updates
 from src.config import SOURCE_CSV
 
 PHOTO_COLS = ["church_id", "position", "url", "source", "credit", "page_url", "width", "height", "checked_at"]
@@ -75,23 +75,23 @@ def test_front_photo_cover_or_daytime_facade(tmp_path, monkeypatch):
 
 
 def test_rebuild_keeps_approved_updates_and_reports_conflicts(tmp_path):
-    from contextlib import closing
-
-    from src import admin_db
+    from src.admin_store import SqliteStore
 
     cid = _first_church_id()
-    admin = tmp_path / "admin.db"
-    with closing(admin_db.connect(admin)) as con:
-        con.execute("INSERT INTO church_updates VALUES (?, ?, 1, '2026-12-04T10:00:00+07:00')",
-                    (cid, '{"confession": "Thứ Bảy 16:00", "phone": "0909000000"}'))
-        con.execute("INSERT INTO church_updates VALUES ('khong-con', '{\"phone\": \"1\"}', 2, 'x')")
-        con.commit()
+    store = SqliteStore(tmp_path / "admin.db")
+    store.batch([
+        ("INSERT INTO church_updates VALUES (?, ?, 1, '2026-12-04T10:00:00+07:00')",
+         (cid, '{"confession": "Thứ Bảy 16:00", "phone": "0909000000"}')),
+        ("INSERT INTO church_updates VALUES ('khong-con', '{\"phone\": \"1\"}', 2, 'x')", ()),
+        ("INSERT INTO audit_log (id, at, action) VALUES (7, 'x', 'duyet')", ()),
+    ])
     db, conflicts = tmp_path / "t.db", tmp_path / "conflicts.csv"
     build(SOURCE_CSV, db, overrides_path=tmp_path / "none.csv", photos_path=tmp_path / "none.csv",
-          admin_db=admin, conflicts_path=conflicts)
+          updates=load_updates(store, None), conflicts_path=conflicts)
     con = sqlite3.connect(db)
-    assert con.execute("SELECT confession, phone FROM churches WHERE church_id = ?", (cid,)).fetchone() == (
-        "Thứ Bảy 16:00", "0909000000")
+    assert con.execute("SELECT confession, phone, updated_at FROM churches WHERE church_id = ?", (cid,)).fetchone() == (
+        "Thứ Bảy 16:00", "0909000000", "2026-12-04T10:00:00+07:00")
+    assert con.execute("SELECT value FROM meta WHERE key = 'last_event_id'").fetchone() == ("7",)
     with open(conflicts, encoding="utf-8-sig") as f:
         assert {r["truong"] for r in csv.DictReader(f)} == {"confession", "phone"}  # cả hai khác dữ liệu cào
 
@@ -105,7 +105,6 @@ def test_build_falls_back_to_backup_csv(tmp_path):
         w.writerow({"church_id": cid, "fields": '{"adoration": "Thứ Năm 19:00"}', "updated_at": "x"})
     db = tmp_path / "t.db"
     build(SOURCE_CSV, db, overrides_path=tmp_path / "none.csv", photos_path=tmp_path / "none.csv",
-          admin_db=tmp_path / "khong-co.db", updates_csv=backup)
-    assert not (tmp_path / "khong-co.db").exists()
+          updates=load_updates(None, backup))
     con = sqlite3.connect(db)
     assert con.execute("SELECT adoration FROM churches WHERE church_id = ?", (cid,)).fetchone() == ("Thứ Năm 19:00",)

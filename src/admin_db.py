@@ -1,54 +1,22 @@
 """Đề nghị cập nhật thông tin nhà thờ.
 
-data/admin.db là nguồn gốc của dữ liệu đã duyệt (churches.db bị tạo lại mỗi lần build). Mọi bảng khoá bằng
-church_id (chuỗi ổn định trong CSV), không dùng churches.id vì số này đổi sau mỗi lần build.
-apply_update dùng chung cho server (khi duyệt) và scripts/build_db.py (áp lại sau khi build).
+Nơi lưu (admin_store: data/admin.db trên máy, Turso trên Vercel) là nguồn gốc của dữ liệu đã duyệt; churches.db
+bị tạo lại mỗi lần build. Mọi bảng khoá bằng church_id (chuỗi ổn định trong CSV), không dùng churches.id vì số
+này đổi sau mỗi lần build.
+
+Mỗi lần duyệt/hoàn tác ghi một "sự kiện" vào audit_log, đủ chi tiết để mọi server tự áp vào bản churches.db của
+mình (live_updates.py). apply_update dùng chung cho sự kiện và scripts/build_db.py.
 """
 import json
 import sqlite3
-from contextlib import closing
-from pathlib import Path
 
-from .config import ADMIN_DB
+from .admin_store import Statement, get_store
 from .normalize import time_to_minutes
 from .schedule import now_vn
 
 TEXT_FIELDS = ("mass_note", "confession", "adoration", "phone", "email", "website", "patron", "founded", "history")
 DAYS = [str(d) for d in range(7)]  # 0 = Thứ Hai ... 6 = Chúa Nhật, như bảng masses
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS requests (
-    id INTEGER PRIMARY KEY,
-    church_id TEXT NOT NULL,
-    section TEXT NOT NULL,            -- 'gio-le' | 'giai-toi' | 'luoc-su'
-    payload TEXT NOT NULL,            -- JSON: chỉ các trường người gửi đã đổi
-    snapshot TEXT NOT NULL,           -- JSON: giá trị hiện tại lúc gửi
-    sender_name TEXT,
-    sender_role TEXT,
-    sender_email TEXT,
-    note TEXT,
-    status TEXT NOT NULL,             -- cho_duyet | da_duyet | tu_choi | hoan_tac
-    reject_reason TEXT,
-    ip_hash TEXT,
-    created_at TEXT NOT NULL,
-    decided_at TEXT
-);
-CREATE INDEX IF NOT EXISTS idx_requests_status ON requests(status, created_at);
-CREATE TABLE IF NOT EXISTS church_updates (
-    church_id TEXT PRIMARY KEY,
-    fields TEXT NOT NULL,             -- JSON: các trường đã duyệt, gộp dần qua nhiều đề nghị
-    request_id INTEGER NOT NULL REFERENCES requests(id),
-    updated_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS audit_log (
-    id INTEGER PRIMARY KEY,
-    at TEXT NOT NULL,
-    action TEXT NOT NULL,             -- 'gui' | 'duyet' | 'tu_choi' | 'hoan_tac' | 'dang_nhap_admin'
-    request_id INTEGER,
-    church_id TEXT,
-    detail TEXT
-);
-"""
+EVENT_ACTIONS = ("duyet", "hoan_tac")
 
 
 class NotFound(LookupError):
@@ -63,15 +31,12 @@ def now_iso() -> str:
     return now_vn().isoformat(timespec="seconds")
 
 
-def connect(path: Path | None = None) -> sqlite3.Connection:
-    con = sqlite3.connect(path or ADMIN_DB, check_same_thread=False)
-    con.row_factory = sqlite3.Row
-    con.executescript(SCHEMA)
-    return con
-
-
 def format_time(minutes: int) -> str:
     return f"{minutes // 60}:{minutes % 60:02d}"
+
+
+def _json(value) -> str:
+    return json.dumps(value, ensure_ascii=False)
 
 
 # ---------- churches.db ----------
@@ -95,14 +60,15 @@ def current_values(con: sqlite3.Connection, church_id: str) -> dict | None:
     return values
 
 
-def apply_update(con: sqlite3.Connection, church_id: str, fields: dict) -> bool:
-    """Ghi các trường đã duyệt vào churches.db (chưa commit). False nếu nhà thờ không còn trong dữ liệu."""
+def apply_update(con: sqlite3.Connection, church_id: str, fields: dict, updated_at: str | None) -> bool:
+    """Ghi các trường đã duyệt vào churches.db (chưa commit). False nếu nhà thờ không còn trong dữ liệu.
+    updated_at: ngày duyệt hiện dưới bảng giờ lễ, None khi không còn lần duyệt nào."""
     pk = _church_pk(con, church_id)
     if pk is None:
         return False
     texts = {k: fields[k] or None for k in TEXT_FIELDS if k in fields}
-    if texts:
-        con.execute(f"UPDATE churches SET {', '.join(f'{k} = ?' for k in texts)} WHERE id = ?", (*texts.values(), pk))
+    texts["updated_at"] = updated_at
+    con.execute(f"UPDATE churches SET {', '.join(f'{k} = ?' for k in texts)} WHERE id = ?", (*texts.values(), pk))
     if "masses" in fields:
         con.execute("DELETE FROM masses WHERE church_id = ?", (pk,))
         con.executemany("INSERT INTO masses (church_id, dow, time, minutes) VALUES (?, ?, ?, ?)",
@@ -110,179 +76,185 @@ def apply_update(con: sqlite3.Connection, church_id: str, fields: dict) -> bool:
     return True
 
 
-# ---------- admin.db ----------
-
-def _audit(con: sqlite3.Connection, action: str, request_id: int | None = None, church_id: str | None = None,
-           detail: dict | None = None) -> None:
-    con.execute("INSERT INTO audit_log (at, action, request_id, church_id, detail) VALUES (?, ?, ?, ?, ?)",
-                (now_iso(), action, request_id, church_id, json.dumps(detail, ensure_ascii=False) if detail else None))
-
-
-def log_admin_login(con: sqlite3.Connection) -> None:
-    _audit(con, "dang_nhap_admin")
-    con.commit()
+def apply_event(con: sqlite3.Connection, event: dict) -> None:
+    """Áp một sự kiện duyệt/hoàn tác (dòng audit_log) vào churches.db (chưa commit)."""
+    detail = event["detail"]
+    if event["action"] == "duyet":
+        apply_update(con, event["church_id"], detail["payload"], detail["updated_at"])
+    else:
+        apply_update(con, event["church_id"], detail["restore"], detail["restore_updated_at"])
 
 
-def add_request(con: sqlite3.Connection, req: dict) -> int:
+# ---------- Nơi lưu đề nghị ----------
+
+def _audit(action: str, request_id: int | str | None = None, church_id: str | None = None,
+           detail: dict | None = None) -> Statement:
+    """request_id = "last": đề nghị vừa thêm trong cùng batch."""
+    rid_sql = "last_insert_rowid()" if request_id == "last" else "?"
+    params = (now_iso(), action) + (() if request_id == "last" else (request_id,))
+    return (f"INSERT INTO audit_log (at, action, request_id, church_id, detail) VALUES (?, ?, {rid_sql}, ?, ?)",
+            params + (church_id, _json(detail) if detail else None))
+
+
+def add_request(req: dict) -> int:
     """req: church_id, section, payload, snapshot, sender_*, note, ip_hash."""
-    row = {**req, "payload": json.dumps(req["payload"], ensure_ascii=False),
-           "snapshot": json.dumps(req["snapshot"], ensure_ascii=False), "status": "cho_duyet", "created_at": now_iso()}
-    cur = con.execute(f"INSERT INTO requests ({', '.join(row)}) VALUES ({', '.join('?' * len(row))})",
-                      tuple(row.values()))
-    _audit(con, "gui", cur.lastrowid, req["church_id"])
-    con.commit()
-    return cur.lastrowid
+    row = {**req, "payload": _json(req["payload"]), "snapshot": _json(req["snapshot"]),
+           "status": "cho_duyet", "created_at": now_iso()}
+    ids = get_store().batch([
+        (f"INSERT INTO requests ({', '.join(row)}) VALUES ({', '.join('?' * len(row))})", tuple(row.values())),
+        _audit("gui", "last", req["church_id"]),
+    ])
+    return ids[0]
 
 
-def count_since(con: sqlite3.Connection, column: str, value: str, since: str) -> int:
+def count_since(column: str, value: str, since: str) -> int:
     assert column in ("ip_hash", "sender_email")
-    return con.execute(f"SELECT COUNT(*) FROM requests WHERE {column} = ? AND created_at >= ?",
-                       (value, since)).fetchone()[0]
+    rows = get_store().query(f"SELECT COUNT(*) AS n FROM requests WHERE {column} = ? AND created_at >= ?",
+                             (value, since))
+    return rows[0]["n"]
 
 
-def _decode(row: sqlite3.Row) -> dict:
-    d = dict(row)
-    d["payload"], d["snapshot"] = json.loads(d["payload"]), json.loads(d["snapshot"])
-    return d
+def _decode_request(row: dict) -> dict:
+    return {**row, "payload": json.loads(row["payload"]), "snapshot": json.loads(row["snapshot"])}
 
 
-def get_request(con: sqlite3.Connection, req_id: int) -> dict:
-    row = con.execute("SELECT * FROM requests WHERE id = ?", (req_id,)).fetchone()
-    if row is None:
+def get_request(req_id: int) -> dict:
+    rows = get_store().query("SELECT * FROM requests WHERE id = ?", (req_id,))
+    if not rows:
         raise NotFound(req_id)
-    return _decode(row)
+    return _decode_request(rows[0])
 
 
-def list_requests(con: sqlite3.Connection, status: str, limit: int = 200) -> list[dict]:
+def list_requests(status: str, limit: int = 200) -> list[dict]:
     order = "created_at" if status == "cho_duyet" else "decided_at DESC"
-    rows = con.execute(f"SELECT * FROM requests WHERE status = ? ORDER BY {order}, id LIMIT ?", (status, limit))
-    return [_decode(r) for r in rows]
+    rows = get_store().query(f"SELECT * FROM requests WHERE status = ? ORDER BY {order}, id LIMIT ?", (status, limit))
+    return [_decode_request(r) for r in rows]
 
 
-def count_by_status(con: sqlite3.Connection) -> dict[str, int]:
-    return dict(con.execute("SELECT status, COUNT(*) FROM requests GROUP BY status").fetchall())
+def count_by_status() -> dict[str, int]:
+    return {r["status"]: r["n"] for r in get_store().query("SELECT status, COUNT(*) AS n FROM requests GROUP BY status")}
 
 
-def approved_at(church_id: str) -> str | None:
-    """Ngày duyệt gần nhất, hiện dưới bảng giờ lễ. Chưa có admin.db thì không tạo file."""
-    if not ADMIN_DB.exists():
-        return None
-    with closing(connect()) as con:
-        row = con.execute("SELECT updated_at FROM church_updates WHERE church_id = ?", (church_id,)).fetchone()
-    return row[0] if row else None
-
-
-def _pending(con: sqlite3.Connection, req_id: int) -> dict:
-    req = get_request(con, req_id)
+def _pending(req_id: int) -> dict:
+    req = get_request(req_id)
     if req["status"] != "cho_duyet":
         raise Conflict("Đề nghị này đã được xử lý.")
     return req
 
 
-def _update_row(con: sqlite3.Connection, church_id: str) -> dict | None:
-    row = con.execute("SELECT fields, request_id, updated_at FROM church_updates WHERE church_id = ?",
-                      (church_id,)).fetchone()
-    return {**dict(row), "fields": json.loads(row["fields"])} if row else None
+def _update_row(church_id: str) -> dict | None:
+    rows = get_store().query("SELECT fields, request_id, updated_at FROM church_updates WHERE church_id = ?",
+                             (church_id,))
+    return {**rows[0], "fields": json.loads(rows[0]["fields"])} if rows else None
 
 
-def _set_update_row(con: sqlite3.Connection, church_id: str, row: dict | None) -> None:
+def _set_update_row(church_id: str, row: dict | None) -> Statement:
     if row is None:
-        con.execute("DELETE FROM church_updates WHERE church_id = ?", (church_id,))
-        return
-    con.execute("INSERT INTO church_updates (church_id, fields, request_id, updated_at) VALUES (?, ?, ?, ?)"
-                " ON CONFLICT(church_id) DO UPDATE SET fields = excluded.fields, request_id = excluded.request_id,"
-                " updated_at = excluded.updated_at",
-                (church_id, json.dumps(row["fields"], ensure_ascii=False), row["request_id"], row["updated_at"]))
+        return "DELETE FROM church_updates WHERE church_id = ?", (church_id,)
+    return ("INSERT INTO church_updates (church_id, fields, request_id, updated_at) VALUES (?, ?, ?, ?)"
+            " ON CONFLICT(church_id) DO UPDATE SET fields = excluded.fields, request_id = excluded.request_id,"
+            " updated_at = excluded.updated_at",
+            (church_id, _json(row["fields"]), row["request_id"], row["updated_at"]))
 
 
-def _commit_both(con: sqlite3.Connection, churches_con: sqlite3.Connection) -> None:
-    """churches.db trước: nếu ghi lỗi thì admin.db chưa đổi gì (gọi rollback ở nơi bắt lỗi)."""
-    churches_con.commit()
-    con.commit()
+def _set_status(req_id: int, status: str, reason: str | None = None) -> Statement:
+    return ("UPDATE requests SET status = ?, reject_reason = COALESCE(?, reject_reason), decided_at = ? WHERE id = ?",
+            (status, reason, now_iso(), req_id))
 
 
-def approve(con: sqlite3.Connection, churches_con: sqlite3.Connection, req_id: int, payload: dict) -> dict:
-    """Gộp payload vào church_updates và áp vào churches.db. Lưu bản trước vào audit_log để hoàn tác."""
-    req = _pending(con, req_id)
+def approve(req_id: int, payload: dict, before: dict) -> dict:
+    """Gộp payload vào church_updates và ghi sự kiện duyệt. before: giá trị hiện tại của nhà thờ, lưu lại để
+    hoàn tác. Server tự áp sự kiện vào churches.db (live_updates.refresh)."""
+    req = _pending(req_id)
     cid = req["church_id"]
-    before = current_values(churches_con, cid)
-    if before is None:
-        raise NotFound(cid)
-    prev = _update_row(con, cid)
+    prev = _update_row(cid)
     now = now_iso()
-    try:
-        _set_update_row(con, cid, {"fields": {**(prev or {}).get("fields", {}), **payload},
-                                   "request_id": req_id, "updated_at": now})
-        con.execute("UPDATE requests SET status = 'da_duyet', decided_at = ? WHERE id = ?", (now, req_id))
-        _audit(con, "duyet", req_id, cid, {"payload": payload, "prev": prev,
-                                           "prev_values": {k: before[k] for k in payload}})
-        apply_update(churches_con, cid, payload)
-        _commit_both(con, churches_con)
-    except Exception:
-        con.rollback()
-        churches_con.rollback()
-        raise
+    detail = {"payload": payload, "updated_at": now, "prev": prev, "prev_values": {k: before[k] for k in payload}}
+    get_store().batch([
+        _set_update_row(cid, {"fields": {**(prev or {}).get("fields", {}), **payload},
+                              "request_id": req_id, "updated_at": now}),
+        _set_status(req_id, "da_duyet"),
+        _audit("duyet", req_id, cid, detail),
+    ])
     return req
 
 
-def reject(con: sqlite3.Connection, req_id: int, reason: str) -> dict:
-    req = _pending(con, req_id)
-    con.execute("UPDATE requests SET status = 'tu_choi', reject_reason = ?, decided_at = ? WHERE id = ?",
-                (reason, now_iso(), req_id))
-    _audit(con, "tu_choi", req_id, req["church_id"], {"reason": reason})
-    con.commit()
+def reject(req_id: int, reason: str) -> dict:
+    req = _pending(req_id)
+    get_store().batch([_set_status(req_id, "tu_choi", reason), _audit("tu_choi", req_id, req["church_id"],
+                                                                      {"reason": reason})])
     return req
 
 
-def _latest_approval(con: sqlite3.Connection, church_id: str) -> sqlite3.Row | None:
-    return con.execute("SELECT a.id, a.request_id, a.detail FROM audit_log a JOIN requests r ON r.id = a.request_id"
-                       " WHERE a.action = 'duyet' AND a.church_id = ? AND r.status = 'da_duyet'"
-                       " ORDER BY a.id DESC LIMIT 1", (church_id,)).fetchone()
+_APPROVED_DUYET = ("FROM audit_log a JOIN requests r ON r.id = a.request_id"
+                   " WHERE a.action = 'duyet' AND r.status = 'da_duyet'")
 
 
-def approved_payload(con: sqlite3.Connection, req_id: int) -> dict | None:
-    """Nội dung thực sự đã duyệt (có thể khác đề nghị gốc nếu admin "Sửa rồi duyệt")."""
-    row = con.execute("SELECT detail FROM audit_log WHERE action = 'duyet' AND request_id = ? ORDER BY id DESC LIMIT 1",
-                      (req_id,)).fetchone()
-    return json.loads(row[0])["payload"] if row else None
+def _latest_approval(church_id: str) -> dict | None:
+    rows = get_store().query(f"SELECT a.id, a.request_id, a.detail {_APPROVED_DUYET} AND a.church_id = ?"
+                             " ORDER BY a.id DESC LIMIT 1", (church_id,))
+    return rows[0] if rows else None
 
 
-def undoable_ids(con: sqlite3.Connection) -> set[int]:
+def undoable_ids() -> set[int]:
     """Đề nghị đã duyệt hoàn tác được: lần duyệt gần nhất (chưa hoàn tác) của mỗi nhà thờ."""
-    rows = con.execute("SELECT MAX(a.id) FROM audit_log a JOIN requests r ON r.id = a.request_id"
-                       " WHERE a.action = 'duyet' AND r.status = 'da_duyet' GROUP BY a.church_id").fetchall()
-    ids = [r[0] for r in rows]
-    if not ids:
-        return set()
-    q = f"SELECT request_id FROM audit_log WHERE id IN ({','.join('?' * len(ids))})"
-    return {r[0] for r in con.execute(q, ids)}
+    rows = get_store().query(f"SELECT request_id FROM audit_log WHERE id IN"
+                             f" (SELECT MAX(a.id) {_APPROVED_DUYET} GROUP BY a.church_id)")
+    return {r["request_id"] for r in rows}
 
 
-def undo(con: sqlite3.Connection, churches_con: sqlite3.Connection, req_id: int) -> dict:
+def undo(req_id: int) -> dict:
     """Hoàn tác một lần duyệt: trả church_updates và churches.db về đúng như trước lần duyệt đó.
     Chỉ hoàn tác được lần duyệt gần nhất của nhà thờ, để không đè lên các lần duyệt sau."""
-    req = get_request(con, req_id)
-    latest = _latest_approval(con, req["church_id"])
+    req = get_request(req_id)
+    latest = _latest_approval(req["church_id"])
     if latest is None or latest["request_id"] != req_id:
         raise Conflict("Chỉ hoàn tác được lần duyệt gần nhất của nhà thờ này.")
     detail = json.loads(latest["detail"])
-    try:
-        _set_update_row(con, req["church_id"], detail["prev"])
-        con.execute("UPDATE requests SET status = 'hoan_tac', decided_at = ? WHERE id = ?", (now_iso(), req_id))
-        _audit(con, "hoan_tac", req_id, req["church_id"], {"duyet_audit_id": latest["id"]})
-        apply_update(churches_con, req["church_id"], detail["prev_values"])
-        _commit_both(con, churches_con)
-    except Exception:
-        con.rollback()
-        churches_con.rollback()
-        raise
+    prev = detail["prev"]
+    get_store().batch([
+        _set_update_row(req["church_id"], prev),
+        _set_status(req_id, "hoan_tac"),
+        _audit("hoan_tac", req_id, req["church_id"], {"duyet_audit_id": latest["id"], "restore": detail["prev_values"],
+                                                      "restore_updated_at": prev["updated_at"] if prev else None}),
+    ])
     return req
 
 
-def approved_updates(path: Path) -> list[dict] | None:
-    """Mọi cập nhật đã duyệt cho build_db. None nếu chưa có admin.db (không tạo file mới)."""
-    if not path.exists():
-        return None
-    with closing(connect(path)) as con:
-        rows = con.execute("SELECT church_id, fields, updated_at FROM church_updates ORDER BY church_id").fetchall()
-    return [{"church_id": c, "fields": json.loads(f), "updated_at": u} for c, f, u in rows]
+def approved_payload(req_id: int) -> dict | None:
+    """Nội dung thực sự đã duyệt (có thể khác đề nghị gốc nếu admin "Sửa rồi duyệt")."""
+    rows = get_store().query("SELECT detail FROM audit_log WHERE action = 'duyet' AND request_id = ?"
+                             " ORDER BY id DESC LIMIT 1", (req_id,))
+    return json.loads(rows[0]["detail"])["payload"] if rows else None
+
+
+def events_after(event_id: int, store=None) -> list[dict]:
+    """Các sự kiện duyệt/hoàn tác sau event_id, theo thứ tự."""
+    rows = (store or get_store()).query(
+        "SELECT id, action, church_id, detail FROM audit_log WHERE id > ? AND action IN (?, ?) ORDER BY id",
+        (event_id, *EVENT_ACTIONS))
+    return [{**r, "detail": json.loads(r["detail"])} for r in rows]
+
+
+def approved_state(store) -> tuple[list[dict], int]:
+    """(mọi cập nhật đã duyệt, id sự kiện cuối đã tính vào) cho build_db.
+    Đọc id trước: sự kiện đến sau đó, nếu đã có trong church_updates, áp lại lần nữa cũng không đổi kết quả."""
+    last = store.query("SELECT COALESCE(MAX(id), 0) AS id FROM audit_log WHERE action IN (?, ?)", EVENT_ACTIONS)
+    rows = store.query("SELECT church_id, fields, updated_at FROM church_updates ORDER BY church_id")
+    return [{**r, "fields": json.loads(r["fields"])} for r in rows], last[0]["id"]
+
+
+# ---------- Đăng nhập admin ----------
+
+def log_admin_login(ip_hash: str) -> None:
+    get_store().batch([("DELETE FROM login_failures WHERE ip_hash = ?", (ip_hash,)), _audit("dang_nhap_admin")])
+
+
+def add_login_failure(ip_hash: str) -> None:
+    get_store().batch([("INSERT INTO login_failures (ip_hash, at) VALUES (?, ?)", (ip_hash, now_iso()))])
+
+
+def login_failures_since(ip_hash: str, since: str) -> int:
+    rows = get_store().query("SELECT COUNT(*) AS n FROM login_failures WHERE ip_hash = ? AND at >= ?",
+                             (ip_hash, since))
+    return rows[0]["n"]

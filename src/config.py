@@ -20,6 +20,9 @@ CHAT_NATURAL = os.getenv("CHAT_NATURAL", "1") != "0"
 # Đề nghị cập nhật (docs/plan_quan_tri.md). admin.db là nguồn gốc của dữ liệu đã duyệt: không bao giờ xoá.
 ADMIN_DB = Path(os.getenv("ADMIN_DB", ROOT / "data" / "admin.db"))
 UPDATES_CSV = ROOT / "data" / "processed" / "church_updates.csv"   # bản sao lưu commit được, xem scripts/export_updates.py
+# Chạy trên Vercel: lưu đề nghị ở Turso (SQLite online) vì ổ đĩa ở đó chỉ đọc. Có hai biến này thì không dùng ADMIN_DB.
+TURSO_DATABASE_URL = os.getenv("TURSO_DATABASE_URL", "")
+TURSO_AUTH_TOKEN = os.getenv("TURSO_AUTH_TOKEN", "")
 # Thiếu một trong hai thì trang /quan-tri trả 503. Không đưa giá trị vào Git.
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 ADMIN_SECRET_KEY = os.getenv("ADMIN_SECRET_KEY", "")

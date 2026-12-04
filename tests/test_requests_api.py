@@ -1,5 +1,3 @@
-from contextlib import closing
-
 import pytest
 from fastapi.testclient import TestClient
 
@@ -7,7 +5,7 @@ from server.main import app
 from src import admin_db
 from src.db import all_masses, churches
 
-pytestmark = pytest.mark.usefixtures("fresh_dbs")
+pytestmark = pytest.mark.usefixtures("fresh_dbs", "store_kind")
 client = TestClient(app)
 
 
@@ -24,8 +22,7 @@ def _submit(c: dict, payload: dict, **extra):
 
 
 def _saved() -> list[dict]:
-    with closing(admin_db.connect()) as con:
-        return admin_db.list_requests(con, "cho_duyet")
+    return admin_db.list_requests("cho_duyet")
 
 
 def test_form_data_is_prefilled():

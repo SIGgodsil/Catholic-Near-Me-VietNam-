@@ -8,10 +8,13 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src import live_updates
+from src.admin_store import StoreError
 from src.answer import MAX_DETAILED
 from src.bot import NEAR_RADIUS_KM, SCOPE_NOTE, answer
 from src.config import CHAT_NATURAL, GEMINI_API_KEY, GEMINI_MODEL
@@ -35,6 +38,31 @@ LLM_DOWN = ("Trợ lý đang tạm nghỉ vì không kết nối được với 
             "Bạn vẫn dùng bản đồ bình thường; hãy thử hỏi lại sau ít phút.")
 LLM_QUOTA = ("Hôm nay trợ lý đã trả lời quá nhiều câu hỏi nên tạm nghỉ. "
              "Bạn vẫn dùng bản đồ bình thường; hãy thử hỏi lại sau.")
+
+
+STORE_DOWN = "Chưa kết nối được nơi lưu đề nghị cập nhật, bạn thử lại sau ít phút."
+
+
+@app.exception_handler(StoreError)
+async def store_down(request: Request, exc: StoreError) -> JSONResponse:
+    log.warning("Lỗi nơi lưu đề nghị: %s", exc)
+    return JSONResponse({"detail": STORE_DOWN}, status_code=503)
+
+
+def _reads_church_data(path: str) -> bool:
+    return path.startswith(("/api/", "/nha-tho/"))
+
+
+@app.middleware("http")
+async def apply_new_approvals(request: Request, call_next):
+    """Trước khi trả dữ liệu nhà thờ: áp các lần duyệt mới từ server khác (tối đa 30 giây hỏi một lần).
+    Nơi lưu lỗi thì vẫn trả dữ liệu đang có, không làm hỏng bản đồ."""
+    if _reads_church_data(request.url.path):
+        try:
+            await run_in_threadpool(live_updates.refresh)
+        except StoreError as e:
+            log.warning("Không kiểm tra được lần duyệt mới: %s", e)
+    return await call_next(request)
 
 
 @app.middleware("http")

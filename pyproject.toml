@@ -10,6 +10,7 @@ dependencies = [
     "httpx==0.28.1",
     "tzdata==2026.5",
     "rapidfuzz==3.14.6",
+    "itsdangerous==2.2.0",  # ký cookie đăng nhập trang quản trị
 ]
 
 [tool.vercel]

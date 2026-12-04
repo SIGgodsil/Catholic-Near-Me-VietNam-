@@ -14,6 +14,8 @@ os.environ["ADMIN_DB"] = str(_TMP / "admin_test.db")
 os.environ["ADMIN_PASSWORD"] = "mat-khau-thu"
 os.environ["ADMIN_SECRET_KEY"] = "khoa-thu"
 os.environ["SMTP_HOST"] = ""
+os.environ.pop("TURSO_DATABASE_URL", None)
+os.environ.pop("TURSO_AUTH_TOKEN", None)
 
 from scripts.build_db import build  # noqa: E402
 from src import mailer  # noqa: E402
@@ -34,15 +36,29 @@ def sent_mail(monkeypatch) -> list[dict]:
 @pytest.fixture
 def fresh_dbs():
     """Test ghi dữ liệu (duyệt, hoàn tác) chạy trên bản sao churches.db và admin.db trống, xong thì trả lại."""
-    from server import admin_api
     from src import db
     from src.config import ADMIN_DB
 
     backup = _TMP / "churches_backup.db"
     shutil.copyfile(DB_PATH, backup)
     ADMIN_DB.unlink(missing_ok=True)
-    admin_api._failed_logins.clear()
     yield
     shutil.copyfile(backup, DB_PATH)
     ADMIN_DB.unlink(missing_ok=True)
     db.reload()
+
+
+@pytest.fixture(params=["sqlite", "turso"])
+def store_kind(request, monkeypatch) -> str:
+    """Chạy test hai lần: với admin.db trên máy và với Turso (giả, tests/fake_turso.py)."""
+    if request.param == "turso":
+        import httpx
+
+        from src import admin_store, config
+        from tests.fake_turso import TOKEN, URL, FakeTurso
+
+        store = admin_store.TursoStore(URL, TOKEN, httpx.Client(transport=httpx.MockTransport(FakeTurso())))
+        monkeypatch.setattr(config, "TURSO_DATABASE_URL", URL)
+        monkeypatch.setattr(config, "TURSO_AUTH_TOKEN", TOKEN)
+        monkeypatch.setattr(admin_store, "_turso", lambda: store)
+    return request.param

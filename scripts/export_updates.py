@@ -1,4 +1,4 @@
-"""Sao lưu các cập nhật đã duyệt từ data/admin.db ra data/processed/church_updates.csv để commit vào Git.
+"""Sao lưu các cập nhật đã duyệt từ nơi lưu đề nghị (data/admin.db, hoặc Turso nếu có biến TURSO_*) ra data/processed/church_updates.csv để commit vào Git.
 
 Chỉ xuất church_id, fields, updated_at (không có email hay thông tin người gửi). build_db.py dùng file này khi
 máy chưa có admin.db. Chạy từ thư mục gốc dự án: python scripts\\export_updates.py
@@ -10,14 +10,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.admin_db import approved_updates
-from src.config import ADMIN_DB, UPDATES_CSV
+from src.admin_db import approved_state
+from src.admin_store import existing_store
+from src.config import UPDATES_CSV
 
 
-def export(admin_db: Path, out: Path) -> int:
-    updates = approved_updates(admin_db)
-    if updates is None:
-        raise SystemExit(f"Chưa có {admin_db}, không có gì để sao lưu.")
+def export(store, out: Path) -> int:
+    if store is None:
+        raise SystemExit("Chưa có nơi lưu đề nghị, không có gì để sao lưu.")
+    updates, _ = approved_state(store)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, ["church_id", "fields", "updated_at"])
@@ -28,4 +29,4 @@ def export(admin_db: Path, out: Path) -> int:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(f"Đã xuất {export(ADMIN_DB, UPDATES_CSV)} nhà thờ vào {UPDATES_CSV}.")
+    print(f"Đã xuất {export(existing_store(), UPDATES_CSV)} nhà thờ vào {UPDATES_CSV}.")
