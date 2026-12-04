@@ -7,6 +7,7 @@
 Hai nơi lưu cùng SQL, cùng hai thao tác: query (đọc) và batch (ghi nhiều câu, hoặc tất cả hoặc không câu nào).
 """
 import base64
+import os
 import sqlite3
 from contextlib import closing
 from functools import lru_cache
@@ -74,19 +75,19 @@ class SqliteStore:
         return con
 
     def query(self, sql: str, params: tuple = ()) -> list[dict]:
-        with closing(self._connect()) as con:
-            return [dict(r) for r in con.execute(sql, params)]
+        try:
+            with closing(self._connect()) as con:
+                return [dict(r) for r in con.execute(sql, params)]
+        except sqlite3.Error as e:
+            raise StoreError(f"{self.path}: {e}") from e
 
     def batch(self, statements: list[Statement]) -> list[int | None]:
-        """Ghi tất cả trong một transaction. Trả về rowid vừa thêm của từng câu."""
-        with closing(self._connect()) as con:
-            try:
-                ids = [con.execute(sql, params).lastrowid for sql, params in statements]
-                con.commit()
-            except Exception:
-                con.rollback()
-                raise
-        return ids
+        """Ghi tất cả trong một transaction (lỗi thì không ghi câu nào). Trả về rowid vừa thêm của từng câu."""
+        try:
+            with closing(self._connect()) as con, con:
+                return [con.execute(sql, params).lastrowid for sql, params in statements]
+        except sqlite3.Error as e:
+            raise StoreError(f"{self.path}: {e}") from e
 
 
 # ---------- Turso (giao thức Hrana qua HTTP: POST /v2/pipeline) ----------
@@ -184,8 +185,18 @@ def _turso() -> TursoStore:
     return TursoStore(config.TURSO_DATABASE_URL, config.TURSO_AUTH_TOKEN)
 
 
+def store_mode() -> str:
+    """'turso' | 'file' | 'chua_cau_hinh' (trên Vercel mà thiếu biến TURSO_*: ổ đĩa chỉ đọc, không lưu file được)."""
+    if is_remote():
+        return "turso"
+    return "chua_cau_hinh" if os.getenv("VERCEL") else "file"
+
+
 def get_store() -> SqliteStore | TursoStore:
-    return _turso() if is_remote() else SqliteStore(config.ADMIN_DB)
+    mode = store_mode()
+    if mode == "chua_cau_hinh":
+        raise StoreError("Chạy trên Vercel cần đặt TURSO_DATABASE_URL và TURSO_AUTH_TOKEN (xem README).")
+    return _turso() if mode == "turso" else SqliteStore(config.ADMIN_DB)
 
 
 def existing_store() -> SqliteStore | TursoStore | None:
