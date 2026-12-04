@@ -3,6 +3,7 @@ import datetime as dt
 import hashlib
 import os
 import re
+import time
 from contextlib import closing
 from pathlib import Path
 from typing import Literal
@@ -13,8 +14,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src import admin_db
 from src.admin_db import DAYS, format_time
+from src.admin_store import StoreError
 from src.config import ADMIN_SECRET_KEY
-from src.db import church_by_slug, connect
+from src.db import church_by_church_id, church_by_slug, connect
 from src.normalize import time_to_minutes
 from src.schedule import now_vn
 
@@ -158,6 +160,45 @@ def _check_rate(request: Request, email: str | None) -> None:
 def current_values(church_id: str) -> dict | None:
     with closing(connect()) as con:
         return admin_db.current_values(con, church_id)
+
+
+NOTICE_CACHE_SECONDS = 30
+_notice_cache: dict = {"at": float("-inf"), "items": []}
+
+
+def _what_changed(fields: list[str]) -> str:
+    if {"masses", "mass_note"} & set(fields):
+        return "giờ lễ"
+    if {"confession", "adoration"} & set(fields):
+        return "giờ giải tội, chầu Thánh Thể"
+    return "thông tin"
+
+
+def _notices() -> list[dict]:
+    items = []
+    for a in admin_db.recent_approvals():
+        c = church_by_church_id(a["church_id"])
+        if c is not None:
+            items.append({"id": a["id"], "at": a["at"], "name": c["name"], "what": _what_changed(a["fields"])})
+    return items
+
+
+def refresh_notices() -> None:
+    """Gọi sau khi duyệt/hoàn tác để server này báo ngay, không chờ hết 30 giây."""
+    _notice_cache["at"] = float("-inf")
+
+
+@router.get("/api/thong-bao")
+def notices() -> dict:
+    """Các lần duyệt gần đây để trình duyệt hiện thông báo ngắn. Mỗi server hỏi nơi lưu tối đa 30 giây một lần;
+    nơi lưu lỗi thì trả danh sách cũ, không báo lỗi cho người dùng."""
+    if time.monotonic() - _notice_cache["at"] >= NOTICE_CACHE_SECONDS:
+        try:
+            _notice_cache["items"] = _notices()
+        except StoreError:
+            pass
+        _notice_cache["at"] = time.monotonic()
+    return {"items": _notice_cache["items"]}
 
 
 @router.get("/de-nghi-cap-nhat")

@@ -692,3 +692,45 @@ body.is-pinning .legend, body.is-pinning .chat-fab { opacity: 0; pointer-events:
   }
   .ripple { display: none; }
 }
+
+/* ---------- Thông báo "Thông tin mới" (notify.js) ----------
+   Mép trên, giữa màn hình; trượt xuống nhẹ, tự ẩn, vuốt lên để ẩn. Chỉ chiếm chỗ của chính nó. */
+.notice {
+  --drag: 0px;
+  position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 50%; z-index: 2100;
+  display: flex; align-items: flex-start; gap: 12px; overflow: hidden;
+  width: min(440px, calc(100vw - 24px)); padding: 14px 16px 16px;
+  background: rgba(255, 255, 255, 0.96); color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-float);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  touch-action: none; user-select: none; cursor: grab;
+  opacity: 0; transform: translate(-50%, calc(-120% + var(--drag))) scale(0.96);
+  transition: transform 520ms var(--ease-bounce), opacity 320ms var(--ease);
+}
+.notice.is-in { opacity: 1; transform: translate(-50%, var(--drag)) scale(1); }
+.notice.is-out { opacity: 0; transform: translate(-50%, calc(-130% + var(--drag))) scale(0.96);
+  transition: transform 320ms var(--ease), opacity 260ms var(--ease); }
+.notice.is-dragging { transition: none; cursor: grabbing; }
+.notice-icon {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent); color: var(--paper); font-size: 19px; font-weight: 700;
+}
+.notice.is-in .notice-icon { animation: notice-pop 600ms var(--ease-bounce) 180ms both; }
+.notice-text { display: grid; gap: 2px; font-size: 17px; line-height: 1.35; }
+.notice-text strong { font-size: 18px; color: var(--accent); }
+.notice-hint { display: none; margin-top: 4px; font-size: 15px; color: var(--muted); }
+.notice.is-pinned .notice-hint { display: block; }
+/* Vạch thời gian còn lại ở đáy; giữ lại (bấm) thì vạch biến mất. */
+.notice-timer {
+  position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: var(--accent); opacity: 0.35; transform-origin: left;
+}
+.notice.is-in .notice-timer { animation: notice-timer var(--show-ms) linear forwards; }
+.notice.is-pinned .notice-timer { display: none; }
+@keyframes notice-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes notice-timer { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .notice, .notice.is-out { transition: opacity 200ms linear; transform: translate(-50%, var(--drag)); }
+  .notice.is-in .notice-icon { animation: none; }
+}
+

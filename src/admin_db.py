@@ -228,6 +228,14 @@ def approved_payload(req_id: int) -> dict | None:
     return json.loads(rows[0]["detail"])["payload"] if rows else None
 
 
+def recent_approvals(limit: int = 5) -> list[dict]:
+    """Các lần duyệt gần nhất chưa bị hoàn tác, mới nhất trước: id sự kiện, church_id, lúc duyệt, các trường đã đổi."""
+    rows = get_store().query(f"SELECT a.id, a.church_id, a.at, a.detail {_APPROVED_DUYET} ORDER BY a.id DESC LIMIT ?",
+                             (limit,))
+    return [{"id": r["id"], "church_id": r["church_id"], "at": r["at"],
+             "fields": sorted(json.loads(r["detail"])["payload"])} for r in rows]
+
+
 def events_after(event_id: int, store=None) -> list[dict]:
     """Các sự kiện duyệt/hoàn tác sau event_id, theo thứ tự."""
     rows = (store or get_store()).query(
