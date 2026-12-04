@@ -151,3 +151,16 @@ def test_read_only_folder_uses_temp_copy(monkeypatch, tmp_path):
         assert base.execute("SELECT confession FROM churches WHERE church_id = ?", (c["church_id"],)).fetchone() == (None,)
     monkeypatch.undo()
     db.reload()
+
+
+def test_vercel_without_turso_says_store_down(monkeypatch, store_kind):
+    """Vercel thiếu biến TURSO_*: báo 503 có lời giải thích, không phải lỗi 500, và /api/health chỉ ra lý do."""
+    if store_kind == "turso":
+        pytest.skip("chỉ áp dụng khi thiếu Turso")
+    monkeypatch.setenv("VERCEL", "1")
+    c = _church()
+    client = TestClient(app)
+    r = client.post("/api/de-nghi", json={"church_id": c["church_id"], "payload": {"confession": "x"}})
+    assert r.status_code == 503 and "thử lại" in r.json()["detail"]
+    assert client.post("/api/quan-tri/dang-nhap", json={"password": PASSWORD}).status_code == 503
+    assert client.get("/api/health").json()["de_nghi"] == "chua_cau_hinh"

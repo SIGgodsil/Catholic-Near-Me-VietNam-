@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src import live_updates
-from src.admin_store import StoreError
+from src.admin_store import StoreError, store_mode
 from src.answer import MAX_DETAILED
 from src.bot import NEAR_RADIUS_KM, SCOPE_NOTE, answer
 from src.config import CHAT_NATURAL, GEMINI_API_KEY, GEMINI_MODEL
@@ -78,7 +78,8 @@ async def revalidate_static(request: Request, call_next):
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok", "churches": len(churches()), "scope_note": SCOPE_NOTE,
-            "llm": "ok" if GEMINI_API_KEY else "no_key", "model": GEMINI_MODEL}
+            "llm": "ok" if GEMINI_API_KEY else "no_key", "model": GEMINI_MODEL,
+            "de_nghi": store_mode()}  # turso | file | chua_cau_hinh
 
 
 AT_DESCRIPTION = "Giả lập thời điểm để thử (ISO 8601, không có múi giờ = giờ VN)"

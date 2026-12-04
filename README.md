@@ -121,6 +121,8 @@ Không đưa giá trị các biến này vào code hay Git.
 2. Lấy URL database (dạng `libsql://ten-db-ten-ban.turso.io`) và tạo một token (Create Token, quyền đọc ghi).
 3. Trên Vercel, Settings → Environment Variables, thêm `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `ADMIN_PASSWORD`,
    `ADMIN_SECRET_KEY` (chuỗi ngẫu nhiên dài) rồi Redeploy. Bảng trong Turso tự tạo ở lần dùng đầu.
+4. Kiểm tra: mở `/api/health`, mục `de_nghi` phải là `turso`. Là `chua_cau_hinh` nghĩa là Vercel chưa có hai
+   biến `TURSO_*` (hoặc chưa Redeploy sau khi thêm): form đề nghị và trang quản trị sẽ báo thử lại sau.
 
 Cách hoạt động: lúc build, `build_db.py` đọc dữ liệu đã duyệt từ Turso và ghi vào `churches.db` mốc sự kiện cuối
 (`meta.last_event_id`). Mỗi lần duyệt/hoàn tác là một sự kiện trong Turso; mỗi server Vercel giữ một bản
