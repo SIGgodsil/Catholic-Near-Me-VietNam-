@@ -54,8 +54,35 @@
 .day { margin: 0 0 14px; padding: 8px 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); min-width: 0; scroll-margin-top: 72px; }
 .day legend { padding: 0 6px; font-size: 19px; font-weight: 700; }
 .day.is-changed { border-color: var(--accent); }
-.times { margin: 0; padding: 0; list-style: none; }
-.time-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.times { margin: 0; padding: 0; list-style: none; counter-reset: le; }
+.time-row {
+  position: relative; display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  border-radius: var(--r-xs); background: var(--paper);
+}
+/* Số thứ tự "Lễ I, II…" tự đánh theo vị trí, bỏ qua giờ đã bị xoá. */
+.time-row:not(.is-removed) { counter-increment: le; }
+.mass-no { flex: none; width: 54px; font-size: 17px; font-weight: 700; color: var(--accent); }
+.mass-no::before { content: "Lễ " counter(le, upper-roman); }
+.time-row.is-removed .mass-no::before { content: "Đã bỏ"; color: var(--muted); font-weight: 400; }
+
+/* Dấu X đỏ nhỏ: chỉ hiện ở giờ lễ đang chạm/chọn. Vòng tròn 32px nhưng vùng bấm 48px. */
+.row-x {
+  flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
+  border: 0; background: none; cursor: pointer;
+  opacity: 0; scale: 0.4; visibility: hidden;
+  transition: opacity var(--t-fast) var(--ease), scale var(--t-med) var(--ease-bounce), visibility 0s linear var(--t-med);
+}
+.row-x span {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--upcoming); color: var(--paper); font-size: 22px; font-weight: 700; line-height: 1;
+}
+.time-row.is-active .row-x { opacity: 1; scale: 1; visibility: visible; transition-delay: 0s; }
+.row-x:focus-visible { outline: 3px solid var(--user); outline-offset: -2px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .row-x { transition: none; } }
+@media (max-width: 400px) {  /* 360–375px: "Lễ VIII" + giờ:phút + X vừa một hàng */
+  .mass-no { width: 48px; font-size: 16px; }
+  .time-pick select { width: 62px; }
+}
 .time-pick { display: flex; align-items: center; gap: 4px; }
 .time-pick select { width: 72px; padding: 8px 4px; text-align: center; font-size: 20px; font-weight: 700; }
 .colon { font-size: 22px; font-weight: 700; }

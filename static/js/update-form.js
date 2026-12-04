@@ -57,14 +57,18 @@ function rowHtml({ time, orig, removed }) {
   const minutes = MINUTES.includes(m) ? MINUTES : [...MINUTES, m].sort();
   const hours = Array.from({ length: 24 }, (_, i) => String(i));
   const off = removed ? " disabled" : "";
+  const action = removed
+    ? `<button type="button" class="btn-row" data-act="remove">Hoàn lại</button>`
+    : `<button type="button" class="row-x" data-act="remove" aria-label="Xoá giờ lễ này"><span aria-hidden="true">×</span></button>`;
   return `
     <li class="time-row${removed ? " is-removed" : ""}" data-orig="${esc(orig)}">
+      <span class="mass-no" aria-hidden="true"></span>
       <span class="time-pick">
         <select class="sel-h" aria-label="Giờ" required${off}>${options(hours, h, time ? "" : "Giờ")}</select>
         <span class="colon" aria-hidden="true">:</span>
         <select class="sel-m" aria-label="Phút"${off}>${options(minutes, m)}</select>
       </span>
-      <button type="button" class="btn-row" data-act="remove">${removed ? "Hoàn lại" : "Xoá"}</button>
+      ${action}
     </li>`;
 }
 
@@ -132,7 +136,7 @@ function readDay(fieldset) {
   const times = activeRows(fieldset).map(rowTime);
   const chosen = times.filter(Boolean);
   let error = "";
-  if (times.length > chosen.length) error = "Chọn giờ cho giờ lễ mới, hoặc bấm Xoá.";
+  if (times.length > chosen.length) error = "Chọn giờ cho giờ lễ mới, hoặc chạm vào giờ đó rồi bấm dấu X đỏ để xoá.";
   else if (new Set(chosen).size < chosen.length) error = "Có giờ lễ bị trùng.";
   else if (chosen.length > MAX_PER_DAY) error = "Quá nhiều giờ lễ trong một ngày.";
   return { times: chosen.sort((a, b) => toMinutes(a) - toMinutes(b)), error };
@@ -181,9 +185,14 @@ function toggleRemoved(row) {
     row.remove();
     return;
   }
-  const removed = row.classList.toggle("is-removed");
-  row.querySelectorAll("select").forEach((s) => { s.disabled = removed; });
-  row.querySelector(".btn-row").textContent = removed ? "Hoàn lại" : "Xoá";
+  const removed = !row.classList.contains("is-removed");
+  row.outerHTML = rowHtml({ time: row.dataset.orig, orig: row.dataset.orig, removed });
+}
+
+// Chạm vào một giờ lễ thì hiện dấu X đỏ nhỏ bên cạnh để xoá; chạm chỗ khác thì ẩn.
+function setActiveRow(root, row) {
+  for (const r of root.querySelectorAll(".time-row.is-active")) if (r !== row) r.classList.remove("is-active");
+  row?.classList.add("is-active");
 }
 
 function addRow(fieldset) {
@@ -222,6 +231,10 @@ export function renderUpdateForm(root, { current, start = current, open = [], on
   root.addEventListener("click", (e) => {
     if (e.target.closest("summary")) scrollOnOpen(e.target.closest("summary"));
     else if (onClick(e, root, current)) changed();
+    else setActiveRow(root, e.target.closest(".time-row:not(.is-removed)"));
+  });
+  root.addEventListener("focusin", (e) => {
+    if (e.target.matches(".time-row select")) setActiveRow(root, e.target.closest(".time-row"));
   });
   root.addEventListener("change", changed);
   root.addEventListener("input", changed);
