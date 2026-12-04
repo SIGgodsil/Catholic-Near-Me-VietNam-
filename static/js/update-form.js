@@ -62,8 +62,6 @@ function rowHtml({ time, orig, removed }) {
     : `<button type="button" class="row-x" data-act="remove" aria-label="Xoá giờ lễ này"><span aria-hidden="true">×</span></button>`;
   return `
     <li class="time-row${removed ? " is-removed" : ""}" data-orig="${esc(orig)}">
-      <button type="button" class="drag-handle" aria-label="Kéo lên xuống để đổi thứ tự"${off}>
-        <span aria-hidden="true">⋮⋮</span></button>
       <span class="mass-no" aria-hidden="true"></span>
       <span class="time-pick">
         <select class="sel-h" aria-label="Giờ" required${off}>${options(hours, h, time ? "" : "Giờ")}</select>
@@ -197,58 +195,6 @@ function setActiveRow(root, row) {
   row?.classList.add("is-active");
 }
 
-// Kéo nút ⋮⋮ lên xuống để đổi chỗ giờ lễ. Hàng bị vượt qua trượt mượt vào chỗ mới (FLIP).
-// Phím mũi tên lên/xuống trên nút ⋮⋮ cũng đổi chỗ.
-function slide(el, fromY) {
-  if (!fromY || reducedMotion()) return;
-  el.animate([{ transform: `translateY(${fromY}px)` }, { transform: "translateY(0)" }],
-    { duration: 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
-}
-
-function swapWith(row, sib, up) {
-  const sibTop = sib.getBoundingClientRect().top;
-  const rowTop = row.getBoundingClientRect().top;
-  if (up) sib.before(row); else sib.after(row);
-  slide(sib, sibTop - sib.getBoundingClientRect().top);
-  return row.getBoundingClientRect().top - rowTop;
-}
-
-function startDrag(e, handle) {
-  const row = handle.closest(".time-row");
-  e.preventDefault();
-  handle.setPointerCapture(e.pointerId);
-  row.classList.add("is-dragging");
-  let lastY = e.clientY;
-  let offset = 0;
-  const move = (ev) => {
-    offset += ev.clientY - lastY;
-    lastY = ev.clientY;
-    const up = offset < 0;
-    const sib = up ? row.previousElementSibling : row.nextElementSibling;
-    if (sib && Math.abs(offset) > sib.offsetHeight / 2) offset -= swapWith(row, sib, up);
-    row.style.transform = `translateY(${offset}px)`;
-  };
-  const end = () => {
-    handle.removeEventListener("pointermove", move);
-    row.classList.remove("is-dragging");
-    row.style.transform = "";
-    slide(row, offset);
-  };
-  handle.addEventListener("pointermove", move);
-  handle.addEventListener("pointerup", end, { once: true });
-  handle.addEventListener("pointercancel", end, { once: true });
-}
-
-function moveByKey(e) {
-  const row = e.target.closest(".time-row");
-  const up = e.key === "ArrowUp";
-  const sib = up ? row.previousElementSibling : row.nextElementSibling;
-  if (!sib) return;
-  e.preventDefault();
-  slide(row, -swapWith(row, sib, up));
-  e.target.focus();
-}
-
 function addRow(fieldset) {
   fieldset.querySelector(".times").insertAdjacentHTML("beforeend", rowHtml({ time: "", orig: "", removed: false }));
   fieldset.querySelector(".time-row:last-child .sel-h").focus();
@@ -289,13 +235,6 @@ export function renderUpdateForm(root, { current, start = current, open = [], on
   });
   root.addEventListener("focusin", (e) => {
     if (e.target.matches(".time-row select")) setActiveRow(root, e.target.closest(".time-row"));
-  });
-  root.addEventListener("pointerdown", (e) => {
-    const handle = e.target.closest(".drag-handle");
-    if (handle && !handle.disabled) startDrag(e, handle);
-  });
-  root.addEventListener("keydown", (e) => {
-    if (e.target.matches(".drag-handle") && (e.key === "ArrowUp" || e.key === "ArrowDown")) moveByKey(e);
   });
   root.addEventListener("change", changed);
   root.addEventListener("input", changed);

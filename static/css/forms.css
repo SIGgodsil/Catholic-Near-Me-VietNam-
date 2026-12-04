@@ -65,19 +65,6 @@
 .mass-no::before { content: "Lễ " counter(le, upper-roman); }
 .time-row.is-removed .mass-no::before { content: "Đã bỏ"; color: var(--muted); font-weight: 400; }
 
-/* Nút kéo ⋮⋮: vùng bấm 40×48px; kéo lên xuống để đổi chỗ. */
-.drag-handle {
-  flex: none; width: 34px; min-height: var(--tap); padding: 0; border: 0; background: none;
-  color: var(--muted); font: inherit; font-size: 20px; letter-spacing: -3px; cursor: grab; touch-action: none;
-}
-.drag-handle:disabled { visibility: hidden; }
-.drag-handle:focus-visible { outline: 3px solid var(--user); outline-offset: 1px; border-radius: var(--r-xs); }
-.time-row.is-dragging {
-  z-index: 2; cursor: grabbing; box-shadow: var(--shadow-float); scale: 1.03;
-  transition: scale var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-}
-.time-row.is-dragging .drag-handle { cursor: grabbing; color: var(--accent); }
-
 /* Dấu X đỏ nhỏ: chỉ hiện ở giờ lễ đang chạm/chọn. Vòng tròn 32px nhưng vùng bấm 48px. */
 .row-x {
   flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0;
@@ -91,8 +78,8 @@
 }
 .time-row.is-active .row-x { opacity: 1; scale: 1; visibility: visible; transition-delay: 0s; }
 .row-x:focus-visible { outline: 3px solid var(--user); outline-offset: -2px; border-radius: 50%; }
-@media (prefers-reduced-motion: reduce) { .row-x, .time-row.is-dragging { transition: none; } }
-@media (max-width: 400px) {  /* 360–375px: ⋮⋮ + "Lễ VIII" + giờ:phút + X vừa một hàng */
+@media (prefers-reduced-motion: reduce) { .row-x { transition: none; } }
+@media (max-width: 400px) {  /* 360–375px: "Lễ VIII" + giờ:phút + X vừa một hàng */
   .mass-no { width: 48px; font-size: 16px; }
   .time-pick select { width: 62px; }
 }
