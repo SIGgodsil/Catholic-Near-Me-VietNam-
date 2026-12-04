@@ -5,6 +5,7 @@ from functools import lru_cache
 
 from .answer import schedule_groups
 from .db import all_masses, church_by_slug, churches, front_photos, photos_of
+from .admin_db import approved_at
 from .geo import within_radius
 from .schedule import next_mass_within, now_vn
 
@@ -130,8 +131,11 @@ def church_detail(slug: str, now: dt.datetime | None = None) -> dict | None:
         "parish_url": _clean(c.get("parish_url")),
         "mass_url": _clean(c.get("mass_url")),
         "mass_note": _clean(c.get("mass_note")),
+        "confession": _clean(c.get("confession")),
+        "adoration": _clean(c.get("adoration")),
         "summary": schedule_summary(_by_day(c["id"])),
         "next_mass": _next_mass(c["id"], now),
+        "updated_at": approved_at(c["church_id"]),  # có khi đã duyệt đề nghị cập nhật
     })
     # Tên trùng với nhà thờ khác: câu hỏi gửi chatbot phải kèm giáo phận, nếu không chatbot trả lời cả các nhà thờ cùng tên.
     out["name_ambiguous"] = _name_counts()[c["name_norm"]] > 1

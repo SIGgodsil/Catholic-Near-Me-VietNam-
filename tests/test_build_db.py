@@ -72,3 +72,40 @@ def test_front_photo_cover_or_daytime_facade(tmp_path, monkeypatch):
         assert front[pk[ids[1]]]["url"] == "https://e.org/bia2.jpg"  # ảnh bìa chọn tay vẫn được ưu tiên
     finally:
         db.front_photos.cache_clear()
+
+
+def test_rebuild_keeps_approved_updates_and_reports_conflicts(tmp_path):
+    from contextlib import closing
+
+    from src import admin_db
+
+    cid = _first_church_id()
+    admin = tmp_path / "admin.db"
+    with closing(admin_db.connect(admin)) as con:
+        con.execute("INSERT INTO church_updates VALUES (?, ?, 1, '2026-12-04T10:00:00+07:00')",
+                    (cid, '{"confession": "Thứ Bảy 16:00", "phone": "0909000000"}'))
+        con.execute("INSERT INTO church_updates VALUES ('khong-con', '{\"phone\": \"1\"}', 2, 'x')")
+        con.commit()
+    db, conflicts = tmp_path / "t.db", tmp_path / "conflicts.csv"
+    build(SOURCE_CSV, db, overrides_path=tmp_path / "none.csv", photos_path=tmp_path / "none.csv",
+          admin_db=admin, conflicts_path=conflicts)
+    con = sqlite3.connect(db)
+    assert con.execute("SELECT confession, phone FROM churches WHERE church_id = ?", (cid,)).fetchone() == (
+        "Thứ Bảy 16:00", "0909000000")
+    with open(conflicts, encoding="utf-8-sig") as f:
+        assert {r["truong"] for r in csv.DictReader(f)} == {"confession", "phone"}  # cả hai khác dữ liệu cào
+
+
+def test_build_falls_back_to_backup_csv(tmp_path):
+    cid = _first_church_id()
+    backup = tmp_path / "updates.csv"
+    with open(backup, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["church_id", "fields", "updated_at"])
+        w.writeheader()
+        w.writerow({"church_id": cid, "fields": '{"adoration": "Thứ Năm 19:00"}', "updated_at": "x"})
+    db = tmp_path / "t.db"
+    build(SOURCE_CSV, db, overrides_path=tmp_path / "none.csv", photos_path=tmp_path / "none.csv",
+          admin_db=tmp_path / "khong-co.db", updates_csv=backup)
+    assert not (tmp_path / "khong-co.db").exists()
+    con = sqlite3.connect(db)
+    assert con.execute("SELECT adoration FROM churches WHERE church_id = ?", (cid,)).fetchone() == ("Thứ Năm 19:00",)

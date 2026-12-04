@@ -2,19 +2,19 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Đề nghị cập nhật thông tin nhà thờ | Catholic Near Me</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 2h4v6h6v4h-6v10h-4V12H4V8h6z' fill='%231F3A5F'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/church.css">
+  <link rel="stylesheet" href="/css/forms.css">
 </head>
-<!-- Trang chờ. docs/plan_quan_tri.md sẽ thay bằng form thật (cùng tên file, cùng đường dẫn). -->
-<body class="page-request">
+<body class="page-form">
   <header class="topbar topbar--slim">
     <a id="back-link" class="back-link" href="/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
-      <span>Về bản đồ</span>
+      <span>Quay lại</span>
     </a>
     <a class="brand" href="/" aria-label="Catholic Near Me, về trang chủ">
       <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z"/></svg>
@@ -22,12 +22,10 @@
     </a>
   </header>
 
-  <main class="request">
-    <span class="request-badge"><i aria-hidden="true"></i>Đang phát triển</span>
-    <h1>Đề nghị cập nhật thông tin nhà thờ</h1>
-    <p class="request-lead">Tính năng này đang được phát triển. Sau này bạn có thể gửi đề nghị cập nhật giờ lễ, giờ giải tội,
-      chầu Thánh Thể và lược sử mà không cần tài khoản; thông tin sẽ được kiểm duyệt trước khi hiển thị.</p>
-    <div id="request-church" class="request-church" aria-live="polite"></div>
+  <main id="page" class="form-page" aria-live="polite">
+    <div class="sk sk-title"></div>
+    <div class="sk sk-line"></div>
+    <div class="sk sk-block"></div>
   </main>
 
   <script type="module" src="/js/request.js"></script>

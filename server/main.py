@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -21,7 +21,9 @@ from src.llm import LLMError
 from src.nearby import DEFAULT_RADIUS_KM, church_detail, find_nearby
 from src.schedule import TZ, UPCOMING_WINDOW_MIN, now_vn
 
+from .admin_api import router as admin_router
 from .nominatim import GeocodeError, geocode
+from .requests_api import router as requests_router
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -125,12 +127,6 @@ def church_page(slug: str, request: Request) -> HTMLResponse:
     return _church_page(slug, request)
 
 
-@app.get("/de-nghi-cap-nhat")
-def request_page() -> FileResponse:
-    """Trang chờ; docs/plan_quan_tri.md sẽ thay bằng form thật (cùng file, cùng đường dẫn)."""
-    return FileResponse(STATIC_DIR / "request.html", media_type="text/html")
-
-
 # Giữ endpoint tìm địa chỉ dù giao diện đã bỏ ô nhập địa chỉ (không gây hại, có thể dùng lại sau).
 @app.get("/api/geocode")
 def geocode_address(q: str = Query(min_length=3, max_length=200)) -> dict:
@@ -203,6 +199,9 @@ def chat(req: ChatRequest) -> dict:
                      for h in r.hits if h.slug and h.lat is not None and h.lon is not None],
     }
 
+
+app.include_router(requests_router)
+app.include_router(admin_router)
 
 # Đặt sau cùng để không che các route /api.
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")

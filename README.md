@@ -72,6 +72,9 @@ Không nên dùng `--reload`, vì trên Windows chế độ này đôi khi bị 
 | `GET /api/health` | Số nhà thờ, model, `llm`: `ok` nếu đã đặt `GEMINI_API_KEY`, `no_key` nếu chưa (không gọi Gemini để khỏi tốn hạn mức) |
 | `GET /api/churches/nearby?lat=&lon=&radius_km=3[&at=]` | Nhà thờ trong bán kính (tối đa 20 km), gần nhất trước, kèm `next_mass` nếu có lễ trong 2 giờ tới |
 | `GET /api/geocode?q=` | Tìm tọa độ từ địa chỉ (Nominatim) |
+| `GET /api/de-nghi/hien-tai?church=<slug>` | Dữ liệu hiện tại để điền sẵn form đề nghị cập nhật |
+| `POST /api/de-nghi` | Gửi đề nghị cập nhật (không cần tài khoản), vào thẳng hàng chờ duyệt. Tối đa 5 đề nghị/giờ mỗi IP |
+| `/api/quan-tri/...` | API trang quản trị, cần đăng nhập (xem mục "Đề nghị cập nhật và trang quản trị") |
 | `POST /api/chat` | `{message, context?, lat?, lon?, radius_km?}` → `{reply, status, context, table, churches}`. `context` là ngữ cảnh server trả ở câu trước, trình duyệt gửi lại nguyên văn; bỏ đi là bắt đầu hội thoại mới |
 
 Tài liệu tự sinh xem tại http://localhost:8000/docs.
@@ -87,6 +90,25 @@ Tài liệu tự sinh xem tại http://localhost:8000/docs.
 | `CHURCH_CSV` / `CHURCH_DB` | xem `src/config.py` | Dataset nguồn / file SQLite |
 | `NOMINATIM_CONTACT` | trống | Email liên hệ gắn vào User-Agent (Nominatim khuyến khích) |
 | `NOMINATIM_VIEWBOX` | vùng TP.HCM | Vùng ưu tiên khi tìm địa chỉ |
+| `ADMIN_PASSWORD`, `ADMIN_SECRET_KEY` | trống | Bật trang `/quan-tri`. Thiếu một trong hai thì trang trả 503. `ADMIN_SECRET_KEY` là chuỗi ngẫu nhiên dài, dùng để ký cookie đăng nhập |
+| `ADMIN_DB` | `data/admin.db` | Nơi lưu đề nghị và dữ liệu đã duyệt |
+| `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `SITE_URL` | trống | Gửi thư báo kết quả duyệt cho người gửi có để lại email (ví dụ Gmail App Password hoặc Brevo). Thiếu `SMTP_HOST` thì nội dung thư chỉ ghi ra log server |
+
+Không đưa giá trị các biến này vào code hay Git.
+
+## Đề nghị cập nhật và trang quản trị
+
+- Trên trang nhà thờ, nút "Đề nghị cập nhật" mở form `/de-nghi-cap-nhat?church=<slug>` đã điền sẵn dữ liệu hiện tại.
+  Người gửi chỉ sửa chỗ sai rồi bấm Gửi: không tài khoản, không xác nhận email, không ô nào bắt buộc.
+- Admin mở `/quan-tri` (đăng nhập bằng `ADMIN_PASSWORD`, dùng được trên điện thoại) để Duyệt, Sửa rồi duyệt, Từ chối
+  hoặc Hoàn tác. Duyệt xong, trang nhà thờ, bản đồ và chatbot dùng dữ liệu mới ngay.
+- `data/admin.db` là nguồn gốc của dữ liệu đã duyệt (Git bỏ qua file này vì có email người gửi). Mỗi lần chạy
+  `build_db.py`, dữ liệu đã duyệt được áp lại lên dữ liệu cào; chỗ nào khác dữ liệu cào được ghi vào
+  `data/interim/admin_conflicts.csv` để biết giáo xứ có thể đã đổi giờ.
+- **Tắt server trước khi chạy `build_db.py`** (Windows không thay được file DB đang mở).
+- Sao lưu: `.venv\Scripts\python.exe scripts\export_updates.py` xuất dữ liệu đã duyệt (không có thông tin người
+  gửi) ra `data/processed/church_updates.csv` để commit; `build_db.py` dùng file này khi máy chưa có `admin.db`.
+  Muốn giữ cả lịch sử đề nghị thì chép `data/admin.db` định kỳ.
 
 ## Cập nhật dataset
 
@@ -171,14 +193,18 @@ chatbot/
   run.ps1              chạy server
   server/main.py       FastAPI: API + phục vụ static/
   server/nominatim.py  proxy Nominatim (rate limit, cache)
+  server/requests_api.py, admin_api.py  đề nghị cập nhật công khai, trang quản trị /quan-tri
   static/              index.html, css/style.css, js/ (app, map, popup, chat, api, format, state)
   scripts/build_db.py  CSV → data/churches.db
+  scripts/export_updates.py  sao lưu dữ liệu đã duyệt ra CSV
   src/                 logic dùng chung (chatbot, tìm kiếm, khoảng cách, lịch lễ)
     config.py, normalize.py, extract.py, context.py, db.py, answer.py, bot.py
     faith.py           câu hỏi chung về đạo Công giáo
     llm.py             gọi Gemini API (REST qua httpx)
     geo.py             Haversine, lọc bán kính
     nearby.py          dữ liệu nhà thờ cho bản đồ
+    admin_db.py        đề nghị cập nhật, dữ liệu đã duyệt (data/admin.db)
+    mailer.py          thư báo kết quả duyệt
     schedule.py        lễ sắp diễn ra (Asia/Ho_Chi_Minh)
   tests/               pytest + eval.py (gọi Gemini thật, tốn hạn mức)
 ```

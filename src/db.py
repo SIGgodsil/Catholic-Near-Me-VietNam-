@@ -65,7 +65,7 @@ class SearchResult:
     name_missing: bool = False   # chỉ khi lý do không tìm thấy là tên nhà thờ thì mới gợi ý tên gần giống
 
 
-def _connect() -> sqlite3.Connection:
+def connect() -> sqlite3.Connection:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Chưa có {DB_PATH}. Chạy scripts/build_db.py trước.")
     con = sqlite3.connect(DB_PATH, check_same_thread=False)
@@ -75,7 +75,7 @@ def _connect() -> sqlite3.Connection:
 
 @lru_cache(maxsize=1)
 def _churches() -> list[dict]:
-    with _connect() as con:
+    with connect() as con:
         rows = [dict(r) for r in con.execute("SELECT * FROM churches ORDER BY parish_name")]
     for r in rows:
         r["districts_set"] = [d for d in r["districts_norm"].split("|") if d]
@@ -110,7 +110,7 @@ def church_by_church_id(church_id: str) -> dict | None:
 def photos_of(church_pk: int) -> list[dict]:
     """Ảnh theo thứ tự hiển thị, vị trí 1 là ảnh bìa. DB cũ chưa có bảng ảnh thì trả rỗng."""
     try:
-        with _connect() as con:
+        with connect() as con:
             rows = con.execute(
                 "SELECT url, credit, page_url, width, height FROM church_photos WHERE church_id = ?"
                 " ORDER BY position LIMIT 10", (church_pk,)).fetchall()
@@ -129,7 +129,7 @@ def front_photos() -> dict[int, dict]:
     """
     out: dict[int, dict] = {}
     try:
-        with _connect() as con:
+        with connect() as con:
             rows = con.execute(
                 "SELECT church_id, url, credit, page_url, width, height FROM church_photos ORDER BY church_id,"
                 " CASE WHEN position = 1 AND COALESCE(kind, '') NOT IN"
@@ -147,7 +147,7 @@ def front_photos() -> dict[int, dict]:
 def all_masses() -> dict[int, list[tuple[int, int, str]]]:
     """id nhà thờ -> [(thứ, phút từ 0:00, 'H:MM')], sắp theo thứ rồi giờ."""
     out: dict[int, list[tuple[int, int, str]]] = {}
-    with _connect() as con:
+    with connect() as con:
         for r in con.execute("SELECT church_id, dow, minutes, time FROM masses ORDER BY church_id, dow, minutes"):
             out.setdefault(r["church_id"], []).append((r["dow"], r["minutes"], r["time"]))
     return out
@@ -255,7 +255,7 @@ def _masses(church_ids: list[int], f: Filters) -> dict[int, dict[int, list[str]]
         params.append(f.time_to)
     sql += " ORDER BY church_id, dow, minutes"
     out: dict[int, dict[int, list[str]]] = {}
-    with _connect() as con:
+    with connect() as con:
         for r in con.execute(sql, params):
             out.setdefault(r["church_id"], {}).setdefault(r["dow"], []).append(r["time"])
     return out
