@@ -2,7 +2,7 @@
 // trang chi tiết: vị trí nhà thờ đang xem). Bấm tên nhà thờ trong câu trả lời: mở trang chi tiết và
 // ghim bản đồ trang chủ tới nhà thờ đó (khi quay lại). Nội dung chat giữ qua các trang trong cùng phiên.
 // Khung chat được dựng bằng JS để trang chủ và trang chi tiết không phải lặp markup.
-import { churchUrl, esc, formatDistance, safeUrl } from "./format.js";
+import { churchAskName, churchUrl, esc, formatDistance, safeUrl } from "./format.js";
 import { state } from "./state.js";
 
 const CONTEXT_KEY = "cnm-chat-context"; // ngữ cảnh câu hỏi nối tiếp do server trả về
@@ -12,18 +12,25 @@ const FOCUS_KEY = "focusChurch"; // nhà thờ cần ghim trên bản đồ tran
 const CHURCH_PATH_RE = /^\/nha-tho\/[a-z0-9-]+$/;
 const REQUEST_TIMEOUT_MS = 150_000;
 const SLOW_HINT_MS = 12_000;
-const EXAMPLES = [
-  "Giờ lễ nhà thờ Tân Định?",
-  "Nhà thờ nào gần tôi có lễ tối nay?",
-  "Lễ sáng Chúa Nhật ở Gò Vấp",
-  "Nhà thờ trên đường Lê Văn Sỹ",
-  "Mùa Vọng là gì?",
-];
+// Câu hỏi gợi ý khi người dùng chưa mở nhà thờ nào.
+const EXAMPLES = ["Nhà thờ nào gần tôi có lễ tối nay?", "Giờ lễ nhà thờ Tân Định?", "Mùa Vọng là gì?"];
+
+// Đang mở một nhà thờ (popup/thẻ trên bản đồ hoặc trang chi tiết): gợi ý hỏi về chính nhà thờ đó.
+// Mẫu câu giống mục "Câu hỏi thường gặp" ở trang chi tiết (đã thử với chatbot thật).
+function suggestions() {
+  if (!state.church?.name) return EXAMPLES;
+  const name = churchAskName(state.church);
+  return [
+    `Chúa Nhật nhà thờ ${name} có lễ mấy giờ?`,
+    `Hôm nay nhà thờ ${name} còn lễ nào không?`,
+    `Tối ngày thường nhà thờ ${name} có lễ lúc mấy giờ?`,
+  ];
+}
 
 const CHAT_MARKUP = `
   <button id="chat-fab" class="chat-fab fx-ripple" type="button" aria-controls="chat-panel" aria-expanded="false">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 6v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>
-    <span>Hỏi giờ lễ</span>
+    <span>Hỏi thêm</span>
   </button>
   <section id="chat-panel" class="chat-panel" aria-label="Trợ lý giờ lễ" hidden>
     <header class="chat-header">
@@ -193,13 +200,28 @@ function addMessage(role, html, extraClass = "") {
   return div;
 }
 
+function welcomeHtml() {
+  const chips = suggestions()
+    .map((q) => `<button type="button" class="chat-chip fx-ripple">${esc(q)}</button>`)
+    .join("");
+  return `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 7 giáo phận miền Nam (theo dữ liệu có sẵn).</p>
+     <p class="chat-hint">Chat có thể trả lời các thông tin khác về Công giáo.</p>
+     <p>Bạn có thể hỏi:</p><div class="chat-chips">${chips}</div>`;
+}
+
 function welcome() {
-  const chips = EXAMPLES.map((q) => `<button type="button" class="chat-chip fx-ripple">${esc(q)}</button>`).join("");
-  addMessage(
-    "bot",
-    `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 7 giáo phận miền Nam (theo dữ liệu có sẵn), và trả lời các câu hỏi chung về đạo Công giáo.</p>
-     <p>Bạn có thể hỏi:</p><div class="chat-chips">${chips}</div>`,
-  );
+  addMessage("bot", welcomeHtml(), "msg-welcome");
+}
+
+// Mở lại khung chat: câu hỏi gợi ý theo nhà thờ người dùng đang mở lúc này.
+function refreshWelcome() {
+  // Lời chào lưu từ bản cũ chưa có lớp msg-welcome: nhận ra qua các nút gợi ý ở tin đầu tiên.
+  const first = els.log.firstElementChild;
+  const msg = els.log.querySelector(".msg-welcome") || (first?.querySelector(".chat-chips") ? first : null);
+  if (!msg) return;
+  msg.classList.add("msg-welcome");
+  msg.innerHTML = welcomeHtml();
+  saveLog();
 }
 
 els.log.addEventListener("click", (e) => {
@@ -360,6 +382,7 @@ function open() {
   els.fab.setAttribute("aria-expanded", "true");
   updateSubtitle();
   if (!els.log.children.length) welcome();
+  else refreshWelcome();
   // Điện thoại: không bật bàn phím ngay để người dùng thấy các câu hỏi gợi ý trước.
   if (phone.matches) els.panel.querySelector(".chat-icon-btn--close")?.focus({ preventScroll: true });
   else els.input.focus();
@@ -413,6 +436,7 @@ els.panel.addEventListener("keydown", (e) => {
 // API công khai: mở cửa sổ chat và tự gửi câu hỏi (chip "Câu hỏi thường gặp" ở trang chi tiết).
 export function askInChat(question) {
   if (els.panel.hidden) open();
+  else refreshWelcome();
   if (els.panel.classList.contains("is-minimized")) toggleMinimize();
   ask(question);
 }

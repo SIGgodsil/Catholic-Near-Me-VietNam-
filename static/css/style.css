@@ -522,6 +522,7 @@ body.is-pinning .legend, body.is-pinning .chat-fab { opacity: 0; pointer-events:
 .msg-bot.is-error { background: var(--upcoming-faint); border-color: #f0c4bf; color: #7a1710; }
 .msg em { color: var(--muted); }
 
+.chat-hint { padding: 6px 10px; background: var(--accent-faint); border-left: 3px solid var(--accent); border-radius: 6px; font-weight: 600; }
 .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chat-chip {
   padding: 7px 14px; font: inherit; font-size: 15px; color: var(--accent);

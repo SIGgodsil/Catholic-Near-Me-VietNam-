@@ -93,7 +93,7 @@ export function createMap(element, { onChurchSelect, onPinTap, useCard = () => f
         .bindPopup(() => popupHtml(c), { maxWidth: 340, minWidth: 280, autoPanPaddingTopLeft: [20, 20], className: "pp-popup" })
         .on("popupopen", () => {
           marker.getElement()?.querySelector(".pin")?.classList.add("is-active");
-          onChurchSelect?.(c.id);
+          onChurchSelect?.(c.id, c);
         })
         .on("popupclose", () => {
           marker.getElement()?.querySelector(".pin")?.classList.remove("is-active");

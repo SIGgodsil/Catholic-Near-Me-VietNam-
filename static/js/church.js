@@ -1,7 +1,7 @@
 // Trang thông tin một nhà thờ: /nha-tho/<slug>.
 import { fetchChurch, fetchChurchById } from "./api.js";
 import {
-  LITURGY_NOTE, churchUrl, directionsUrl, esc, formatDistance, nextMassHtml, parishIfDifferent, safeUrl, shortTime,
+  LITURGY_NOTE, churchAskName, churchUrl, directionsUrl, esc, formatDistance, nextMassHtml, parishIfDifferent, safeUrl, shortTime,
   formatPhone, telHref, validPhone,
 } from "./format.js";
 import { copyLink, reducedMotion, replay, toast } from "./fx.js";
@@ -177,11 +177,9 @@ function infoHtml(c) {
     </section>`;
 }
 
-// Mẫu câu đã thử với chatbot thật (xem commit). Tên trùng với nhà thờ khác thì kèm giáo phận,
-// nếu không chatbot trả lời cả các nhà thờ cùng tên ở giáo phận khác.
+// Mẫu câu đã thử với chatbot thật (xem commit).
 function faqQuestions(c) {
-  const short = c.name.replace(/^(nhà thờ|giáo xứ)\s+/iu, "");
-  const name = c.name_ambiguous && c.diocese ? `${short} (${c.diocese})` : short;
+  const name = churchAskName(c);
   return [
     `Chúa Nhật nhà thờ ${name} có lễ mấy giờ?`,
     `Hôm nay nhà thờ ${name} còn lễ nào không?`,
@@ -264,6 +262,7 @@ function render(c) {
   wireActions(c);
   // Trợ lý dùng vị trí nhà thờ này làm ngữ cảnh cho câu hỏi "gần đây".
   if (c.lat != null) state.location = { lat: c.lat, lon: c.lon, label: c.name, chatLabel: "Đang hỏi quanh" };
+  state.church = c; // câu hỏi gợi ý trong khung chat theo nhà thờ này
 }
 
 function wirePhotos(c) {

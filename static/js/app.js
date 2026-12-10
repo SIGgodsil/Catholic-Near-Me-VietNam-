@@ -107,7 +107,13 @@ const radiusText = () => formatDistance(radiusKm);
 const phoneQuery = matchMedia("(max-width: 860px)");
 const isPhone = () => phoneQuery.matches;
 
-const map = createMap(els.mapEl, { onChurchSelect: highlightListItem, onPinTap: showMapCard, useCard: isPhone, isSaved });
+// Nhà thờ đang mở trong popup/thẻ: chatbot gợi ý câu hỏi về nhà thờ này.
+function selectChurch(id, c = null) {
+  highlightListItem(id);
+  state.church = c;
+}
+
+const map = createMap(els.mapEl, { onChurchSelect: selectChurch, onPinTap: showMapCard, useCard: isPhone, isSaved });
 
 // ---------- Chuyển màn hình Danh sách | Bản đồ (điện thoại) ----------
 
@@ -146,6 +152,7 @@ function mapCardHtml(c) {
 
 function showMapCard(c, { pan = true } = {}) {
   cardChurchId = c.id;
+  state.church = c;
   els.mapCard.innerHTML = mapCardHtml(c);
   els.mapCard.hidden = false;
   if (!pan) return;
@@ -164,6 +171,7 @@ function hideMapCard() {
   els.mapCard.hidden = true;
   els.mapCard.innerHTML = "";
   cardChurchId = null;
+  state.church = null;
   map.setActive(null);
 }
 

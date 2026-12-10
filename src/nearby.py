@@ -72,7 +72,7 @@ def _next_mass(church_pk: int, now: dt.datetime) -> dict | None:
 
 def church_json(c: dict, distance_km: float, now: dt.datetime) -> dict:
     """Dữ liệu gọn cho bản đồ và danh sách ở trang chủ; phần còn lại nằm ở API chi tiết."""
-    return _compact({
+    out = _compact({
         "id": c["id"],
         "church_id": c["church_id"],
         "slug": c["slug"],
@@ -86,6 +86,11 @@ def church_json(c: dict, distance_km: float, now: dt.datetime) -> dict:
         "next_mass": _next_mass(c["id"], now),
         "photo": front_photos().get(c["id"]),  # ảnh chính diện cho thẻ popup trên bản đồ
     })
+    # Tên trùng: câu hỏi gợi ý của chatbot phải kèm giáo phận (như trang chi tiết).
+    if _name_counts()[c["name_norm"]] > 1:
+        out["name_ambiguous"] = True
+        out["diocese"] = _clean(c.get("diocese"))
+    return out
 
 
 def find_nearby(lat: float, lon: float, radius_km: float = DEFAULT_RADIUS_KM,

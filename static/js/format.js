@@ -49,6 +49,13 @@ export function directionsUrl(lat, lon) {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
 }
 
+// Tên nhà thờ dùng trong câu hỏi gửi chatbot. Tên trùng với nhà thờ khác thì kèm giáo phận,
+// nếu không chatbot trả lời cả các nhà thờ cùng tên ở giáo phận khác.
+export function churchAskName(c) {
+  const short = c.name.replace(/^(nhà thờ|giáo xứ)\s+/iu, "");
+  return c.name_ambiguous && c.diocese ? `${short} (${c.diocese})` : short;
+}
+
 export function churchUrl(slug) {
   return `/nha-tho/${encodeURIComponent(slug)}`;
 }
