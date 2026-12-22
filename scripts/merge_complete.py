@@ -37,6 +37,8 @@ DIOCESE_NAMES = {
     "ba-ria": "Giáo phận Bà Rịa",
     "phu-cuong": "Giáo phận Phú Cường",
     "my-tho": "Giáo phận Mỹ Tho",
+    "phan-thiet": "Giáo phận Phan Thiết",
+    "da-lat": "Giáo phận Đà Lạt",
 }
 PARISH_COLS = ("parish_name", "parish_address", "parish_url")
 

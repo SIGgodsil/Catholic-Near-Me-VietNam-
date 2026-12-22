@@ -1,0 +1,193 @@
+﻿church_id,icath_name,icath_deanery,icath_address,gpdl_id,gpdl_name,gpdl_deanery,gpdl_address,match,note,filled,mass_differs
+icath:b-sumrac-bao-loc-da-lat,B’ SUMRĂC,Bảo Lộc,"Phường 2 Bảo Lộc, Tỉnh Lâm Đồng",b-sumrac-bao-loc,B'Sumrăc,Bảo Lộc,"Xã Lộc Tân, Bảo Lộc",tên,,,yes
+icath:bdor-bao-loc-da-lat,B'Đơr,Bảo Lộc,"Xã Bảo Lâm 2, Tỉnh Lâm Đồng",b-dor-bao-loc,B'Dơr,Bảo Lộc,"Xã Lộc An, Bảo Lâm",tên,,,
+icath:bkeh-bao-loc-da-lat,B’Kẻh,Bảo Lộc,"Thôn 4, xã Lộc Ngãi, Bảo Lâm",giao-ho-b-keh-bao-loc,B'Kẻh,Bảo Lộc,"Thôn 4, xã Lộc Ngãi, Bảo Lâm",tên,,,
+icath:bao-loc-bao-loc-da-lat,BẢO LỘC,Bảo Lộc,"715 Trần Phú, Phường B’Lao, Tỉnh Lâm Đồng",bao-loc-bao-loc,Bảo Lộc,Bảo Lộc,"P. Blao, Bảo Lộc",tên,,,yes
+icath:da-lo-nghet-bao-loc-da-lat,Dà Lơ-Ngềt,Bảo Lộc,"50 Lê Phụng Hiểu, 3 Bảo Lộc, Lâm Đồng, Việt Nam",giao-so-da-lo-nghet-bao-loc,Đạ Lơ Nghệt,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tay,"Dà Lơ-Ngềt, Lộc Châu",mass,
+icath:da-minh-bao-loc-da-lat,Đa Minh,Bảo Lộc,"64 Xuân Diệu, Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",da-minh-bao-loc,Đa Minh,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tên,,,
+icath:da-nghich-bao-loc-da-lat,Đạ Nghịch,Bảo Lộc,"Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:dai-loc-bao-loc-da-lat,Đại Lộc,Bảo Lộc,"Xã Bảo Lâm 3, Tỉnh Lâm Đồng",dai-loc-bao-loc,Đại Lộc,Bảo Lộc,"Xã Lộc Thành, Bảo Lâm",tên,,,yes
+icath:duc-giang-bao-loc-da-lat,Đức Giang,Bảo Lộc,"Xã Bảo Lâm 2, Tỉnh Lâm Đồng",duc-giang-bao-loc,Đức Giang,Bảo Lộc,"Xã Lộc Đức, Bảo Lâm",tên,,,
+icath:duc-me-hang-cuu-giup-bao-loc-da-lat,Đức Mẹ Hằng Cứu Giúp,Bảo Lộc,"Lộc Thọ, Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",me-hang-cuu-giup-bao-loc,Mẹ Hằng Cứu Giúp,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tay,"Lộc Châu, trùng số giờ lễ",,
+icath:duc-thanh-bao-loc-da-lat,Đức Thanh,Bảo Lộc,"Xã Bảo Lâm 2, Tỉnh Lâm Đồng",duc-thanh-bao-loc,Đức Thanh,Bảo Lộc,"Xã Lộc Đức, Bảo Lâm",tên,,,
+icath:gh-giuse-doi-doi-bao-loc-da-lat,Gh Giuse (Đồi Dổi),Bảo Lộc,"Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",giao-ho-giuse-doi-doi-bao-loc,Giuse (Đồi Dổi),Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,,
+icath:martino-bao-loc-da-lat,Giáo sở Martino,Bảo Lộc,"Trần Phú, Lộc Thọ, Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",giao-so-martino-bao-loc,Martinô,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tay,Lộc Châu,,yes
+icath:gioan-bao-loc-da-lat,Gioan,Bảo Lộc,"Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",gioan-bao-loc,Gioan,Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,,yes
+icath:chan-loc-bao-loc-da-lat,Chân Lộc,Bảo Lộc,"72 Nguyễn Văn Trỗi, Phường 2 Bảo Lộc, Tỉnh Lâm Đồng",chan-loc-bao-loc,Chân Lộc,Bảo Lộc,"Phường 2, Bảo Lộc",tên,,,
+icath:kito-vua-bao-loc-da-lat,Chúa Kitô Vua,Bảo Lộc,"Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",chua-kito-vua-bao-loc,Chúa Kitô Vua,Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,,
+icath:hien-linh-bla-bao-loc-da-lat,Hiển Linh (B’LÁ),Bảo Lộc,"Xã Bảo Lâm 4, Tỉnh Lâm Đồng",b-la-bao-loc,B'Lá,Bảo Lộc,"Xã B'Lá, Bảo Lâm",tên,,,yes
+icath:hiep-phat-ane-de-bao-loc-da-lat,Hiệp Phát (Anê Đê),Bảo Lộc,"Thôn 13, Xã Bảo Lâm 1, Tỉnh Lâm Đồng",hiep-phat-ane-de-bao-loc,Hiệp Phát (Anê Đê),Bảo Lộc,Xã Lộc Ngãi. Bảo Lâm,tên,,,
+icath:hoa-phat-bao-loc-da-lat,Hòa Phát,Bảo Lộc,"57 Nguyễn Đình Chiểu, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",hoa-phat-bao-loc,Hòa Phát,Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,,
+icath:la-vang-bao-loc-da-lat,La Vang,Bảo Lộc,"Phường 2 Bảo Lộc, Tỉnh Lâm Đồng",la-vang-bao-loc,La Vang,Bảo Lộc,"Xã Đambri, Bảo Lộc",tên,,,yes
+icath:lam-phat-bao-loc-da-lat,Lâm Phát,Bảo Lộc,"Xã Bảo Lâm 1, Tỉnh Lâm Đồng",lam-phat-bao-loc,Lâm Phát,Bảo Lộc,"Xã Lộc Ngãi, Bảo Lâm",tên,,,
+icath:le-bao-tinh-loc-chau-bao-loc-da-lat,Lê Bảo Tịnh (Lộc Châu),Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",le-bao-tinh-lc-bao-loc,Lê Bảo Tịnh LC.,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tay,LC = Lộc Châu,,
+icath:le-bao-tinh-bao-loc-da-lat,Lê Bảo Tịnh (Lộc Ngãi),Bảo Lộc,Thôn 8 – Lộc Ngãi – Bảo Lâm - Lâm Đồng,le-bao-tinh-ln-bao-loc,Lê Bảo Tịnh LN.,Bảo Lộc,"Xã Lộc Ngãi, Bảo Lâm",tay,LN = Lộc Ngãi,,
+icath:loc-an-bao-loc-da-lat,Lộc An,Bảo Lộc,"Xã Bảo Lâm 2, Tỉnh Lâm Đồng",loc-an-bao-loc,Lộc An,Bảo Lộc,"Xã Lộc An, Bảo Lâm",tên,,,
+icath:loc-bao-loc-bac-bao-loc-da-lat,Lộc Bảo – Lộc Bắc,Bảo Lộc,"Xã Bảo Lâm 5, Tỉnh Lâm Đồng",loc-bac-loc-bao-bao-loc,Lộc Bắc – Lộc Bảo,Bảo Lộc,"Xã Lộc Bắc, Bảo Lâm",tên,,,
+icath:loc-duc-bao-loc-da-lat,Lộc Đức,Bảo Lộc,"Xã Bảo Lâm 2, Tỉnh Lâm Đồng",loc-duc-bao-loc,Lộc Đức,Bảo Lộc,"Xã Lộc Đức, Bảo Lâm",tên,,,
+icath:loc-nam-bao-loc-da-lat,Lộc Nam,Bảo Lộc,"Bảo Lâm 3, Lâm Đồng, Việt Nam",loc-nam-bao-loc,Lộc Nam,Bảo Lộc,"Xã Lộc Nam, Bảo Lâm",tay,nhà thờ giáo xứ,,yes
+icath:loc-phu-loc-lam-bao-loc-da-lat,Lộc Phú – Lộc Lâm,Bảo Lộc,"Xã Lộc Phú, Bảo Lâm",giao-ho-loc-phu-loc-lam-bao-loc,Lộc Phú – Lộc Lâm,Bảo Lộc,"Xã Lộc Phú, Bảo Lâm",tên,,mass,
+icath:me-thien-chua-bao-loc-da-lat,Mẹ Thiên Chúa,Bảo Lộc,"58 Ngô Tất Tố, Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",me-thien-chua-bao-loc,Mẹ Thiên Chúa,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tên,,,yes
+icath:me-vo-nhiem-bao-loc-da-lat,Mẹ Vô Nhiễm,Bảo Lộc,"Lý Thường Kiệt, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",me-vo-nhiem-bao-loc,Mẹ Vô Nhiễm,Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,,
+icath:minh-rong-bao-loc-da-lat,Minh Rồng,Bảo Lộc,"Xã Bảo Lâm 1, Tỉnh Lâm Đồng",minh-rong-bao-loc,Minh Rồng,Bảo Lộc,"Tt. Lộc Thắng, Bảo Lâm",tên,,,yes
+icath:nam-phuong-bao-loc-da-lat,Nam Phương,Bảo Lộc,"182 Một Tháng Năm, Phường B’Lao, Tỉnh Lâm Đồng",nam-phuong-bao-loc,Nam Phương,Bảo Lộc,"P. Blao, Bảo Lộc",tên,,,yes
+icath:phuc-loc-bao-loc-da-lat,Phúc Lộc,Bảo Lộc,"245 Trần Phú, Phường B’Lao, Tỉnh Lâm Đồng",phuc-loc-bao-loc,Phúc Lộc,Bảo Lộc,"P. Lộc Sơn, Bảo Lộc",tên,,,yes
+icath:quang-lam-bao-loc-da-lat,Quảng Lâm,Bảo Lộc,"Xã Bảo Lâm 1, Tỉnh Lâm Đồng",quang-lam-bao-loc,Quảng Lâm,Bảo Lộc,"Xã Lộc Quảng, Bảo Lâm",tên,,,
+icath:suoi-mo-bao-loc-da-lat,Suối Mơ,Bảo Lộc,"Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",suoi-mo-bao-loc,Suối Mơ,Bảo Lộc,"Xã Đại Lào, Bảo Lộc",tên,,,yes
+icath:tan-binh-bao-loc-da-lat,Tân Bình,Bảo Lộc,"thôn Tân Bình, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",tan-binh-bao-loc,Tân Bình,Bảo Lộc,"Xã Lộc Thanh, Bảo Lộc",tên,,,yes
+icath:tan-bui-bao-loc-da-lat,Tân Bùi,Bảo Lộc,"Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",tan-bui-bao-loc,Tân Bùi,Bảo Lộc,"Xã Lộc Châu, Bảo Lộc",tên,,,yes
+icath:tan-ha-bao-loc-da-lat,Tân Hà,Bảo Lộc,"54a Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",tan-ha-bao-loc,Tân Hà,Bảo Lộc,"P. Lộc Tiến, Bảo Lộc",tên,,,yes
+icath:tan-hoa-bao-loc-da-lat,Tân Hóa,Bảo Lộc,"Phường B’Lao, Tỉnh Lâm Đồng",tan-hoa-bao-loc,Tân Hóa,Bảo Lộc,"Xã Lộc Nga, Bảo Lộc",tên,,,
+icath:tan-lac-bao-loc-da-lat,Tân Lạc,Bảo Lộc,"Xã Bảo Lâm 2, Tỉnh Lâm Đồng",tan-lac-bao-loc,Tân Lạc,Bảo Lộc,"Xã Tân Lạc, Bảo Lâm",tên,,,
+icath:tan-rai-bao-loc-da-lat,Tân Rai,Bảo Lộc,"Khu 3B, Xã Bảo Lâm 1, Tỉnh Lâm Đồng",tan-rai-bao-loc,Tân Rai,Bảo Lộc,"Tt. Lôc Thắng, Bảo Lâm",tên,,,
+icath:tan-thanh-bao-loc-da-lat,Tân Thanh,Bảo Lộc,"Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",tan-thanh-bao-loc,Tân Thanh,Bảo Lộc,"Xã Lộc Thanh, Bảo Lộc",tên,,,
+icath:thanh-mau-bao-loc-da-lat,Thánh Mẫu,Bảo Lộc,"571 Nguyễn Văn Cừ, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",thanh-mau-bao-loc,Thánh Mẫu,Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,,yes
+icath:thanh-tam-loc-tien-bao-loc-da-lat,Thánh Tâm (Lộc Tiến),Bảo Lộc,"Nguyễn Tri Phương, Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",thanh-tam-loc-tien-bao-loc,Thánh Tâm Lộc Tiến,Bảo Lộc,"P. Lộc Tiến, Bảo Lộc",tên,,,yes
+icath:thanh-tam-loc-phat-bao-loc-da-lat,Thánh Tâm Lộc Phát,Bảo Lộc,"Phường Lộc Phát, Thành phố Bảo Lộc, Tỉnh Lâm Đồng",thanh-tam-loc-phat-bao-loc,Thánh Tâm Lộc Phát,Bảo Lộc,"P. Lộc Phát, Bảo Lộc",tên,,mass,
+icath:thanh-xa-bao-loc-da-lat,Thanh Xá,Bảo Lộc,"Phường B’Lao, Tỉnh Lâm Đồng",thanh-xa-bao-loc,Thanh Xá,Bảo Lộc,"Xã Lộc Nga, Bảo Lộc",tên,,,
+icath:thanh-xuan-bao-loc-da-lat,Thanh Xuân,Bảo Lộc,"Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",thanh-xuan-bao-loc,Thanh Xuân,Bảo Lộc,"Xã Lộc Thanh, Bảo Lộc",tên,,,
+icath:thien-loc-bao-loc-da-lat,Thiện Lộc,Bảo Lộc,"193 Chu Văn An, Phường 2 Bảo Lộc, Tỉnh Lâm Đồng",thien-loc-bao-loc,Thiện Lộc,Bảo Lộc,"P. 2, Bảo Lộc",tên,,,yes
+icath:thuong-thanh-bao-loc-da-lat,Thượng Thanh,Bảo Lộc,"Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",thuong-thanh-bao-loc,Thượng Thanh,Bảo Lộc,"Xã Lộc Thanh, Bảo Lộc",tên,,,
+icath:duc-me-an-binh-bao-loc-da-lat,Tượng đài Đức Mẹ An Bình,Bảo Lộc,"Đèo Bảo Lộc, Xã Đạ Huoai 2, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:vinh-son-liem-bao-loc-da-lat,Vinh Sơn Liêm,Bảo Lộc,"Phan Châu Trinh, Phường 3 Bảo Lộc, Tỉnh Lâm Đồng",vinh-son-liem-bao-loc,Vinh Sơn Liêm,Bảo Lộc,"P. Lộc Tiến, Bảo Lộc",tên,,,yes
+icath:b-nat-di-linh-da-lat,B’ Nát,Di Linh,"Xã Đinh Trang Thượng, Tỉnh Lâm Đồng",b-lat-di-linh,B'Lát,Di Linh,"Xã Tân Lâm, Di Linh",tay,trùng lịch lễ,,
+icath:di-linh-di-linh-da-lat,Di Linh,Di Linh,"Xã Di Linh, Tỉnh Lâm Đồng",di-linh-di-linh,Di Linh,Di Linh,"Tt. Di Linh, Di Linh",tên,,,yes
+icath:da-loc-di-linh-da-lat,Đa Lộc,Di Linh,"QL20, Xuân Thọ, Phường Xuân Trường - Đà Lạt, Tỉnh Lâm Đồng",da-loc-da-lat,Đa Lộc,Đà Lạt,"Xã Xuân Thọ, Đà Lạt",tên (khác hạt),,,yes
+icath:dinh-trang-hoa-di-linh-da-lat,Đinh Trang Hòa,Di Linh,"Đing Trang Hoà, Xã Hòa Ninh, Tỉnh Lâm Đồng",dinh-trang-hoa-di-linh,Đinh Trang Hòa,Di Linh,"Xã Đinh Trang Hòa, Di Linh",tên,,,
+icath:dinh-trang-thuong-di-linh-da-lat,Đinh Trang Thượng,Di Linh,"Xã Đinh Trang Thượng, DL",giao-ho-dinh-trang-thuong-di-linh,Đinh Trang Thượng,Di Linh,"Xã Đinh Trang Thượng, DL",tên,,,
+icath:gh-gia-bac-di-linh-da-lat,Gh Gia Bắc,Di Linh,"Xã Sơn Điền, Tỉnh Lâm Đồng",gia-bac-di-linh,Gia Bắc,Di Linh,"Xã Gia Bắc, Di Linh",tay,Gia Bắc,,
+icath:gh-hoa-bac-di-linh-da-lat,Gh Hoà Bắc,Di Linh,"Xã Hòa Bắc, Tỉnh Lâm Đồng",giao-so-hoa-bac-di-linh,Hòa Bắc,Di Linh,"Xã Hòa Bắc, Di Linh",tay,Hòa Bắc,,
+icath:gh-hoa-trung-di-linh-da-lat,Gh Hoà Trung,Di Linh,"Xã Hòa Ninh, Tỉnh Lâm Đồng",giao-so-hoa-trung-di-linh,Hòa Trung,Di Linh,"Xã Hòa Trung, Di Linh",tay,Hòa Trung,,
+icath:gh-trai-phong-di-linh-da-lat,Gh Trại Phong,Di Linh,"Xã Di Linh, Tỉnh Lâm Đồng",giao-ho-trai-phong-di-linh,Trại Phong,Di Linh,"Xã Bảo Thuận, Di Linh",tay,Trại Phong,,
+icath:gia-lanh-di-linh-da-lat,Gia Lành,Di Linh,"thôn Gia Lành, Xã Gia Hiệp, Tỉnh Lâm Đồng",gia-lanh-di-linh,Gia Lành,Di Linh,"Xã Gia Hiệp, Di Linh",tên,,,
+icath:hang-hai-di-linh-da-lat,Hàng Hải,Di Linh,"Xã Di Linh, Tỉnh Lâm Đồng",hang-hai-di-linh,Hàng Hải,Di Linh,"Xã Gung Ré, Di Linh",tên,,,yes
+icath:hoa-nam-di-linh-da-lat,Hòa Nam,Di Linh,"Xã Hòa Bắc, Tỉnh Lâm Đồng",hoa-nam-di-linh,Hòa Nam,Di Linh,"Xã Hòa Nam, Di Linh",tên,,,
+icath:hoa-ninh-di-linh-da-lat,Hòa Ninh,Di Linh,"Xã Hòa Ninh, Tỉnh Lâm Đồng",hoa-ninh-di-linh,Hòa Ninh,Di Linh,"Xã Hòa Ninh, Di Linh",tên,,,
+icath:kala-di-linh-da-lat,Kala,Di Linh,"Xã Bảo Thuận, Tỉnh Lâm Đồng",kala-di-linh,Kala,Di Linh,"Xã Bảo Thuận, Di Linh",tên,,,yes
+icath:kaming-di-linh-da-lat,Kaming,Di Linh,"Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",kaming-di-linh,Kaming,Di Linh,"Xã Gung Ré, Di Linh",tên,,,yes
+icath:liang-dam-lien-dam-di-linh-da-lat,Liang Dăm (Liên Đầm),Di Linh,"Xã Di Linh, Tỉnh Lâm Đồng",liang-dam-di-linh,Liăng Dăm,Di Linh,"Xã Liên Đầm, Di Linh",tên,,,
+icath:micae-di-linh-da-lat,Micae,Di Linh,"Xã Đinh Lạc, Di Linh",giao-ho-micae-di-linh,Micae,Di Linh,"Xã Đinh Lạc, Di Linh",tên,,,
+icath:phaolo-daminh-di-linh-da-lat,Phaolô – Đaminh,Di Linh,"Thôn Phước Trung, xã Phước Lộc, H. Đạ Huoai, Lâm Đồng (nay: xã Đạ Huoai 2)",giao-ho-phaolo-daminh-di-linh,Phaolô – Đaminh,Di Linh,"Xã Bảo Thuận, Di Linh",tên,,,
+icath:phu-hiep-di-linh-da-lat,Phú Hiệp,Di Linh,"Xã Gia Hiệp, Tỉnh Lâm Đồng",phu-hiep-di-linh,Phú Hiệp,Di Linh,"Xã Gia Hiệp, Di Linh",tên,,,yes
+icath:son-dien-di-linh-da-lat,Sơn Điền,Di Linh,"Xã Sơn Điền, Tỉnh Lâm Đồng",son-dien-di-linh,Sơn Điền,Di Linh,"Xã Sơn Điền, Di Linh",tên,,,
+icath:tam-bo-di-linh-da-lat,Tam Bố,Di Linh,"Xã Gia Hiệp, Tỉnh Lâm Đồng",tam-bo-di-linh,Tam Bố,Di Linh,"Xã Tam Bố, Di Linh",tên,,,
+icath:tan-lam-di-linh-da-lat,Tân Lâm,Di Linh,"Xã Đinh Trang Thượng, Tỉnh Lâm Đồng",tan-lam-di-linh,Tân Lâm,Di Linh,"Xã Tân Lâm, Di Linh",tên,,,
+icath:tan-nghia-di-linh-da-lat,Tân Nghĩa,Di Linh,"Xã Bảo Thuận, Tỉnh Lâm Đồng",tan-nghia-di-linh,Tân Nghĩa,Di Linh,"Xã Tân Nghĩa, Di Linh",tên,,,
+icath:tan-phu-di-linh-da-lat,Tân Phú,Di Linh,"108 Tân Phú 2, Xã Bảo Thuận, Tỉnh Lâm Đồng",tan-phu-di-linh,Tân Phú,Di Linh,"Xã Đinh Lạc, Di Linh",tên,,,yes
+icath:tan-thuong-di-linh-da-lat,Tân Thượng,Di Linh,"Xã Tân Thương, Di Linh",giao-ho-tan-thuong-di-linh,Tân Thượng,Di Linh,"Xã Tân Thương, Di Linh",tên,,,
+icath:xa-lung-di-linh-da-lat,Xà Lùng,Di Linh,"Đing Trang Hoà, Xã Hòa Ninh, Tỉnh Lâm Đồng",xa-lung-di-linh,Xà Lùng,Di Linh,"Xã Đ.Trang Hòa 2, Di Linh",tên,,,
+icath:an-binh-da-lat-da-lat,An Bình,Đà Lạt,"69 An Bình, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",an-binh-da-lat,An Bình,Đà Lạt,"69, An Bình, Đà Lạt",tên,,,
+icath:bach-dang-da-lat-da-lat,Bạch Đằng,Đà Lạt,"1 Bạch Đằng, Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",bach-dang-da-lat,Bạch Đằng,Đà Lạt,"Phường 7, Đà Lạt",tên,,,
+icath:cam-ly-da-lat-da-lat,Cam Ly,Đà Lạt,"Phường Cam Ly-Đà Lạt, Tỉnh Lâm Đồng",giao-ho-cam-ly-da-lat,Cam Ly,Đà Lạt,"Phường 6, Đà Lạt",tên,,,
+icath:cau-dat-da-lat-da-lat,Cầu Đất,Đà Lạt,"Phường Xuân Trường - Đà Lạt, Tỉnh Lâm Đồng",cau-dat-da-lat,Cầu Đất,Đà Lạt,"Xã Xuân Trường, Đà Lạt",tên,,,
+icath:chi-lang-da-lat-da-lat,Chi Lăng,Đà Lạt,"Mê Linh, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",chi-lang-da-lat,Chi Lăng,Đà Lạt,"34 Ngô Văn Sở, Phường 9, Đà Lạt",tên,,,
+icath:chinh-toa-da-lat-da-lat-da-lat,Chính Tòa Đà Lạt,Đà Lạt,"15 Trần Phú, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",chinh-toa-da-lat,Chính Tòa,Đà Lạt,"15, Trần Phú, Đà Lạt",tay,15 Trần Phú,,
+icath:don-bosco-da-lat-da-lat,Don Bosco,Đà Lạt,"4G Bùi Thị Xuân, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",giao-so-don-bosco-da-lat,Don Bosco,Đà Lạt,"4G, Bùi Thị Xuân, Đà Lạt",tên,,,yes
+icath:du-sinh-da-lat-da-lat,Du Sinh,Đà Lạt,"39 Thánh Tâm, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",du-sinh-da-lat,Du Sinh,Đà Lạt,"12, Huyền Trân Công Chúa, Đà Lạt",tên,,,yes
+icath:da-thien-da-lat-da-lat,Đa Thiện,Đà Lạt,"36 Ngô Tất Tố, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",da-thien-da-lat,Đa Thiện,Đà Lạt,"Phường 8, Đà Lạt",tên,,,yes
+icath:dung-kno-da-lat-da-lat,Đưng K'Nớ,Đà Lạt,"Xã Đam Rông 4, Tỉnh Lâm Đồng",dung-ko-no-da-lat,Đưng Kơ Nớ,Đà Lạt,"Dưng Kơnơ, Lạc Dương",tay,"Đưng K'Nớ, Lạc Dương",,
+icath:da-nhim-da-lat-da-lat,Gh Đạ Nhim,Đà Lạt,"Xã Đạ Nhim, Lạc Dương",giao-ho-da-nhim-da-lat,Đạ Nhim,Đà Lạt,"Xã Đạ Nhim, Lạc Dương",tay,xã Đạ Nhim,,
+icath:ha-dong-da-lat-da-lat,Hà Đông,Đà Lạt,"20 Lý Nam Đế, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",ha-dong-da-lat,Hà Đông,Đà Lạt,"Phường 8, Đà Lạt",tên,,,yes
+icath:langbiang-da-lat-da-lat,Langbiang,Đà Lạt,"Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",langbiang-da-lat,Langbiang,Đà Lạt,"Xã Lát, Lạc Dương",tên,,,yes
+icath:mai-anh-da-lat-da-lat,Mai Anh,Đà Lạt,"1, Ngô Quyền, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",mai-anh-da-lat,Mai Anh,Đà Lạt,"1, Ngô Quyền, Đà Lạt",tên,,,yes
+icath:mang-linh-da-lat-da-lat,Măng Linh,Đà Lạt,"Phường 7, Đà Lạt",giao-ho-mang-linh-da-lat,Măng Linh,Đà Lạt,"Phường 7, Đà Lạt",tên,,,
+icath:me-vo-nhiem-da-lat-da-lat,Mẹ Vô Nhiễm,Đà Lạt,"Phường 2, thành phố Đà Lạt",giao-ho-me-vo-nhiem-da-lat,Mẹ Vô Nhiễm,Đà Lạt,"Phường 2, Đà Lạt",tên,,,
+icath:minh-giao-da-lat-da-lat,Minh Giáo,Đà Lạt,"111 Ngô Thì Nhậm, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",minh-giao-da-lat,Minh Giáo,Đà Lạt,"111 Ngô Thì Nhậm, Đà Lạt",tên,,,yes
+icath:nha-nguyen-man-coi-da-lat-da-lat,Nhà Nguyện Mân Côi,Đà Lạt,"69 Đường Gio An, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:pang-tieng-da-lat-da-lat,Păng Tiêng,Đà Lạt,Păng Tiêng – Lát – Lạc Dương,pang-tieng-da-lat,Păng Tiêng,Đà Lạt,Păng Tiêng – Lát – Lạc Dương,tên,,mass,
+icath:phat-chi-da-lat-da-lat,Phát Chi,Đà Lạt,"Phường Xuân Trường - Đà Lạt, Tỉnh Lâm Đồng",phat-chi-da-lat,Phát Chi,Đà Lạt,"Xã Trạm Hành, Đà Lạt",tên,,,
+icath:ta-nung-da-lat-da-lat,Tà Nung,Đà Lạt,"Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",ta-nung-da-lat,Tà Nung,Đà Lạt,"Xã Tà Nung, Đà Lạt",tên,,,
+icath:tao-tac-da-lat-da-lat,Tạo Tác,Đà Lạt,"3A Nguyễn Đình Chiểu, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",tao-tac-da-lat,Tạo Tác,Đà Lạt,"3A, Nguyễn Đình Chiểu, Đà Lạt",tên,,,yes
+icath:thanh-mau-da-lat-da-lat,Thánh Mẫu,Đà Lạt,"89 Thánh Mẫu, Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",thanh-mau-da-lat,Thánh Mẫu,Đà Lạt,"89, Thánh Mẫu, Đà Lạt",tên,,,
+icath:thanh-tam-da-lat-da-lat,Thánh Tâm,Đà Lạt,"38 Trần Phú, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",giao-so-thanh-tam-da-lat,Thánh Tâm,Đà Lạt,38 Trần Phú (40 cũ),tay,38 Trần Phú,,
+icath:thien-lam-da-lat-da-lat,Thiện Lâm,Đà Lạt,"11 Nguyên Tử Lực, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",thien-lam-da-lat,Thiện Lâm,Đà Lạt,"419A/23, Nguyên Tử Lực, Đà Lạt",tên,,,
+icath:trai-ham-da-lat-da-lat,Trại Hầm,Đà Lạt,"75 Hoàng Hoa Thám, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",giao-ho-trai-ham-da-lat,Trại Hầm,Đà Lạt,"75 Hoàng Hoa Thám, Phường 10, Đà Lạt",tên,,,
+icath:trinh-vuong-da-lat-da-lat,Trinh Vương,Đà Lạt,"253 Phan Đình Phùng, Xuân Hương - Đà Lạt, Lâm Đồng, Việt Nam",nha-nguyen-trinh-vuong-da-lat,Trinh Vương,Đà Lạt,"253, Phan Đình Phùng, Đà Lạt",tên,,mass,
+icath:tu-vien-da-minh-da-lat-da-lat,Tu viện Đa Minh,Đà Lạt,"16 Hà Huy Tập, Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",nha-nguyen-tu-xa-daminh-da-lat,Tu Xá Đaminh,Đà Lạt,"16, Hà Huy Tập, Đà Lạt",tay,16 Hà Huy Tập,,
+icath:tung-lam-da-lat-da-lat,Tùng Lâm,Đà Lạt,"686 Xô Viết Nghệ Tĩnh, Phường Lang Biang - Đà Lạt, Tỉnh Lâm Đồng",tung-lam-da-lat,Tùng Lâm,Đà Lạt,"Dankia, Phường 7, Đà Lạt",tên,,,
+icath:van-thanh-da-lat-da-lat,Vạn Thành,Đà Lạt,"9 Hoàng Văn Thụ, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",van-thanh-da-lat,Vạn Thành,Đà Lạt,"Phường 5, Đà Lạt",tên,,,
+icath:vinh-son-da-lat-da-lat,Vinh Sơn,Đà Lạt,"51 Yết Kiêu, Phường Cam Ly - Đà Lạt, Tỉnh Lâm Đồng",vinh-son-da-lat,Vinh Sơn,Đà Lạt,"11, Yết Kiêu, Đà Lạt",tên,,,
+icath:da-knang-da-tong-da-lat,Đạ K’Nàng,Đạ Tông,"Xã Đam Rông 1, Tỉnh Lâm Đồng",da-k-nang-da-tong,Đạ K'Nàng,Đạ Tông,Xã Đạ K'Nàng,tên,,,yes
+icath:da-r-sal-da-tong-da-lat,ĐẠ R’ SAL,Đạ Tông,"Xã Đam Rông 3, Tỉnh Lâm Đồng",da-r-sal-da-tong,Đạ R'Sal,Đạ Tông,"Xã Đạ R' Sal, Đam Rông",tên,,,
+icath:da-tong-da-tong-da-lat,Đạ Tông,Đạ Tông,"Xã Đam Rông 4, Tỉnh Lâm Đồng",da-tong-da-tong,Đạ Tông,Đạ Tông,"Xã Đạ Tông, Đam Rông",tên,,,
+icath:lieng-sronh-da-tong-da-lat,Liêng Srônh,Đạ Tông,"Xã Đam Rông 2, Tỉnh Lâm Đồng",lieng-sronh-da-tong,Liêng Srônh,Đạ Tông,"Xã Liêng Srônh, Đam Rông",tên,,,
+icath:phi-lieng-da-tong-da-lat,Phi Liêng,Đạ Tông,"Xã Đam Rông 1, Tỉnh Lâm Đồng",phi-lieng-da-tong,Phi Liêng,Đạ Tông,"Xã Phi Liêng, Đam Rông",tên,,,
+icath:romen-da-tong-da-lat,Rômen,Đạ Tông,"Xã Rômen, Đam Rông, Xã Đam Rông 2, Tỉnh Lâm Đồng",romen-da-tong,Rômen,Đạ Tông,"Xã Rômen, Đam Rông",tên,,,yes
+icath:chau-son-don-duong-da-lat,Châu Sơn,Đơn Dương,"Xã D'Ran, Tỉnh Lâm Đồng",chau-son-don-duong,Châu Sơn,Đơn Dương,"Xã Lạc Xuân, Đơn Dương",tên,,,
+icath:diom-don-duong-don-duong-da-lat,Diom-Đơn Dương,Đơn Dương,"Xã D'Ran, Tỉnh Lâm Đồng",diom-don-duong,Diom,Đơn Dương,"Xã Lạc Xuân, Đơn Dương",tay,trùng lịch lễ,,
+icath:dan-vien-xito-thanh-mau-chau-son-don-duong,Đan viện Xitô Thánh Mẫu Châu Sơn - Đơn Dương,Đơn Dương,"Xã D'Ran, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:kadon-don-duong-da-lat,Kađơn,Đơn Dương,"Xã Kađơn, Xã Quảng Lập, Tỉnh Lâm Đồng",kadon-don-duong,Kađơn,Đơn Dương,"Xã Kađơn, Đơn Dương",tên,,,
+icath:lac-hoa-kado-don-duong-da-lat,Lạc Hòa (Kađô),Đơn Dương,"Xã Kađô, Xã Ka Đô, Tỉnh Lâm Đồng",lac-hoa-don-duong,Lạc Hòa,Đơn Dương,"Xã Kađô, Đơn Dương",tên,,,
+icath:lac-lam-don-duong-da-lat,Lạc Lâm,Đơn Dương,"Xã Ka Đô, Tỉnh Lâm Đồng",lac-lam-don-duong,Lạc Lâm,Đơn Dương,"Xã Lạc Lâm, Đơn Dương",tên,,,
+icath:lac-nghiep-don-duong-da-lat,Lạc Nghiệp,Đơn Dương,"QL20, Xã D'Ran, Tỉnh Lâm Đồng",lac-nghiep-don-duong,Lạc Nghiệp,Đơn Dương,"Tt. Dran, Đơn Dương",tên,,,
+icath:lac-son-don-duong-da-lat,Lạc Sơn,Đơn Dương,"Xã Ka Đô, Tỉnh Lâm Đồng",lac-son-don-duong,Lạc Sơn,Đơn Dương,"Xã Lạc Lâm, Đơn Dương",tên,,,yes
+icath:lac-vien-don-duong-da-lat,Lạc Viên,Đơn Dương,"Xã D'Ran, Tỉnh Lâm Đồng",lac-vien-don-duong,Lạc Viên,Đơn Dương,"Xã Lạc Xuân, Đơn Dương",tên,,,yes
+icath:mrang-don-duong-da-lat,M’Răng,Đơn Dương,"Xã Lạc Lâm, Ðơn Dương",giao-ho-m-rang-don-duong,M'Răng,Đơn Dương,"Xã Lạc Lâm, Đơn Dương",tên,,,
+icath:proh-don-duong-da-lat,Próh,Đơn Dương,"Xã Próh, Xã Quảng Lập, Tỉnh Lâm Đồng",proh-don-duong,Próh,Đơn Dương,"Xã Próh, Đơn Dương",tên,,,
+icath:suoi-thong-don-duong-da-lat,Suối Thông,Đơn Dương,"Đạ Roòn, Xã Đơn Dương, Tỉnh Lâm Đồng",suoi-thong-don-duong,Suối Thông,Đơn Dương,"Xã Đạ Roòn, Đơn Dương",tên,,,yes
+icath:thanh-my-don-duong-da-lat,Thạnh Mỹ,Đơn Dương,"Xã Đơn Dương, Tỉnh Lâm Đồng",thanh-my-don-duong,Thạnh Mỹ,Đơn Dương,"Tt. Thạnh Mỹ, Đơn Dương",tên,,,
+icath:tu-tra-don-duong-da-lat,Tu Tra,Đơn Dương,"86 Lạc Nghiệp, Xã Đơn Dương, Tỉnh Lâm Đồng",tu-tra-don-duong,Tu Tra,Đơn Dương,"Xã Tu Tra, Đơn Dương",tên,,,yes
+icath:an-hoa-duc-trong-da-lat,An Hòa,Đức Trọng,"Xã Hiệp Thạnh, Tỉnh Lâm Đồng",an-hoa-duc-trong,An Hòa,Đức Trọng,"Xã Liên Hiệp, Đức Trọng",tên,,,
+icath:bac-hoi-duc-trong-da-lat,Bắc Hội,Đức Trọng,"Xã Hiệp Thạnh, Tỉnh Lâm Đồng",bac-hoi-duc-trong,Bắc Hội,Đức Trọng,"Xã Hiệp Thạnh, Đức Trọng",tên,,,
+icath:da-loan-duc-trong-da-lat,Đà Loan,Đức Trọng,"Xã Tà Hine, Tỉnh Lâm Đồng",da-loan-duc-trong,Đà Loan,Đức Trọng,"Xã Đà Loan, Đức Trọng",tên,,,
+icath:da-quyn-duc-trong-da-lat,Đa Quyn,Đức Trọng,"Xã Đa Quyn, Huyện Đức Trọng, Tỉnh Lâm Đồng",giao-ho-da-quyn-duc-trong,Đa Quyn,Đức Trọng,"Xã Đa Quyn, Đức Trọng",tên,,,
+icath:dampau-duc-trong-da-lat,ĐamPău,Đức Trọng,"Xã Phú Sơn Lâm Hà, Tỉnh Lâm Đồng",dam-pao-duc-trong,Đam Pao,Đức Trọng,"Xã Đạ Nung, Lâm Hà",tay,"Đam Pao, Lâm Hà",,
+icath:dang-sron-duc-trong-da-lat,Đăng-Srồn,Đức Trọng,"Xã Ninh Gia, Tỉnh Lâm Đồng",ninh-gia-duc-trong,Ninh Gia,Đức Trọng,"Xã Ninh Gia, Đức Trọng",tay,"xã Ninh Gia, trùng lịch lễ",,
+icath:dinh-an-duc-trong-da-lat,Định An,Đức Trọng,"QL20, Hiệp An, Xã Hiệp Thạnh, Tỉnh Lâm Đồng",giao-so-dinh-an-duc-trong,Định An,Đức Trọng,"Xã Hiệp An, Đức Trọng",tên,,,
+icath:dinh-van-duc-trong-da-lat,Đinh Văn,Đức Trọng,"Xã Đinh Văn Lâm Hà, Tỉnh Lâm Đồng",dinh-van-duc-trong,Đinh Văn,Đức Trọng,"Tt. Đinh Văn, Lâm Hà",tên,,,
+icath:doan-ket-duc-trong-da-lat,Đoàn Kết,Đức Trọng,"Xã Đinh Văn Lâm Hà, Tỉnh Lâm Đồng",doan-ket-duc-trong,Đoàn Kết,Đức Trọng,"Tt. Đinh Văn, Lâm Hà",tên,,,yes
+icath:ganreo-duc-trong-da-lat,GânReo,Đức Trọng,"Xã Hiệp Thạnh, Tỉnh Lâm Đồng",ganreo-duc-trong,Gânreo,Đức Trọng,"Xã Liên Hiệp, Đức Trọng",tên,,,
+icath:ta-nang-duc-trong-da-lat,Giáo Sở Tà Năng,Đức Trọng,"Xã Tà Năng, Đức Trọng",giao-so-ta-nang-duc-trong,Tà Năng,Đức Trọng,"Xã Tà Năng, Đức Trọng",tay,xã Tà Năng,,
+icath:gh-kren-duc-trong-da-lat,K’Rèn,Đức Trọng,"QL20, Hiệp An, Xã Hiệp Thạnh, Tỉnh Lâm Đồng",k-ren-duc-trong,K'Rèn,Đức Trọng,"Xã Hiệp An, Đức Trọng",tên,,,yes
+icath:tan-thanh-tan-hoi-duc-trong-da-lat,Tân Thành,Đức Trọng,"Thôn Tân Thịnh, Xã Tân Hội, Tỉnh Lâm Đồng",tan-thanh-tan-hoi-duc-trong,Tân Thành – Tân Hội,Đức Trọng,"Xã Tân Hội, Đức Trọng",tay,"xã Tân Hội, trùng lịch lễ",,
+icath:hiep-thuan-duc-trong-da-lat,Hiệp Thuận,Đức Trọng,"Xã Ninh Gia, Đức Trọng",giao-ho-hiep-thuan-duc-trong,Hiệp Thuận,Đức Trọng,"Xã Ninh Gia, Đức Trọng",tên,,,
+icath:hoa-lac-duc-trong-da-lat,Hòa Lạc,Đức Trọng,"TT. Đinh Văn, H. Lâm Hà, Lâm Đồng",giao-ho-hoa-lac-duc-trong,Hòa Lạc,Đức Trọng,"Tt. Đinh Văn, Lâm Hà",tên,,,yes
+icath:klong-duc-trong-da-lat,K’Long,Đức Trọng,"Xã Hiệp Thạnh, Tỉnh Lâm Đồng",k-long-duc-trong,K'Long,Đức Trọng,"Xã Hiệp An, Đức Trọng",tên,,,
+icath:knai-duc-trong-da-lat,K'Nai,Đức Trọng,"Xã Đức Trọng, Tỉnh Lâm Đồng",k-nai-duc-trong,K'Nai,Đức Trọng,"Xã Phú Hội, Đức Trọng",tên,,,
+icath:kim-phat-duc-trong-da-lat,Kim Phát,Đức Trọng,"Xã Đinh Văn Lâm Hà, Tỉnh Lâm Đồng",kim-phat-duc-trong,Kim Phát,Đức Trọng,"Xã Bình Thạnh, Đức Trọng",tên,,,
+icath:lan-tranh-duc-trong-da-lat,Lán Tranh,Đức Trọng,"Xã Tân Hà Lâm Hà, Tỉnh Lâm Đồng",lan-tranh-duc-trong,Lán Tranh,Đức Trọng,"Xã Hoài Đức, Lâm Hà",tên,,,yes
+icath:lien-khuong-duc-trong-da-lat,Liên Khương,Đức Trọng,"Xã Hiệp Thạnh, Tỉnh Lâm Đồng",lien-khuong-duc-trong,Liên Khương,Đức Trọng,"Tt. Liên Nghĩa, Đức Trọng",tên,,,yes
+icath:maam-duc-trong-da-lat,Maam,Đức Trọng,"Xã Đà Loan, Đức Trọng",giao-ho-maam-duc-trong,Maam,Đức Trọng,"Xã Đà Loan, Đức Trọng",tên,,,
+icath:nam-ban-duc-trong-da-lat,Nam Ban,Đức Trọng,"Xã Nam Ban Lâm Hà, Tỉnh Lâm Đồng",nam-ban-duc-trong,Nam Ban,Đức Trọng,"Tt. Nam Ban, Lâm Hà",tên,,,yes
+icath:nghia-lam-duc-trong-da-lat,Nghĩa Lâm,Đức Trọng,"Xã Hiệp Thạnh, Tỉnh Lâm Đồng",nghia-lam-duc-trong,Nghĩa Lâm,Đức Trọng,"Xã Liên Hiệp, Đức Trọng",tên,,,yes
+icath:ngoc-long-duc-trong-da-lat,Ngọc Long,Đức Trọng,"Xã Đạ Nung, Lâm Hà",giao-so-ngoc-long-duc-trong,Ngọc Long,Đức Trọng,"Xã Đạ Nung, Lâm Hà",tên,,mass,
+icath:ninh-loan-duc-trong-da-lat,Ninh Loan,Đức Trọng,"Xã Tà Hine, Tỉnh Lâm Đồng",ninh-loan-duc-trong,Ninh Loan,Đức Trọng,"Xã Ninh Loan, Đức Trọng",tên,,,yes
+icath:phito-duc-trong-da-lat,Phitô,Đức Trọng,"Xã Phitô, Lâm Hà",phito-duc-trong,Phitô,Đức Trọng,"Xã Phitô, Lâm Hà",tên,,mass,
+icath:phu-son-duc-trong-da-lat,Phú Sơn,Đức Trọng,"Xã Phú Sơn Lâm Hà, Tỉnh Lâm Đồng",phu-son-duc-trong,Phú Sơn,Đức Trọng,"Xã Phú Sơn, Lâm Hà",tên,,,
+icath:prteing-duc-trong-da-lat,Prteing,Đức Trọng,"Xã Phú Sơn, Lâm Hà",giao-ho-prteing-duc-trong,Prteing,Đức Trọng,"Xã Phú Sơn, Lâm Hà",tên,,,
+icath:rolom-duc-me-hang-cuu-giup-duc-trong-da-lat,Rơlơm (Đức Mẹ Hằng Cứu Giúp),Đức Trọng,"Xã Phú Sơn Lâm Hà, Tỉnh Lâm Đồng",rolom-duc-trong,Rơlơm,Đức Trọng,"Xã Đạ Đờn, Lâm Hà",tên,,,
+icath:soop-duc-trong-da-lat,Soop,Đức Trọng,"Xã Đà Loan, H. Đức Trọng, Lâm Đồng",giao-ho-soop-duc-trong,Soop,Đức Trọng,"Xã Đà Loan, Đức Trọng",tên,,,
+icath:ta-hine-duc-trong-da-lat,Tà Hine,Đức Trọng,"Xã Tà Hine, Tỉnh Lâm Đồng",ta-hine-duc-trong,Tà Hine,Đức Trọng,"Xã Tà In, Đức Trọng",tên,,,
+icath:tan-thanh-duc-trong-da-lat,Tân Thanh,Đức Trọng,"Xã Tân Thanh, Phúc Thọ, Lâm Hà, Lâm Đồng",giao-ho-tan-thanh-duc-trong,Tân Thanh,Đức Trọng,"Xã Tân Thanh, Lâm Hà",tay,"xã Tân Thanh, Lâm Hà",,
+icath:tan-van-duc-trong-da-lat,Tân Văn,Đức Trọng,"Xã Đinh Văn Lâm Hà, Tỉnh Lâm Đồng",tan-van-duc-trong,Tân Văn,Đức Trọng,"Xã Tân Văn, Lâm Hà",tên,,,yes
+icath:thanh-binh-duc-trong-da-lat,Thanh Bình,Đức Trọng,"224A Thanh Bình 1, Xã Đinh Văn Lâm Hà, Tỉnh Lâm Đồng",thanh-binh-duc-trong,Thanh Bình,Đức Trọng,"Xã Bình Thạnh, Đức Trọng",tên,,,
+icath:thanh-giuse-binh-thanh-duc-trong-da-lat,Thánh Giuse (Bình Thạnh),Đức Trọng,"Xã Bình Thạnh, Huyện Đức Trọng, Tỉnh Lâm Đồng",thanh-giuse-binh-thanh-duc-trong,Thánh Giuse (Bình Thạnh),Đức Trọng,"Xã Bình Thạnh, Đức Trọng",tay,xã Bình Thạnh,mass,
+icath:thanh-giuse-lang-hai-duc-trong-da-lat,Thánh Giuse (Làng Hai),Đức Trọng,"Xã Phúc Thọ Lâm Hà, Tỉnh Lâm Đồng",thanh-giuse-lang-hai-duc-trong,Thánh Giuse (Làng Hai),Đức Trọng,"Xã Phúc Thọ, Lâm Hà",tên,,,yes
+icath:tung-nghia-duc-trong-da-lat,Tùng Nghĩa,Đức Trọng,"Xã Đức Trọng, Tỉnh Lâm Đồng",tung-nghia-duc-trong,Tùng Nghĩa,Đức Trọng,"Tt. Liên Nghĩa, Đức Trọng",tên,,,yes
+icath:cat-tien-madagui-da-lat,Cát Tiên,Madagui,"Xã Cát Tiên, Tỉnh Lâm Đồng",cat-tien-madaguoi,Cát Tiên,Madaguôi,"Tt. Đồng Nai, Cát Tiên",tên (khác hạt),,,yes
+icath:da-lay-madagui-da-lat,Đạ Lây,Madagui,"Xã Đạ Lây, H. Đạ Tẻh",giao-ho-da-lay-madaguoi,Đạ Lây,Madaguôi,"Xã Đạ Lây, H. Đạ Tẻh",tên (khác hạt),,,
+icath:da-mri-madagui-da-lat,Đạ M’Ri,Madagui,"Quốc lộ 20, xã Đạ Huoai 2, Lâm Đồng",da-m-ri-madaguoi,Đạ M'Ri,Madaguôi,"Tt. Đạ M' Ri, Đạ Huoai",tên (khác hạt),,mass,
+icath:da-nhar-madagui-da-lat,Đạ Nhar,Madagui,"Xã Đạ Tẻh 3, Tỉnh Lâm Đồng",da-nhar-madaguoi,Đạ Nhar,Madaguôi,"Xã Quốc Oai, H. Đạ Tẻh",tên (khác hạt),,,
+icath:da-oai-madagui-da-lat,Đạ Oai,Madagui,"Xã Đạ Oai, H. Đạ Huoai",giao-ho-da-oai-madaguoi,Đạ Oai,Madaguôi,"Xã Đạ Oai, H. Đạ Huoai",tên (khác hạt),,mass,
+icath:da-teh-madagui-da-lat,Đạ Tẻh,Madagui,"Xã Đạ Tẻh, Tỉnh Lâm Đồng",da-teh-madaguoi,Đạ Tẻh,Madaguôi,"Tt. Đạ Tẻh, Đạ Tẻh",tên (khác hạt),,,yes
+icath:dambri-madagui-da-lat,Đạmbri,Madagui,"TT.ĐạmBri, Xã Đạ Tẻh, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:dong-nai-thuong-madagui-da-lat,Đồng Nai Thượng,Madagui,"Xã Cát Tiên 3, Tỉnh Lâm Đồng",dong-nai-thuong-madaguoi,Đồng Nai Thượng,Madaguôi,"X. Đ. Nai Thượng, Cát Tiên",tên (khác hạt),,,
+icath:gia-vien-tien-hoang-madagui-da-lat,Gia Viễn – Tiên Hoàng,Madagui,"Đường ĐT721, xã Cát Tiên 3, Lâm Đồng",giao-ho-gia-vien-tien-hoang-madaguoi,Gia Viễn – Tiên Hoàng,Madaguôi,"Xã Gia Viễn, H. Cát Tiên",tên (khác hạt),,,
+icath:madagui-madagui-da-lat,MAĐAGUÔI,Madagui,"353 Hùng Vương, Thôn 4, Xã Đạ Huoai, Tỉnh Lâm Đồng",madaguoi-madaguoi,Madaguôi,Madaguôi,"Tt. Madaguôi, Đạ Huoai",tên (khác hạt),,,
+icath:my-duc-madagui-da-lat,Mỹ Đức,Madagui,Xã Mỹ Đức – H. Đạ Tẻh,my-duc-madaguoi,Mỹ Đức,Madaguôi,Xã Mỹ Đức – H. Đạ Tẻh,tên (khác hạt),,mass,
+icath:phuoc-cat-madagui-da-lat,Phước Cát,Madagui,"Xã Phước Cát, H. Cát Tiên",phuoc-cat-madaguoi,Phước Cát,Madaguôi,"Xã Phước Cát, H. Cát Tiên",tên (khác hạt),,mass,
+icath:phuoc-loc-thanh-phaolo-madagui-da-lat,Phước Lộc (Thánh Phaolô),Madagui,"Xã Đạ Huoai 2, Tỉnh Lâm Đồng",phaolo-madaguoi,Phaolô,Madaguôi,"Thôn Phước Trung – Xã Phước Lộc, H. Đạ Huoai",tay,"xã Phước Lộc, trùng lịch lễ",,
+icath:ton-klong-madagui-da-lat,Tôn K’Long,Madagui,"Xã Đạ Pal, H. Đạ Tẻh",giao-ho-ton-k-long-madaguoi,Tôn K'Long,Madaguôi,"Xã Đạ Pal, H. Đạ Tẻh",tên (khác hạt),,,
+icath:dai-chung-vien-minh-hoa,Đại Chủng Viện Minh Hoà - Đà Lạt,,"59 Vạn Kiếp, Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:dan-vien-cat-minh-da-lat,Đan viện Cát Minh Đà Lạt,,"Thôn Định An, Xã Hiệp Thạnh, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:hoi-dong-men-thanh-gia-da-lat,Hội dòng Mến Thánh Giá Đà Lạt,,"115 Lê Lợi, Xã Lộc Thạnh, Tp. Bảo Lộc, Tỉnh Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:nu-dan-vien-thanh-mau-maria-nu-bien-duc-doi-hien-linh-loc-nam,Nữ Đan Viện Thánh Mẫu Maria - Nữ Biển Đức Đồi Hiển Linh - Lộc Nam,,"Thôn 3, Lộc Lam, Bảo Lâm, Lâm Đồng, Việt Nam",,,,,không ghép,"đan viện, không phải giáo xứ Lộc Nam",,
+icath:nu-tu-doan-doi-song-tong-do-nhap-the-tan-hien-truyen-giao,Nữ Tu Đoàn Đời Sống Tông Đồ Nhập Thể - Tận Hiến - Truyền Giáo,,"403 Tân Hà, Lộc Tiến, Bảo Lộc, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:toa-giam-muc-da-lat,Tòa Giám Mục Đà Lạt,,"Số 9 Trần Quốc Toản, Xuân Hương - Đà Lạt, Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:trung-tam-muc-vu-giao-phan-da-lat,Trung Tâm Mục Vụ Giáo Phận Đà Lạt,,"Phường Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:tu-doan-tong-do-giao-si-nhap-the-tan-hien-truyen-giao,Tu Đoàn Tông Đồ Giáo sĩ Nhập Thể - Tận Hiến - Truyền Giáo,,"111 Ngô Thì Nhậm, Phường 4, Tp. Đà Lạt, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:tu-doan-truyen-giao-thanh-vinh-son,Tu Đoàn Truyền Giáo Thánh Vinh Sơn,,"40 Trần Phú, Đà Lạt, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+gpdl:giao-so-ninh-thien-duc-trong,,,,giao-so-ninh-thien-duc-trong,Ninh Thiện,Đức Trọng,,thêm mới,,,
+gpdl:giao-ho-bo-lieng-duc-trong,,,,giao-ho-bo-lieng-duc-trong,Bồ Liêng,Đức Trọng,,thêm mới,,,
+gpdl:nha-nguyen-thon-6-madaguoi,,,,nha-nguyen-thon-6-madaguoi,Nhà Nguyện Thôn 6,Madaguôi,,thêm mới,,,
+gpdl:nha-nguyen-suoi-tien-madaguoi,,,,nha-nguyen-suoi-tien-madaguoi,Nhà Nguyện Suối Tiên,Madaguôi,,thêm mới,,,

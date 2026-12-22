@@ -22,9 +22,9 @@ MIN_INTERVAL_S = 1.0
 CACHE_TTL_S = 7 * 24 * 3600
 CACHE_MAX = 1000
 MAX_RESULTS = 5
-# Dữ liệu nhà thờ ở miền Nam (TGP Sài Gòn + 7 giáo phận, từ Phú Quốc tới Bà Rịa) nên ưu tiên kết quả trong vùng
+# Dữ liệu nhà thờ ở miền Nam (TGP Sài Gòn + 9 giáo phận, từ Phú Quốc tới Đà Lạt và đảo Phú Quý) nên ưu tiên kết quả trong vùng
 # này (bounded=0: chỉ ưu tiên, không loại nơi khác). Có tác dụng khi địa chỉ mơ hồ, vd "Hai Bà Trưng" có ở nhiều tỉnh.
-VIEWBOX = os.getenv("NOMINATIM_VIEWBOX", "103.90,12.00,107.70,8.55")  # lon trái, lat trên, lon phải, lat dưới
+VIEWBOX = os.getenv("NOMINATIM_VIEWBOX", "103.90,12.40,109.10,8.55")  # lon trái, lat trên, lon phải, lat dưới
 
 
 class GeocodeError(Exception):
