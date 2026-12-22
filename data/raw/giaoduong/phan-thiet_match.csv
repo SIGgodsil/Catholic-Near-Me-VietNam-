@@ -1,0 +1,54 @@
+﻿church_id,display_name,deanery_name,gd_slug,gd_name,gd_match
+icath:dong-moi-bac-tuy-phan-thiet,Nhà thờ Đồng Mới,Bắc Tuy,,,
+icath:long-ha-bac-tuy-phan-thiet,Nhà thờ Long Hà,Bắc Tuy,nha-tho-long-ha-phan-thiet,Nhà Thờ Giáo Xứ Long Hà,ten+toa-do (0.0 km)
+icath:da-kai-duc-tanh-phan-thiet,Nhà thờ Đa Kai,Đức Tánh,nha-tho-da-kai-phan-thiet,Nhà Thờ Giáo Xứ Đa Kai,ten+toa-do (1.1 km)
+icath:duc-phu-duc-tanh-phan-thiet,Nhà thờ Đức Phú,Đức Tánh,nha-tho-duc-phu-phan-thiet,Nhà Thờ Giáo Xứ Đức Phú,ten+toa-do (1.7 km)
+icath:duc-tan-duc-tanh-phan-thiet,Nhà thờ Đức Tân,Đức Tánh,nha-tho-duc-tan-phan-thiet,Nhà Thờ Giáo Xứ Đức Tân,ten+toa-do (0.0 km)
+icath:gia-huynh-duc-tanh-phan-thiet,Nhà thờ Gia Huynh,Đức Tánh,nha-tho-gia-huynh-phan-thiet,Nhà Thờ Giáo Xứ Gia Huynh,ten+hat (11.7 km)
+icath:me-pu-duc-tanh-phan-thiet,Nhà thờ Mé Pu,Đức Tánh,nha-tho-me-pu-phan-thiet,Nhà Thờ Giáo Xứ Mê Pu,ten+hat (4.1 km)
+icath:me-vo-nhiem-duc-tanh-phan-thiet,Nhà thờ Mẹ Vô Nhiễm,Đức Tánh,nha-tho-me-vo-nhiem-phan-thiet,Nhà Thờ Giáo Xứ Mẹ Vô Nhiễm,ten+toa-do (0.0 km)
+icath:nam-ha-duc-tanh-phan-thiet,Nhà thờ Nam Hà,Đức Tánh,nha-tho-nam-ha-phan-thiet,Nhà Thờ Giáo Xứ Nam Hà,ten+toa-do (0.0 km)
+icath:nghi-duc-duc-tanh-phan-thiet,Nhà thờ Nghị Đức,Đức Tánh,nha-tho-nghi-duc-phan-thiet,Nhà Thờ Giáo Xứ Nghị Đức,ten+hat (7.1 km)
+icath:thanh-tam-duc-tanh-phan-thiet,Nhà thờ Thánh Tâm,Đức Tánh,nha-tho-thanh-tam-phan-thiet,Nhà Thờ Giáo Xứ Thánh Tâm,ten+toa-do (0.1 km)
+icath:vo-xu-duc-tanh-phan-thiet,Nhà thờ Võ Xu,Đức Tánh,nha-tho-vo-xu-phan-thiet,Nhà Thờ Giáo Xứ Võ Xu,ten+toa-do (0.0 km)
+icath:vu-hoa-duc-tanh-phan-thiet,Nhà thờ Vũ Hòa,Đức Tánh,nha-tho-vu-hoa-phan-thiet,Nhà Thờ Giáo Xứ Vũ Hòa,ten+toa-do (2.0 km)
+icath:dan-vien-xito-thanh-mau-chau-thuy,Đan viện Xitô Thánh Mẫu Châu Thủy,Hàm Tân,,,
+icath:fatima-ham-tan-phan-thiet,Nhà thờ Fatima,Hàm Tân,nha-tho-fatima-phan-thiet,Nhà Thờ Giáo Xứ Fatima,ten+toa-do (0.0 km)
+icath:ho-thang-phero-ham-tan-phan-thiet,Nhà thờ Hồ Thắng (Phêrô),Hàm Tân,,,
+icath:phuc-sinh-ham-tan-phan-thiet,Nhà thờ Phục Sinh,Hàm Tân,nha-tho-phuc-sinh-phan-thiet,Nhà Thờ Giáo Xứ Phục Sinh,ten+hat (7.9 km)
+icath:thanh-binh-ham-tan-phan-thiet,Nhà thờ Thanh Bình,Hàm Tân,nha-tho-thanh-binh-phan-thiet,Nhà Thờ Giáo Xứ Thanh Bình,ten+toa-do (0.1 km)
+icath:ba-bau-ham-thuan-nam-phan-thiet,Nhà thờ Ba Bàu,Hàm Thuận Nam,nha-tho-ba-bau-phan-thiet,Nhà Thờ Giáo Xứ Ba Bàu,ten+hat (24.9 km)
+icath:hiep-tan-phero-cao-ham-thuan-nam-phan-thiet,Nhà thờ Hiệp Tân (Phêrô Cao),Hàm Thuận Nam,nha-tho-hiep-tan-phan-thiet,Nhà Thờ Giáo Xứ Hiệp Tân,ten+toa-do (0.1 km)
+icath:phaolo-ham-thuan-nam-phan-thiet,Nhà thờ Phaolô,Hàm Thuận Nam,nha-tho-phaolo-phan-thiet,Nhà Thờ Giáo Xứ Phaolô,ten+toa-do (0.0 km)
+icath:phu-lam-ham-thuan-nam-phan-thiet,Nhà thờ Phú Lâm,Hàm Thuận Nam,nha-tho-phu-lam-phan-thiet,Nhà Thờ Giáo Xứ Phú Lâm,ten+toa-do (0.0 km)
+icath:thuan-duc-ham-thuan-nam-phan-thiet,Nhà thờ Thuận Đức,Hàm Thuận Nam,nha-tho-thuan-duc-phan-thiet,Nhà Thờ Giáo Xứ Thuận Đức,ten+toa-do (0.3 km)
+icath:ham-phu-phan-thiet-phan-thiet,Nhà thờ Hàm Phú,Phan Thiết,nha-tho-ham-phu-phan-thiet,Nhà Thờ Giáo Xứ Hàm Phú,ten+toa-do (0.0 km)
+icath:vinh-hung-phan-thiet-phan-thiet,Nhà thờ Vinh Hưng,Phan Thiết,,,
+icath:dong-anh-sang-phuc-am,Dòng Ánh Sáng Phúc Âm,,,,
+icath:dan-vien-cat-minh-phan-thiet,Đan viện Cát Minh Phan Thiết,,,,
+icath:hoi-dong-men-thanh-gia-phan-thiet,Hội dòng Mến Thánh Giá Phan Thiết,,,,
+icath:toa-giam-muc-phan-thiet,Nhà thờ Tòa Giám Mục Phan Thiết,,,,
+gppt:giao-ho-hoa-da,Nhà thờ Hoà Đa,Bắc Tuy,,,
+gppt:giao-ho-phan-son,Nhà thờ Phan Sơn,Bắc Tuy,,,
+gppt:giao-ho-song-mao,Nhà thờ Sông Mao,Bắc Tuy,,,
+gppt:giao-xu-suoi-nhuom,Nhà thờ Suối Nhuôm,Bắc Tuy,,,
+gppt:giao-ho-ben-yen,Nhà thờ Bến Yên,Hàm Thuận Nam,,,
+gppt:giao-xu-hoa-dong,Nhà thờ Hoà Đông,Hàm Thuận Nam,,,
+gppt:giao-xu-luu-nghia,Nhà thờ Lưu Nghĩa,Hàm Thuận Nam,,,
+gppt:giao-xu-da-dung,Nhà thờ Đá Dựng,Hàm Tân,,,
+gppt:giao-ho-ho-tom,Nhà thờ Hồ Tôm,Hàm Tân,nha-tho-ho-tom-phan-thiet,Nhà Thờ Giáo Xứ Hồ Tôm,ten+hat (không có tọa độ)
+gppt:giao-ho-phuoc-sa,Nhà thờ Phước Sa,Hàm Tân,,,
+gppt:giao-ho-song-hoa,Nhà thờ Sông Hoà,Hàm Tân,,,
+gppt:giao-xu-song-phan,Nhà thờ Sông Phan,Hàm Tân,,,
+gppt:giao-xu-suoi-sau,Nhà thờ Suối Sâu,Hàm Tân,,,
+gppt:giao-ho-tan-hiep,Nhà thờ Tân Hiệp,Hàm Tân,,,
+gppt:giao-ho-thang-thien,Nhà thờ Thăng Thiên,Hàm Tân,,,
+gppt:giao-ho-thanh-gia,Nhà thờ Thánh Gia,Hàm Tân,,,
+gppt:giao-xu-da-kim-ii,Nhà thờ Đa Kim II,Phan Thiết,,,
+gppt:giao-xu-dakim-i,Nhà thờ Đakim I,Phan Thiết,,,
+gppt:giao-ho-nuoc-troi,Nhà thờ Nước Trời,Phan Thiết,,,
+gppt:giao-xu-phu-quy,Nhà thờ Phú Quý,Phan Thiết,nha-tho-phu-quy-dao-phu-quy,Nhà Thờ Giáo Xứ Phú Quý (Đảo Phú Quý),ten+toa-do (0.0 km)
+gppt:giao-xu-doi-da,Nhà thờ Đồi Đá,Đức Tánh,,,
+gppt:giao-ho-duc-chinh,Nhà thờ Đức Chính,Đức Tánh,,,
+gppt:giao-xu-nam-chinh,Nhà thờ Nam Chính,Đức Tánh,,,
+gppt:giao-xu-sung-nhon,Nhà thờ Sùng Nhơn,Đức Tánh,,,

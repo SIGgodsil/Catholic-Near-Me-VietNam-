@@ -1,0 +1,125 @@
+﻿church_id,icath_name,icath_deanery,gppt_name,gppt_deanery,gppt_address,gppt_url,match,note,changed
+icath:dong-moi-bac-tuy-phan-thiet,Đồng Mới,Bắc Tuy,Đồng Mới,Bắc Tuy,"Thôn Thái Thanh, xã Phan Thanh, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-dong-moi,tên,,patron founded
+icath:hoa-thuan-bac-tuy-phan-thiet,Hòa Thuận,Bắc Tuy,Hoà Thuận,Bắc Tuy,"Thôn Hoà Thuận, thị trấn Chợ Lầu, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hoa-thuan,tên,,patron
+icath:long-ha-bac-tuy-phan-thiet,Long Hà,Bắc Tuy,Long Hà,Bắc Tuy,"Xã Phan Rí Thành, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-long-ha,tên,,patron
+icath:long-huong-bac-tuy-phan-thiet,Long Hương,Bắc Tuy,Long Hương,Bắc Tuy,"Khu phố 4, thị trấn Liên Hương, huyện Tuy Phong, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-long-huong,tên,,patron
+icath:luong-son-bac-tuy-phan-thiet,Lương Sơn,Bắc Tuy,Lương Sơn,Bắc Tuy,"Lương Tây, thị trấn Lương Sơn, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-luong-son,tên,,patron
+icath:gh-vinh-hao-bac-tuy,NT Giáo Họ Vĩnh Hảo,Bắc Tuy,Vĩnh Hảo,Bắc Tuy,"Xã Vĩnh Hảo, huyện Tuy Phong, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-vinh-hao,tay,"NT Giáo Họ Vĩnh Hảo, cùng xã Vĩnh Hảo",patron founded
+icath:phan-ri-cua-bac-tuy-phan-thiet,Phan Rí Cửa,Bắc Tuy,Phan Rí Cửa,Bắc Tuy,"Thị trấn Phan Rí Cửa, huyện Tuy Phong, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phan-ri-cua,tên,,patron
+icath:song-luy-bac-tuy-phan-thiet,Sông Lũy,Bắc Tuy,Sông Luỹ,Bắc Tuy,"Thôn Hoà Bình, xã Sông Lũy, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-song-luy,tên,,patron
+icath:chinh-tam-duc-tanh-phan-thiet,Chính Tâm,Đức Tánh,Chính Tâm,Đức Tánh,"Thôn 1A, xã Trà Tân, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-chinh-tam,tên,,patron
+icath:da-kai-duc-tanh-phan-thiet,Đa Kai,Đức Tánh,Đa Kai,Đức Tánh,"Thôn 6, xã Đa Kai, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-da-kai,tên,,patron founded
+icath:dong-kho-duc-tanh-phan-thiet,Đồng Kho,Đức Tánh,Đồng Kho,Đức Tánh,"Thôn 3, xã Đồng Kho, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-dong-kho,tên,,patron founded
+icath:duc-phu-duc-tanh-phan-thiet,Đức Phú,Đức Tánh,Đức Phú,Đức Tánh,"Thôn 2, xã Đức Phú, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-duc-phu,tên,,patron founded
+icath:duc-tan-duc-tanh-phan-thiet,Đức Tân,Đức Tánh,Đức Tân,Đức Tánh,"Thôn 2, xã Đức Tân, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-duc-tan,tên,,patron
+icath:gia-an-duc-tanh-phan-thiet,Gia An,Đức Tánh,Gia An,Đức Tánh,"Thôn 3, xã Gia An, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-gia-an,tên,,patron founded
+icath:gia-huynh-duc-tanh-phan-thiet,Gia Huynh,Đức Tánh,Gia Huynh,Đức Tánh,"Thôn 1, xã Gia Huynh, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-gia-huynh,tên,,icath_parish_address patron founded
+icath:ha-van-duc-tanh-phan-thiet,Hà Văn,Đức Tánh,Hà Văn,Đức Tánh,"Thôn 6, xã Đức Tín, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-ha-van,tên,,patron
+icath:huy-khiem-duc-tanh-phan-thiet,Huy Khiêm,Đức Tánh,Huy Khiêm,Đức Tánh,"Xã Huy Khiêm, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-huy-khiem,tên,,patron founded
+icath:khiet-tam-duc-tanh-phan-thiet,Khiết Tâm,Đức Tánh,Khiết Tâm,Đức Tánh,"Thôn 5, xã Trà Tân, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-khiet-tam,tên,,patron
+icath:me-pu-duc-tanh-phan-thiet,Mé Pu,Đức Tánh,MêPu,Đức Tánh,"Thôn 3, xã Mê Pu, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-mepu,tên,,patron founded
+icath:me-vo-nhiem-duc-tanh-phan-thiet,Mẹ Vô Nhiễm,Đức Tánh,Vô Nhiễm,Đức Tánh,"Thôn 3, xã Tân Hà, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vo-nhiem,tay,xã Tân Hà cũ nay thuộc xã Trà Tân,patron founded
+icath:nam-ha-duc-tanh-phan-thiet,Nam Hà,Đức Tánh,Nam Hà,Đức Tánh,"Xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-nam-ha,tên,,patron founded
+icath:nghi-duc-duc-tanh-phan-thiet,Nghị Đức,Đức Tánh,Nghị Đức,Đức Tánh,"Xã Nghị Đức, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-nghi-duc,tên,,patron founded
+icath:tanh-linh-duc-tanh-phan-thiet,Tánh Linh,Đức Tánh,Tánh Linh,Đức Tánh,"474 Trần Hưng Đạo, thị trấn Lạc Tánh, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tanh-linh,tên,,patron
+icath:thanh-tam-duc-tanh-phan-thiet,Thánh Tâm,Đức Tánh,Thánh Tâm,Đức Tánh,"Thôn 2B, xã Đông Hà, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thanh-tam,tên,,patron founded
+icath:tt-thanh-mau-tapao-duc-tanh-phan-thiet,TT Thánh Mẫu TàPao,Đức Tánh,,,,,không thấy,0 ứng viên,
+icath:tu-te-duc-tanh-phan-thiet,Tư Tề,Đức Tánh,Tư Tề,Đức Tánh,"Thôn 9, xã Đức Tín, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tu-te,tên,,patron
+icath:vo-dat-duc-tanh-phan-thiet,Võ Đắt,Đức Tánh,Võ Đắt,Đức Tánh,"283 Đường 3/2, Kp.9, thị trấn Đức Tài, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vo-dat,tên,,patron
+icath:vo-xu-duc-tanh-phan-thiet,Võ Xu,Đức Tánh,Võ Xu,Đức Tánh,"Thị trấn Võ Xu, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vo-xu,tên,,patron founded
+icath:vu-hoa-duc-tanh-phan-thiet,Vũ Hòa,Đức Tánh,Vũ Hoà,Đức Tánh,"Thôn 1, xã Vũ Hoà, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vu-hoa,tên,,patron founded
+icath:an-ton-ham-tan-phan-thiet,An Tôn,Hàm Tân,Antôn,Hàm Tân,"Thôn Gò Đồn, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-anton,tên,,patron founded
+icath:binh-an-ham-tan-phan-thiet,Bình An,Hàm Tân,Bình An,Hàm Tân,"138 Nguyễn Chí Thanh, xã Tân Bình, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-binh-an,tên,,patron
+icath:chau-thuy-ham-tan-phan-thiet,Châu Thủy,Hàm Tân,Châu Thuỷ,Hàm Tân,"Thôn Đá Mài 2, xã Tân Xuân, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-chau-thuy,tên,,patron
+icath:cu-mi-ham-tan-phan-thiet,Cù Mi,Hàm Tân,Cù Mi,Hàm Tân,"Thôn Hiệp Hòa, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-cu-mi,tên,,icath_parish_address patron
+icath:dan-vien-xito-thanh-mau-chau-thuy,Đan viện Xitô Thánh Mẫu Châu Thủy,Hàm Tân,,,,,không thấy,0 ứng viên,
+icath:dong-ha-ham-tan-phan-thiet,Đông Hà,Hàm Tân,Đông Hà,Hàm Tân,"Thôn Đông Hà, xã Tân Hà, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-dong-ha,tên,,patron
+icath:dong-tien-ham-tan-phan-thiet,Đồng Tiến,Hàm Tân,Đồng Tiến,Hàm Tân,"587 Thống Nhất, phường Tân An, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-dong-tien,tên,,patron founded
+icath:fatima-ham-tan-phan-thiet,Fatima,Hàm Tân,Mẹ Fatima,Hàm Tân,"Thôn 5, xã Tân Phúc, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-me-fatima,tay,cùng Tân Phúc,patron founded
+icath:gio-linh-ham-tan-phan-thiet,Gio Linh,Hàm Tân,Gio Linh,Hàm Tân,"Thôn 2, xã Sơn Mỹ, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-gio-linh,tên,,patron
+icath:giuse-ham-tan-phan-thiet,Giuse,Hàm Tân,Giuse,Hàm Tân,"Xã Thắng Hải, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-giuse,tên,,patron founded
+icath:hiep-an-ham-tan-phan-thiet,Hiệp An,Hàm Tân,Hiệp An,Hàm Tân,"224 Lý Thái Tổ, xã Tân Tiến, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hiep-an,tên,,patron founded
+icath:ho-thang-phero-ham-tan-phan-thiet,Hồ Thắng (Phêrô),Hàm Tân,Vinh Thắng,Hàm Tân,"Thôn Hồ Lân, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-thang,tay,"giáo họ Phêrô, thôn Hồ Lân, nay là gx Vinh Thắng",patron founded
+icath:man-coi-ham-tan-phan-thiet,Mân Côi,Hàm Tân,Mân Côi,Hàm Tân,"Thôn Gò Đồn, xã Tân Thắng, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-man-coi,tên,,patron founded
+icath:me-thien-chua-ham-tan-phan-thiet,Mẹ Thiên Chúa,Hàm Tân,Mẹ Thiên Chúa,Hàm Tân,"Thôn 3, xã Tân Đức, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-me-thien-chua,tên,,patron
+icath:nghia-hoa-ham-tan-phan-thiet,Nghĩa Hòa,Hàm Tân,Nghĩa Hoà,Hàm Tân,"Khu phố 2, thị trấn Tân Nghĩa, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-nghia-hoa,tên,,patron
+icath:phuc-sinh-ham-tan-phan-thiet,Phục Sinh,Hàm Tân,Phục Sinh,Hàm Tân,"Thôn 4, xã Sơn Mỹ, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phuc-sinh,tên,,patron founded
+icath:phuoc-an-ham-tan-phan-thiet,Phước An,Hàm Tân,Phước An,Hàm Tân,"Kp.7, phường Tân An, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phuoc-an,tên,,patron
+icath:tan-chau-ham-tan-phan-thiet,Tân Châu,Hàm Tân,Tân Châu,Hàm Tân,"Kp.7, thị trấn Tân Nghĩa, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tan-chau,tên,,patron
+icath:tan-lap-ham-tan-phan-thiet,Tân Lập,Hàm Tân,Tân Lập,Hàm Tân,"Khu phố 5, phường Tân Thiện, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tan-lap,tên,,patron
+icath:tan-ly-ham-tan-phan-thiet,Tân Lý,Hàm Tân,Tân Lý,Hàm Tân,"89 Cách Mạng Tháng 8, phường Bình Tân, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tan-ly,tên,,patron founded
+icath:tan-tao-ham-tan-phan-thiet,Tân Tạo,Hàm Tân,Tân Tạo,Hàm Tân,"96 Lý Thường Kiệt, phường Tân An, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tan-tao,tên,,patron
+icath:thanh-binh-ham-tan-phan-thiet,Thanh Bình,Hàm Tân,Thanh Bình,Hàm Tân,"Thôn Bình An, phường Tân Bình, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thanh-binh,tên,,patron
+icath:thanh-linh-ham-tan-phan-thiet,Thánh Linh,Hàm Tân,Thánh Linh,Hàm Tân,"Thôn Đông Thuận, xã Tân Hà, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thanh-linh,tên,,patron
+icath:thanh-xuan-ham-tan-phan-thiet,Thanh Xuân,Hàm Tân,Thanh Xuân,Hàm Tân,"60 Nguyễn Ngọc Kỳ, phường Phước Hội, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thanh-xuan,tên,,patron
+icath:tin-mung-ham-tan-phan-thiet,Tin Mừng,Hàm Tân,Tin Mừng,Hàm Tân,"Thôn Mũi Đá, xã Tân Phước, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tin-mung,tên,,patron
+icath:tinh-hoa-ham-tan-phan-thiet,Tinh Hoa,Hàm Tân,Tinh Hoa,Hàm Tân,"85 Lê Thánh Tôn, xã Tân Hải, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tinh-hoa,tên,,patron
+icath:truyen-tin-ham-tan-phan-thiet,Truyền Tin,Hàm Tân,Truyền Tin,Hàm Tân,"03 Lý Thái Tổ, xã Tân Tiến, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-truyen-tin,tên,,patron founded
+icath:vinh-tan-ham-tan-phan-thiet,Vinh Tân,Hàm Tân,Vinh Tân,Hàm Tân,"Kp.5, phường Phước Hội, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-tan,tên,,patron
+icath:vinh-thanh-ham-tan-phan-thiet,Vinh Thanh,Hàm Tân,Vinh Thanh,Hàm Tân,"Kp.3, phường Phước Lộc, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-thanh,tên,,patron
+icath:ba-bau-ham-thuan-nam-phan-thiet,Ba Bàu,Hàm Thuận Nam,Ba Bàu,Hàm Thuận Nam,"Thôn Ba Bàu, xã Hàm Thạnh, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-ba-bau,tên,,patron founded
+icath:gp-phan-thiet-gh-ham-thuan-nam-nt-cua-can,Cửa Cạn,Hàm Thuận Nam,Của Cạn,Hàm Thuận Nam,"Xã Tân Thuận, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-cua-can,tên,,patron founded
+icath:hiep-duc-ham-thuan-nam-phan-thiet,Hiệp Đức,Hàm Thuận Nam,Hiệp Đức,Hàm Thuận Nam,"Thôn Lập Đức, xã Tân Lập, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hiep-duc,tên,,patron
+icath:hiep-nghia-ham-thuan-nam-phan-thiet,Hiệp Nghĩa,Hàm Thuận Nam,Hiệp Nghĩa,Hàm Thuận Nam,"Thôn Hiệp Nghĩa, xã Tân Thuận, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hiep-nghia,tên,,patron
+icath:hiep-tan-phero-cao-ham-thuan-nam-phan-thiet,Hiệp Tân (Phêrô Cao),Hàm Thuận Nam,Hiệp Tân,Hàm Thuận Nam,"Thôn Hiệp Tân, xã Tân Thuận, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hiep-tan,tên,,patron founded
+icath:hoa-vinh-ham-thuan-nam-phan-thiet,Hòa Vinh,Hàm Thuận Nam,Hoà Vinh,Hàm Thuận Nam,"Kp. Lập Vinh, thị trấn Thuận Nam, Hàm Thuận Nam, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hoa-vinh,tên,,patron
+icath:phaolo-ham-thuan-nam-phan-thiet,Phaolô,Hàm Thuận Nam,Phaolô,Hàm Thuận Nam,"Km 24, Ql. 1A, xã Hàm Minh, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phaolo,tên,,patron
+icath:phu-lam-ham-thuan-nam-phan-thiet,Phú Lâm,Hàm Thuận Nam,Phú Lâm,Hàm Thuận Nam,"Thôn Phú Sum, xã Hàm Mỹ, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/giao-xu-phu-lam,tên,,patron
+icath:ta-mon-ham-thuan-nam-phan-thiet,Tà Mon,Hàm Thuận Nam,Tà Mon,Hàm Thuận Nam,"Thôn Tà Mon, xã Tân Lập, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-ta-mon,tên,,patron founded
+icath:tho-trang-ham-thuan-nam-phan-thiet,Thọ Tràng,Hàm Thuận Nam,Thọ Tràng,Hàm Thuận Nam,"Văn Phong, xã Mương Mán, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tho-trang,tên,,patron
+icath:thuan-duc-ham-thuan-nam-phan-thiet,Thuận Đức,Hàm Thuận Nam,Thuận Đức,Hàm Thuận Nam,"Kp. Lập Nghĩa, thị trấn Thuận Nam, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thuan-duc,tên,,patron founded
+icath:thuan-nghia-ham-thuan-nam-phan-thiet,Thuận Nghĩa,Hàm Thuận Nam,Thuận Nghĩa,Hàm Thuận Nam,"Xã Hàm Kiệm, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thuan-nghia,tên,,patron
+icath:vinh-an-ham-thuan-nam-phan-thiet,Vinh An,Hàm Thuận Nam,Vinh An,Hàm Thuận Nam,"Km 15, Phú Cường, xã Hàm Cường, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-an,tên,,patron
+icath:vinh-luu-ham-thuan-nam-phan-thiet,Vĩnh Lưu,Hàm Thuận Nam,Vinh Lưu,Hàm Thuận Nam,"Thôn Văn Lâm, xã Hàm Mỹ, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-luu,tên,,patron
+icath:an-binh-phan-thiet-phan-thiet,An Bình,Phan Thiết,An Bình,Phan Thiết,"16 Nguyễn Khuyến, phường Thanh Hải, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-an-binh,tên,,patron founded
+icath:ca-tang-phan-thiet-phan-thiet,Cà Tang,Phan Thiết,Cà Tang,Phan Thiết,"Thôn 2, xã Thuận Minh, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-ca-tang,tên,,patron founded
+icath:chinh-toa-phan-thiet-phan-thiet-phan-thiet,Chính Tòa Phan Thiết,Phan Thiết,Chính Toà,Phan Thiết,"587 Trần Hưng Đạo, phường Lạc Đạo, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-chinh-toa,tay,Chính Tòa,patron
+icath:da-tro-phan-thiet-phan-thiet,Đa Tro,Phan Thiết,Đa Tro,Phan Thiết,"Thôn Đa Tro, xã Đa Mi, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-da-tro,tên,,patron founded
+icath:daguri-phan-thiet-phan-thiet,Đaguri,Phan Thiết,Đaguri,Phan Thiết,"Thôn Đaguri, xã Đa Mi, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-daguri,tên,,patron founded
+icath:dong-hai-phan-thiet-phan-thiet,Đông Hải,Phan Thiết,Đông Hải,Phan Thiết,"151 Võ Thị Sáu, phường Hưng Long, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-dong-hai,tên,,patron
+icath:duc-thang-phan-thiet-phan-thiet,Đức Thắng,Phan Thiết,Đức Thắng,Phan Thiết,"02/14 Lê Ngọc Hân, phường Đức Thắng, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-duc-thang,tên,,patron founded
+icath:ham-phu-phan-thiet-phan-thiet,Hàm Phú,Phan Thiết,Hàm Phú,Phan Thiết,"Thôn Liêm Bình, xã Hồng Liêm, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-ham-phu,tên,,patron founded
+icath:hong-liem-phan-thiet-phan-thiet,Hồng Liêm,Phan Thiết,Hồng Liêm,Phan Thiết,"Thôn Liêm Bình, xã Hồng Liêm, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hong-liem,tên,,patron founded
+icath:kim-ngoc-phan-thiet-phan-thiet,Kim Ngọc,Phan Thiết,Kim Ngọc,Phan Thiết,"Thôn Kim Ngọc, xã Hàm Thắng, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-kim-ngoc,tên,,patron
+icath:la-day-phan-thiet-phan-thiet,La Dày,Phan Thiết,La Dày,Phan Thiết,"Thôn La Dày, xã Đami, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-la-day,tên,,patron founded
+icath:ma-lam-phan-thiet-phan-thiet,Ma Lâm,Phan Thiết,Ma Lâm,Phan Thiết,"Khu phố 1, thị trấn Ma Lâm, Hàm Thuận Bắc, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-ma-lam,tên,,patron
+icath:mui-ne-phan-thiet-phan-thiet,Mũi Né,Phan Thiết,Mũi Né,Phan Thiết,"86/20 Nguyễn Minh Châu, phường Mũi Né, Phan Thiết, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-mui-ne,tên,,patron founded
+icath:phu-hai-phan-thiet-phan-thiet,Phú Hải,Phan Thiết,Phú Hài,Phan Thiết,"79 Nguyễn Thông, phường Phú Hài, Phan Thiết, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phu-hai,tên,,patron
+icath:phu-hoi-phan-thiet-phan-thiet,Phú Hội,Phan Thiết,Phú Hội,Phan Thiết,"Thôn Phú Điền, xã Hàm Hiệp, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phu-hoi,tên,,patron
+icath:rang-phan-thiet-phan-thiet,Rạng,Phan Thiết,Rạng,Phan Thiết,"322 Nguyễn Đình Chiểu, phường Hàm Tiến, Phan Thiết, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-rang,tên,,patron founded
+icath:tam-hung-phan-thiet-phan-thiet,Tầm Hưng,Phan Thiết,Tầm Hưng,Phan Thiết,"Kp. Tầm Hưng, thị trấn Ma Lâm, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-tam-hung,tên,,patron
+icath:thanh-hai-phan-thiet-phan-thiet,Thanh Hải,Phan Thiết,Thanh Hải,Phan Thiết,"502 Thủ Khoa Huân, phường Thanh Hải, Phan Thiết, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thanh-hai,tên,,patron founded
+icath:thanh-mau-phan-thiet-phan-thiet,Thánh Mẫu,Phan Thiết,Thánh Mẫu,Phan Thiết,"135 Hải Thượng Lãn Ông, phường Phú Trinh, Phan Thiết, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-thanh-mau,tên,,patron
+icath:van-thanh-phan-thiet-phan-thiet,Văn Thánh,Phan Thiết,Văn Thánh,Phan Thiết,"Khu Phố 6, phường Phú Tài, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-van-thanh,tên,,patron founded
+icath:vinh-hung-phan-thiet-phan-thiet,Vinh Hưng,Phan Thiết,Vinh Hưng,Phan Thiết,"Khu phố Lâm Giáo, thị trấn Ma Lâm, Hàm Thuận Bắc, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-hung,tên,,patron
+icath:vinh-phu-phan-thiet-phan-thiet,Vinh Phú,Phan Thiết,Vinh Phú,Phan Thiết,"70 Lê Lợi, phường Hưng Long, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-phu,tên,,patron founded
+icath:vinh-thuy-phan-thiet-phan-thiet,Vinh Thủy,Phan Thiết,Vinh Thuỷ,Phan Thiết,"332 Thủ Khoa Huân, phường Phú Thuỷ, Tp. Phan Thiết, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-vinh-thuy,tên,,patron founded
+icath:dong-anh-sang-phuc-am,Dòng Ánh Sáng Phúc Âm,,,,,,không thấy,0 ứng viên,
+icath:dan-vien-cat-minh-phan-thiet,Đan viện Cát Minh Phan Thiết,,,,,,không thấy,0 ứng viên,
+icath:hoi-dong-men-thanh-gia-phan-thiet,Hội dòng Mến Thánh Giá Phan Thiết,,,,,,không thấy,0 ứng viên,
+icath:tien-thanh,Tiến Thành,,Tiến Thành,Phan Thiết,"534 Lạc Long Quân, thôn Tiến Hải, xã Tiến Thành, Phan Thiết, Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-tien-thanh,tên (khác hạt),,deanery_name patron founded
+icath:toa-giam-muc-phan-thiet,Tòa Giám Mục Phan Thiết,,,,,,không thấy,0 ứng viên,
+gppt:giao-ho-hoa-da,,,Hoà Đa,Bắc Tuy,"Xã Phan Rí Thành, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-hoa-da,thêm mới,,
+gppt:giao-ho-phan-son,,,Phan Sơn,Bắc Tuy,"Xã Phan Sơn, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-phan-son,thêm mới,,
+gppt:giao-ho-song-mao,,,Sông Mao,Bắc Tuy,"Thôn Hải Thuỷ, xã Hải Ninh, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-song-mao,thêm mới,,
+gppt:giao-xu-suoi-nhuom,,,Suối Nhuôm,Bắc Tuy,"Thôn Suối Nhuôm, xã Sông Lũy, huyện Bắc Bình, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-suoi-nhuom,thêm mới,,
+gppt:giao-ho-ben-yen,,,Bến Yên,Hàm Thuận Nam,"Xã Hàm Thạnh, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-ben-yen,thêm mới,,
+gppt:giao-xu-hoa-dong,,,Hoà Đông,Hàm Thuận Nam,"Thôn Hiệp Tân, xã Tân Thuận, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-hoa-dong,thêm mới,,
+gppt:giao-xu-luu-nghia,,,Lưu Nghĩa,Hàm Thuận Nam,"Thôn Dân Bình, xã Hàm Kiệm, huyện Hàm Thuận Nam, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-luu-nghia,thêm mới,,
+gppt:giao-xu-da-dung,,,Đá Dựng,Hàm Tân,"20 Nguyễn Chí Thanh, phường Bình Tân, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-da-dung,thêm mới,,
+gppt:giao-ho-ho-tom,,,Hồ Tôm,Hàm Tân,"Thôn Hồ Tôm, xã Tân Phước, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-ho-tom,thêm mới,,
+gppt:giao-ho-phuoc-sa,,,Phước Sa,Hàm Tân,"Thôn 3, xã Sơn Mỹ, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-phuoc-sa,thêm mới,,
+gppt:giao-ho-song-hoa,,,Sông Hoà,Hàm Tân,"Xã Sông Phan, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-song-hoa,thêm mới,,
+gppt:giao-xu-song-phan,,,Sông Phan,Hàm Tân,"Thôn Vinh An, xã Sông Phan, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-song-phan,thêm mới,,
+gppt:giao-xu-suoi-sau,,,Suối Sâu,Hàm Tân,"Thôn Suối Sâu, xã Suối Kiết, huyện Tánh Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-suoi-sau,thêm mới,,
+gppt:giao-ho-tan-hiep,,,Tân Hiệp,Hàm Tân,"Xã Tân Tiến, huyện Hàm Tân, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-tan-hiep,thêm mới,,
+gppt:giao-ho-thang-thien,,,Thăng Thiên,Hàm Tân,"Thôn Hiệp Cường, xã Tân Tiến, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-thang-thien,thêm mới,,
+gppt:giao-ho-thanh-gia,,,Thánh Gia,Hàm Tân,"87 Lý Thái Tổ, thôn Hiệp Phú, xã Tân Tiến, thị xã Lagi, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-thanh-gia,thêm mới,,
+gppt:giao-xu-da-kim-ii,,,Đa Kim II,Phan Thiết,"Thôn Đa Kim, xã Đa Mi, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-da-kim-ii,thêm mới,,
+gppt:giao-xu-dakim-i,,,Đakim I,Phan Thiết,"Thôn Đa Kim, xã Đa Mi, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-dakim-i,thêm mới,,
+gppt:giao-ho-nuoc-troi,,,Nước Trời,Phan Thiết,"Xã Hàm Thắng, huyện Hàm Thuận Bắc, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-nuoc-troi,thêm mới,,
+gppt:giao-xu-phu-quy,,,Phú Quý,Phan Thiết,"Thôn Quý Thạnh, xã Ngũ Phụng, huyện Phú Quý, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-phu-quy,thêm mới,,
+gppt:giao-xu-doi-da,,,Đồi Đá,Đức Tánh,"Thôn 1, xã Đức Hạnh, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-doi-da,thêm mới,,
+gppt:giao-ho-duc-chinh,,,Đức Chính,Đức Tánh,"Thôn 8, xã Nam Chính, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-ho-duc-chinh,thêm mới,,
+gppt:giao-xu-nam-chinh,,,Nam Chính,Đức Tánh,"Xã Nam Chính, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-nam-chinh,thêm mới,,
+gppt:giao-xu-sung-nhon,,,Sùng Nhơn,Đức Tánh,"Thôn 2, xã Sùng Nhơn, huyện Đức Linh, tỉnh Bình Thuận",https://gpphanthiet.org/chi-tiet/luoc-su-giao-xu-sung-nhon,thêm mới,,

@@ -84,7 +84,8 @@ def read(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def match(icath: dict[str, dict], gpxl: list[dict]) -> dict[str, tuple[dict | None, str, str]]:
+def match(icath: dict[str, dict], gpxl: list[dict],
+          manual_links: dict[str, tuple[str | None, str]] = MANUAL) -> dict[str, tuple[dict | None, str, str]]:
     """{icath church_id: (dòng gpxl | None, cách ghép, ghi chú)}. Cùng tên ở nhiều hạt: ưu tiên cùng hạt."""
     by_key: dict[str, list[dict]] = defaultdict(list)
     for r in gpxl:
@@ -94,8 +95,8 @@ def match(icath: dict[str, dict], gpxl: list[dict]) -> dict[str, tuple[dict | No
     out: dict[str, tuple[dict | None, str, str]] = {}
     for cid, r in icath.items():
         slug = cid.split(":", 1)[1]
-        if slug in MANUAL:
-            pid, note = MANUAL[slug]
+        if slug in manual_links:
+            pid, note = manual_links[slug]
             out[cid] = (by_id[str(pid)] if pid else None, "tay" if pid else "không ghép", note)
             continue
         full = name_keys(r["icath_parish_name"])
