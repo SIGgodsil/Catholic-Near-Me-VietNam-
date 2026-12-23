@@ -1,0 +1,242 @@
+﻿church_id,icath_name,icath_deanery,icath_address,gpbmt_id,gpbmt_name,gpbmt_deanery,gpbmt_address,match,note,filled,mass_differs
+icath:buon-ho-buon-ho-ban-me-thuot,Buôn Hô,Buôn Hô,"Tổ dân phố 9 TT, Phường Buôn Hồ, Tỉnh Đắk Lắk",buon-ho-9,Buôn Hô,Buôn Hô,"Phường An Bình, thị xã Buôn Hồ, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:cong-chinh-buon-ho-ban-me-thuot,Công Chính,Buôn Hô,"Phường Cư Bao, Tỉnh Đắk Lắk",cong-chinh-8,Công Chính,Buôn Hô,"Xã Cư Bao, thị xã Buôn Hồ, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:ea-hleo-buon-ho-ban-me-thuot,Ea H'leo,Buôn Hô,"Nguyễn Văn Cừ, Khối 11, Xã Ea Drăng, Tỉnh Đắk Lắk",ea-h-leo-7,Ea H'Leo,Buôn Hô,"Thị trấn Ea Drăng, huyện Ea H'leo, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:ea-tul-buon-ho-ban-me-thuot,Ea Tul,Buôn Hô,"ĐT6, Ea Tul, Xã Ea Tul, Tỉnh Đắk Lắk",ea-tul-33,Ea Tul,Buôn Hô,"Xã Ea Tul, huyện Cư M'gar, tỉnh Đăk Lăk",tên,,patron founded,
+icath:ea-wy-buon-ho-ban-me-thuot,Ea Wy,Buôn Hô,"Xã Ea Wy, huyện Ea H'leo, tỉnh Đăk Lăk",ea-wy-130,Ea Wy,Buôn Hô,"Xã Ea Wy, huyện Ea H'leo, tỉnh Đăk Lăk",tên,,founded,
+icath:ea-tan-buon-ho-ban-me-thuot,Ea-Tân,Buôn Hô,,phu-loc-36--ea-tan,Ea Tân,Buôn Hô,"Xã Ea Tân, huyện Krông Năng, tỉnh Đăk Lăk",tên,,icath_parish_address patron founded mass,
+icath:kon-hring-buon-ho-ban-me-thuot,Kon H'ring,Buôn Hô,"Kon H'Ring, Xã Cư M’Gar, Tỉnh Đắk Lắk",kon-h-ring-6,Kon H'Ring,Buôn Hô,"Xã Ea H'đing, huyện Cư M'gar, tỉnh Đăk Lăk",tên,,patron founded,
+icath:nam-thien-buon-ho-ban-me-thuot,Nam Thiên,Buôn Hô,"QL14, Hoà Thuận, Phường Tân An, Tỉnh Đắk Lắk",nam-thien-35,Nam Thiên,Buôn Hô,"Xã Hòa Thuận, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,
+icath:nghia-thien-buon-ho-ban-me-thuot,Nghĩa Thiên,Buôn Hô,,quang-nhieu-37--nghia-thien,Nghĩa Thiên,Buôn Hô,,tên,,mass,
+icath:phu-loc-buon-ho-ban-me-thuot,Phú Lộc,Buôn Hô,"Xã Krông Năng, Tỉnh Đắk Lắk",phu-loc-36,Phú Lộc,Buôn Hô,"Xã Phú Lộc, huyện Krông Năng, tỉnh Đăk Lăk",tên,,patron,yes
+icath:phu-xuan-buon-ho-ban-me-thuot,Phú Xuân,Buôn Hô,"Xã Phú Xuân, huyện Krông Năng, tỉnh Đăk Lăk",phu-xuan-38,Phú Xuân,Buôn Hô,"Xã Phú Xuân, huyện Krông Năng, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:pong-drang-buon-ho-ban-me-thuot,Pơng Drang,Buôn Hô,"Xã Pơng Drang, huyện Krông Buk, tỉnh Đăk Lăk",pong-drang-34,Pơng Drang,Buôn Hô,"Xã Pơng Drang, huyện Krông Buk, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:quang-nhieu-buon-ho-ban-me-thuot,Quảng Nhiêu,Buôn Hô,"thôn Tiến Cường, Xã Quảng Phú, Tỉnh Đắk Lắk",quang-nhieu-37,Quảng Nhiêu,Buôn Hô,"Xã Quảng Tiến, huyện Cư M'gar, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:thien-dang-buon-ho-ban-me-thuot,Thiên Đăng,Buôn Hô,"Xã Cuôr Đăng, Tỉnh Đắk Lắk",thien-dang-39,Thiên Đăng,Buôn Hô,"Xã Cuôr Đăng, huyện Cư M'gar, tỉnh Đăk Lăk",tên,,patron founded,
+icath:vinh-an-buon-ho-ban-me-thuot,Vinh Ân,Buôn Hô,"Buôn Dlung (buôn Dlung 1A và 1B), trực thuộc Giáo xứ Vinh Đức, thị xã Buôn Hồ, tỉnh Đắk Lắk.",vinh-duc-40--vinh-an,Vinh Ân,Buôn Hô,,tên,,mass,
+icath:vinh-duc-buon-ho-ban-me-thuot,Vinh Đức,Buôn Hô,"Phường Buôn Hồ, Tỉnh Đắk Lắk",vinh-duc-40,Vinh Đức,Buôn Hô,"Phường Thống Nhất, thị xã Buôn Hồ, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:vinh-ha-buon-ho-ban-me-thuot,Vinh Hà,Buôn Hô,"Xã Chư Kpô, huyện Krông Buk, tỉnh Đăk Lăk",vinh-ha-41,Vinh Hà,Buôn Hô,"Xã Chư Kpô, huyện Krông Buk, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:vinh-phuc-buon-ho-ban-me-thuot,Vinh Phúc,Buôn Hô,"Thôn 17, Ea Ning, Đắk Lắk, Việt Nam",vinh-duc-40--vinh-phuc,Vinh Phúc,Buôn Hô,"Xã Ea Siên, thị xã Buôn Hồ, tỉnh Đăk Lăk",tên,,icath_parish_address patron founded mass,
+icath:vinh-phuoc-buon-ho-ban-me-thuot,Vinh Phước,Buôn Hô,"Phường Buôn Hồ, Tỉnh Đắk Lắk",vinh-phuoc-42,Vinh Phước,Buôn Hô,"Phường Thống Nhất, thị xã Buôn Hồ, tỉnh Đăk Lăk",tên,,founded,yes
+icath:vinh-quang-buon-ho-ban-me-thuot,Vinh Quang,Buôn Hô,"Phường Cư Bao, Tỉnh Đắk Lắk",vinh-quang-43,Vinh Quang,Buôn Hô,"Phường Bình Tân, thị xã Buôn Hồ, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:vinh-tan-buon-ho-ban-me-thuot,Vinh Tân,Buôn Hô,"Thôn 6, Xã Ea Kiết, Tỉnh Đắk Lắk",vinh-tan-44,Vinh Tân,Buôn Hô,"Thôn 6, xã Ea Kiết, huyện Cư M'gar, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:buon-hang-chinh-toa-ban-me-thuot,Buôn Hằng,Chính Tòa,"Ea Yêng, Xã Tân Tiến, Tỉnh Đắk Lắk",buon-hang-26,Buôn Hằng,Chính Tòa,"Xã Ea Yiêng, huyện Krông Păk, tỉnh Đăk Lăk",tên,,patron founded,
+icath:chinh-tam-chinh-toa-ban-me-thuot,Chính Tâm,Chính Tòa,"118Y Moan, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",chinh-tam-1,Chính Tâm,Chính Tòa,"118 Y Moan, phường Tân Lợi, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:chinh-toa-buon-me-thuot-thanh-tam-chinh-toa-ban-me-thuot,Chính Tòa Buôn Mê Thuột (Thánh Tâm ),Chính Tòa,"2 Phan Chu Trinh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",thanh-tam-4,Thánh Tâm,Chính Tòa,"02 Phan Chu Trinh, Phường Thắng Lợi, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:dung-lac-chinh-toa-ban-me-thuot,Dũng Lạc,Chính Tòa,"65-67 Nguyễn Văn Cừ, Phường Tân Lập, Tỉnh Đắk Lắk",dung-lac-2,Dũng Lạc,Chính Tòa,"65 Nguyễn Văn Cừ, phường Tân Lập, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,
+icath:duy-linh-chinh-toa-ban-me-thuot,Duy Linh,Chính Tòa,"252 Xô Viết Nghệ Tĩnh, Tp. BMT, tỉnh Đăk Lăk",duy-linh-136,Duy Linh,Chính Tòa,"252 Xô Viết Nghệ Tĩnh, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:lo-duc-chinh-toa-ban-me-thuot,Lộ Đức,Chính Tòa,"Nguyễn Văn Cừ, Tân Lập, Đắk Lắk, Việt Nam",phu-long-27--lo-duc,Lộ Đức,Chính Tòa,"Phường Tân Hòa, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:phu-long-chinh-toa-ban-me-thuot,Phú Long,Chính Tòa,"291 Nguyễn Văn Cừ, khối 6, Phường Tân Lập, Tỉnh Đắk Lắk",phu-long-27,Phú Long,Chính Tòa,"Phường Tân Lập, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,
+icath:thang-tien-chinh-toa-ban-me-thuot,Thăng Tiến,Chính Tòa,"Thôn Thăng Tiến 1, Krông Pắc, Đắk Lắk, Việt Nam",thuan-hieu-28--thang-tien,Thăng Tiến,Chính Tòa,,tên,,mass,
+icath:thuan-hieu-chinh-toa-ban-me-thuot,Thuận Hiếu,Chính Tòa,"Xã Krông Pắc, Tỉnh Đắk Lắk",thuan-hieu-28,Thuận Hiếu,Chính Tòa,"Thị trấn Phước An, huyện Krông Păk, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:thuan-hoa-chinh-toa-ban-me-thuot,Thuận Hòa,Chính Tòa,"Xã Krông Pắc, Tỉnh Đắk Lắk",thuan-hoa-29,Thuận Hòa,Chính Tòa,"Xã Hòa Tiến, huyện Krông Păk, tỉnh Đăk Lăk",tên,,patron founded,
+icath:thuan-phuc-chinh-toa-ban-me-thuot,Thuận Phúc,Chính Tòa,"Xã Ea Phê, huyện Krông Păk, tỉnh Đăk Lăk",thuan-phuc-32,Thuận Phúc,Chính Tòa,"Xã Ea Phê, huyện Krông Păk, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:thuan-tam-chinh-toa-ban-me-thuot,Thuận Tâm,Chính Tòa,"thôn Đoàn Kết, Xã Ea Kar, Tỉnh Đắk Lắk",thuan-tam-30,Thuận Tâm,Chính Tòa,"Xã Ea Kmút, huyện Ea Kar, tỉnh Đăk Lăk",tên,,patron,yes
+icath:tinh-thuong-chinh-toa-ban-me-thuot,Tình Thương,Chính Tòa,"Phường Tân Lập, Tỉnh Đắk Lắk",tinh-thuong-31,Tình Thương,Chính Tòa,"Phường Tân Hòa, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:vu-bon-chinh-toa-ban-me-thuot,Vụ Bổn,Chính Tòa,"Xã Vụ Bổn, huyện Krông Pắc, tỉnh Đăk Lăk",vu-bon-131,Vụ Bổn,Chính Tòa,"Xã Vụ Bổn, huyện Krông Pắc, tỉnh Đăk Lăk",tên,,patron founded,
+icath:bac-ai-dak-mil-ban-me-thuot,Bác Ái,Đăk Mil,"Xã Đức Lập, Tỉnh Lâm Đồng",bac-ai-20,Bác Ái,Đăk Mil,"Xã Đức Mạnh, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron founded,
+icath:dak-sak-dak-mil-ban-me-thuot,Đắk Sắk,Đăk Mil,,,,,,không thấy,0 ứng viên,,
+icath:duc-hanh-dak-mil-ban-me-thuot,Đức Hạnh,Đăk Mil,"Xã Thuận An, Tỉnh Lâm Đồng",duc-hanh-72,Đức Hạnh (Đăk Mil),Đăk Mil,"Xã Thuận An, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron founded,
+icath:duc-hoa-dak-mil-ban-me-thuot,Đức Hòa,Đăk Mil,"Đức Lập, Lâm Đồng, Việt Nam",duc-le-73--duc-hoa,Đức Hòa,Đăk Mil,,tên,,mass,
+icath:duc-lap-dak-mil-ban-me-thuot,Đức Lập,Đăk Mil,"95 Nguyễn Chí Thanh, xã Đức Lập, Lâm Đồng",,,,,không thấy,0 ứng viên,,
+icath:duc-le-dak-mil-ban-me-thuot,Đức Lệ,Đăk Mil,"Xã Đức Lập, Tỉnh Lâm Đồng",duc-le-73,Đức Lệ,Đăk Mil,"Xã Đức Mạnh, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron founded,
+icath:kito-vua-dak-mil-ban-me-thuot,Kitô Vua,Đăk Mil,"Xã Đắk Mil, Tỉnh Lâm Đồng",kito-vua-71,Kitô Vua,Đăk Mil,"Xã Đăk R'la, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron,
+icath:my-yen-dak-mil-ban-me-thuot,Mỹ Yên,Đăk Mil,"Đức Lập, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:nam-nung-dak-mil-ban-me-thuot,Nam Nung,Đăk Mil,,quang-da-19--nam-nung,Nam Nung,Đăk Mil,,tên,,mass,
+icath:nam-thanh-dak-mil-ban-me-thuot,Nam Thành,Đăk Mil,"Krông Nô, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:nam-xuan-dak-mil-ban-me-thuot,Nam Xuân,Đăk Mil,"Nhà thờ Thánh Antôn - thuộc Giáo xứ Quảng Đà,",,,,,không thấy,0 ứng viên,,
+icath:phuc-binh-dak-mil-ban-me-thuot,Phúc Bình,Đăk Mil,"Xã Cư Jút, Tỉnh Lâm Đồng",phuc-binh-70,Phúc Bình,Đăk Mil,"Thị trấn Ea T'ling, huyện Cư Jút, tỉnh Đăk Nông",tên,,patron founded,
+icath:phuc-loc-dak-mil-ban-me-thuot,Phúc Lộc,Đăk Mil,"Xã Cư Jút, Tỉnh Lâm Đồng",phuc-loc-69,Phúc Lộc,Đăk Mil,"Thị trấn Ea T'ling, huyện Cư Jut, tỉnh Đăk Nông",tên,,patron founded,yes
+icath:phuc-son-dak-mil-ban-me-thuot,Phúc Sơn,Đăk Mil,"Thọ Sơn, Đồng Nai, Việt Nam",,,,,không thấy,0 ứng viên,icath_parish_address,
+icath:phuc-thanh-dak-mil-ban-me-thuot,Phúc Thành,Đăk Mil,"Xã Nam Dong, Tỉnh Lâm Đồng",phuc-thanh-68,Phúc Thành,Đăk Mil,"Xã Nam Dong, huyện Cư Jut, tỉnh Đăk Nông",tên,,patron founded,
+icath:quang-da-dak-mil-ban-me-thuot,Quảng Đà,Đăk Mil,"Xã Nam Đà, Tỉnh Lâm Đồng",quang-da-19,Quảng Đà,Đăk Mil,"Xã Nam Đà, huyện Krông Nô, tỉnh Đăk Nông",tên,,patron founded,
+icath:quang-phu-dak-mil-ban-me-thuot,Quảng Phú,Đăk Mil,"Xã Quảng Phú, Tỉnh Lâm Đồng",quang-phu-67,Quảng Phú,Đăk Mil,"Xã Quảng Phú, huyện Krông Nô, tỉnh Đăk Nông",tên,,patron founded,
+icath:tan-lap-dak-mil-ban-me-thuot,Tân Lập,Đăk Mil,,kito-vua-71--tan-lap,Tân Lập,Đăk Mil,,tên,,patron founded mass,
+icath:thanh-binh-dak-mil-ban-me-thuot,Thanh Bình,Đăk Mil,,kito-vua-71--thanh-binh,Thanh Bình,Đăk Mil,"Xã Đăk R'la, huyện Đăk Mil, tỉnh Đăk Nông",tên,,icath_parish_address patron founded mass,
+icath:thanh-gia-dak-mil-ban-me-thuot,Thánh Gia,Đăk Mil,,phuc-loc-69--thanh-gia,Thánh Gia,Đăk Mil,"Xã Tâm Thắng, huyện Cư Jut, tỉnh Đăk Nông",tên,,icath_parish_address patron founded mass,
+icath:thanh-mau-dak-mil-ban-me-thuot,Thánh Mẫu,Đăk Mil,Xã Cư Jut- Tỉnh Lâm Đồng,phuc-loc-69--thanh-mau,Thánh Mẫu,Đăk Mil,"Xã Tâm Thắng, huyện Cư Jut, tỉnh Đăk Nông",tên,,patron founded,yes
+icath:thanh-son-dak-mil-ban-me-thuot,Thanh Sơn,Đăk Mil,"Xã Đức Minh, huyện Đăk Mil, tỉnh Đăk Nông",,,,,không thấy,0 ứng viên,,
+icath:tho-hoang-dak-mil-ban-me-thuot,Thổ Hoàng,Đăk Mil,"Xã Đắk Sắk, Tỉnh Lâm Đồng",tho-hoang-65,Thổ Hoàng,Đăk Mil,"Xã Đăk Săk, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron,
+icath:trinh-vuong-dak-mil-ban-me-thuot,Trinh Vương,Đăk Mil,,phuc-thanh-68--trinh-vuong,Trinh Vương,Đăk Mil,"Xã Ea Pô, huyện Cư Jut, tỉnh Đăk Nông",tên,,icath_parish_address patron founded mass,
+icath:vinh-an-dak-mil-ban-me-thuot,Vinh An,Đăk Mil,"Xã Đức Lập, Tỉnh Lâm Đồng",vinh-an-21,Vinh An,Đăk Mil,"Xã Đức Minh, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron founded,yes
+icath:vinh-huong-dak-mil-ban-me-thuot,Vinh Hương,Đăk Mil,"Xã Đức Lập, Tỉnh Lâm Đồng",vinh-huong-64,Vinh Hương,Đăk Mil,"Xã Đức Mạnh, huyện Đăk Mil, tỉnh Đăk Nông",tên,,,yes
+icath:vinh-xuan-dak-mil-ban-me-thuot,Vinh Xuân,Đăk Mil,"Đức Lập, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:xa-doai-dak-mil-ban-me-thuot,Xã Đoài,Đăk Mil,"Xã Đức Lập, Tỉnh Lâm Đồng",xa-doai-66,Xã Đoài,Đăk Mil,"Xã Đức Minh, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron founded,
+icath:xuan-hoa-dak-mil-ban-me-thuot,Xuân Hòa,Đăk Mil,"Xã Đức Lập, Tỉnh Lâm Đồng",xuan-hoa-63,Xuân Hòa,Đăk Mil,"Xã Đức Minh, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron founded,
+icath:xuan-ky-dak-mil-ban-me-thuot,Xuân Kỳ,Đăk Mil,,,,,,không thấy,0 ứng viên,,
+icath:xuan-loc-dak-mil-ban-me-thuot,Xuân Lộc,Đăk Mil,"Xã Đắk Sắk, Tỉnh Lâm Đồng",xuan-loc-62,Xuân Lộc,Đăk Mil,"Xã Đăk Săk, huyện Đăk Mil, tỉnh Đăk Nông",tên,,patron,
+icath:xuan-tinh-dak-mil-ban-me-thuot,Xuân Tình,Đăk Mil,"Xuân Tình 1, Đắk Sắk, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:binh-minh-dong-xoai-ban-me-thuot,Bình Minh,Đồng Xoài,"Xã Bom Bo, Tỉnh Đồng Nai",binh-minh-123,Bình Minh,Đồng Xoài,"Xã Bình Minh, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:bom-bo-dong-xoai-ban-me-thuot,Bom Bo,Đồng Xoài,"Bu Dalpak, Bom Bo, Đồng Nai, Việt Nam",dak-nhau-121--bom-bo,Bom Bo,Đồng Xoài,"Xã Bom Bo, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron mass,
+icath:bu-dang-dong-xoai-ban-me-thuot,Bù Đăng,Đồng Xoài,"QL 14. Tân Hưng, Xã Bù Đăng, Tỉnh Đồng Nai",bu-dang-122,Bù Đăng,Đồng Xoài,"Thị trấn Đức Phong, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:dak-nhau-dong-xoai-ban-me-thuot,Đăk Nhau,Đồng Xoài,"Xã Đak Nhau, Tỉnh Đồng Nai",dak-nhau-121,Đăk Nhau,Đồng Xoài,"Xã Đăk Nhau, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,yes
+icath:dang-dieng-rhach-dong-xoai-ban-me-thuot,Đăng Điêng R’Hach,Đồng Xoài,"Đak Nhau, Đồng Nai, Việt Nam",dak-nhau-121--dang-dieng-rhach,Đăng Điêng Rhách,Đồng Xoài,,tên,,mass,
+icath:dong-nai-dong-xoai-ban-me-thuot,Đồng Nai,Đồng Xoài,"Xã Thọ Sơn, Tỉnh Đồng Nai",dong-nai-120,Đồng Nai,Đồng Xoài,"Xã Đồng Nai, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:dong-tam-dong-xoai-ban-me-thuot,Đồng Tâm,Đồng Xoài,"Xã Đồng Tâm, Tỉnh Đồng Nai",dong-tam-119,Đồng Tâm,Đồng Xoài,"Xã Đồng Tiến, huyện Đồng Phú, tỉnh Bình Phước",tên,,patron founded,
+icath:dong-tin-dong-xoai-ban-me-thuot,Đồng Tín,Đồng Xoài,"Xã Đồng Tâm, Tỉnh Đồng Nai",dong-tin-118,Đồng Tín,Đồng Xoài,"Xã Đồng Tâm, huyện Đồng Phú, tỉnh Bình Phước",tên,,patron founded,
+icath:dong-xoai-dong-xoai-ban-me-thuot,Đồng Xoài,Đồng Xoài,"Phường Bình Phước, Tỉnh Đồng Nai",dong-xoai-61,Đồng Xoài,Đồng Xoài,"Phường Tân Đồng, huyện Đồng Phú, tỉnh Bình Phước",tên,,patron,
+icath:duc-lieu-dong-xoai-ban-me-thuot,Đức Liễu,Đồng Xoài,"Xã Nghĩa Trung, Tỉnh Đồng Nai",duc-lieu-117,Đức Liễu,Đồng Xoài,"Xã Đức Liễu, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:minh-hung-dong-xoai-ban-me-thuot,Minh Hưng,Đồng Xoài,"Xã Bù Đăng, Tỉnh Đồng Nai",minh-hung-116,Minh Hưng,Đồng Xoài,"Xã Minh Hưng, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,yes
+icath:nghia-trung-dong-xoai-ban-me-thuot,Nghĩa Trung,Đồng Xoài,"Xã Nghĩa Trung, Tỉnh Đồng Nai",nghia-trung-115,Nghĩa Trung,Đồng Xoài,"Xã Nghĩa Trung, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:phu-rieng-dong-xoai-ban-me-thuot,Phú Riềng,Đồng Xoài,"Xã Phú Riềng, Tỉnh Đồng Nai",phu-rieng-114,Phú Riềng,Đồng Xoài,"Xã Phú Riềng, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded,yes
+icath:phu-son-dong-xoai-ban-me-thuot,Phú Sơn,Đồng Xoài,"Xã Thọ Sơn, Tỉnh Đồng Nai",phu-son-113,Phú Sơn,Đồng Xoài,"Xã Phú Sơn, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:phuoc-tin-dong-xoai-ban-me-thuot,Phước Tín,Đồng Xoài,"Xã Phú Trung, Tỉnh Đồng Nai",phuoc-tin-112,Phước Tín,Đồng Xoài,"Xã Phước Tân, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded,
+icath:tan-hoa-dong-xoai-ban-me-thuot,Tân Hoà,Đồng Xoài,"Xã Tân Hòa, huyện Đồng Phú, tỉnh Bình Phước",tan-hoa-dx-133,Tân Hòa,Đồng Xoài,"Xã Tân Hòa, huyện Đồng Phú, tỉnh Bình Phước",tên,,founded,
+icath:tan-hung-dong-xoai-ban-me-thuot,Tân Hưng,Đồng Xoài,"Phường Bình Phước, Tỉnh Đồng Nai",tan-hung-111,Tân Hưng,Đồng Xoài,"Xã Tiến Hưng, Thành phố Đồng Xoài, tỉnh Bình Phước",tên,,patron founded,yes
+icath:tan-lap-dong-xoai-ban-me-thuot,Tân Lập,Đồng Xoài,"Xã Đồng Phú, Tỉnh Đồng Nai",tan-lap-110,Tân Lập,Đồng Xoài,"Xã Tân Lập, huyện Đồng Phú, tỉnh Bình Phước",tên,,patron founded,
+icath:tan-loi-dong-xoai-ban-me-thuot,Tân Lợi,Đồng Xoài,"Tân Lợi, Ea Nuôl, Đắk Lắk, Việt Nam",tan-lap-110--tan-loi,Tân Lợi,Đồng Xoài,,tên,,icath_parish_address mass,
+icath:tan-thanh-dong-xoai-ban-me-thuot,Tân Thành,Đồng Xoài,"Xã Tân Thành, Thành phố Đồng Xoài, tỉnh Bình Phước",tan-thanh-134,Tân Thành,Đồng Xoài,"Xã Tân Thành, Thành phố Đồng Xoài, tỉnh Bình Phước",tên,,patron founded,
+icath:thong-nhat-dong-xoai-ban-me-thuot,Thống Nhất,Đồng Xoài,"Sao Bọng, Xã Phước Sơn, Tỉnh Đồng Nai",thong-nhat-109,Thống Nhất,Đồng Xoài,"Xã Thống Nhất, huyện Bù Đăng, tỉnh Bình Phước",tên,,patron founded,
+icath:thuan-loi-dong-xoai-ban-me-thuot,Thuận Lợi,Đồng Xoài,"Xã Thuận Lợi, Tỉnh Đồng Nai",thuan-loi-108,Thuận Lợi,Đồng Xoài,"Xã Thuận Lợi, huyện Đồng Phú, tỉnh Bình Phước",tên,,patron founded,
+icath:thuan-phu-dong-xoai-ban-me-thuot,Thuận Phú,Đồng Xoài,"ĐT 741, Xã Thuận Lợi, Tỉnh Đồng Nai",thuan-phu-107,Thuận Phú,Đồng Xoài,"Xã Thuận Phú, huyện Đồng Phú, tỉnh Bình Phước",tên,,patron founded,
+icath:binh-an-gia-nghia-ban-me-thuot,Bình An,Gia Nghĩa,,nghi-xuan-98--binh-an,Bình An,Gia Nghĩa,,tên,,,
+icath:binh-ha-gia-nghia-ban-me-thuot,Bình Hà,Gia Nghĩa,"Xã Thuận Hạnh, Tỉnh Lâm Đồng",binh-ha-106,Bình Hà,Gia Nghĩa,"Xã Thuận Hạnh, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:bui-phat-gia-nghia-ban-me-thuot,Bùi Phát,Gia Nghĩa,"Xã Đức An, Tỉnh Lâm Đồng",bui-phat-105,Bùi Phát,Gia Nghĩa,"Xã Nam Bình, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:gia-nghia-gia-nghia-ban-me-thuot,Gia Nghĩa,Gia Nghĩa,"Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng",gia-nghia-60,Gia Nghĩa,Gia Nghĩa,"Phường Nghĩa Đức, Thị xã Gia Nghĩa, tỉnh Đăk Nông",tên,,patron,yes
+icath:hoa-an-gia-nghia-ban-me-thuot,Hòa An,Gia Nghĩa,"X.Đăk Sông, Xã Đức An, Tỉnh Lâm Đồng",hoa-an-104,Hòa An,Gia Nghĩa,"Xã Nam Bình, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:hoa-tien-gia-nghia-ban-me-thuot,Hòa Tiến,Gia Nghĩa,"Xã Đức An, Tỉnh Lâm Đồng",hoa-tien-103,Hòa Tiến,Gia Nghĩa,"Thị trấn Đức An, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:huong-son-gia-nghia-ban-me-thuot,Hương Sơn,Gia Nghĩa,"Quốc lộ 14C, Xã Đức An, Tỉnh Lâm Đồng",huong-son-102,Hương Sơn,Gia Nghĩa,"Xã Nam Bình, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:kien-hoa-gia-nghia-ban-me-thuot,Kiến Hòa,Gia Nghĩa,"Xã Kiến Đức, Tỉnh Lâm Đồng",kien-hoa-101,Kiến Hòa,Gia Nghĩa,"Thị trấn Kiến Đức, huyện Đăk R'lấp, tỉnh Đăk Nông",tên,,patron founded,
+icath:kim-ngoc-gia-nghia-ban-me-thuot,Kim Ngọc,Gia Nghĩa,"Tà Đùng, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:nghi-lap-gia-nghia-ban-me-thuot,Nghi Lập,Gia Nghĩa,"Tổ 8, Xã Đức An, Tỉnh Lâm Đồng",nghi-lap-100,Nghi Lập,Gia Nghĩa,"Thị trấn Đức An, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,yes
+icath:nghi-trung-gia-nghia-ban-me-thuot,Nghi Trung,Gia Nghĩa,"X. Nghi Trung, Xã Đức An, Tỉnh Lâm Đồng",nghi-trung-99,Nghi Trung,Gia Nghĩa,"Xã Đăk N'drung, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:nghi-xuan-gia-nghia-ban-me-thuot,Nghi Xuân,Gia Nghĩa,"Xã Trường Xuân, Tỉnh Lâm Đồng",nghi-xuan-98,Nghi Xuân,Gia Nghĩa,"Xã Nâm N'Jang, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron,yes
+icath:nhan-co-gia-nghia-ban-me-thuot,Nhân Cơ,Gia Nghĩa,"Xã Nhân Cơ, Tỉnh Lâm Đồng",nhan-co-97,Nhân Cơ,Gia Nghĩa,"Xã Nhân Cơ, huyện Đăk R'lấp, tỉnh Đăk Nông",tên,,patron founded,yes
+icath:nhat-ha-gia-nghia-ban-me-thuot,Nhật Hà,Gia Nghĩa,Đăk Som (per the site's parenthetical),quang-phuc-96--nhat-ha,Nhật Hà,Gia Nghĩa,"Xã Đăk Som, huyện Đăk Glong, tỉnh Đăk Nông",tên,,icath_parish_address patron founded mass,
+icath:phuc-lam-gia-nghia-ban-me-thuot,Phúc Lâm,Gia Nghĩa,,,,,,không thấy,0 ứng viên,,
+icath:quang-phuc-gia-nghia-ban-me-thuot,Quảng Phúc,Gia Nghĩa,"Xã Quảng Khê, Tỉnh Lâm Đồng",quang-phuc-96,Quảng Phúc,Gia Nghĩa,"Xã Quảng Khê, huyện Đăk Glong, tỉnh Đăk Nông",tên,,patron founded,
+icath:tan-hoa-gia-nghia-ban-me-thuot,Tân Hoà,Gia Nghĩa,"Xã Đăk R'moan, thị xã Gia Nghĩa",gia-nghia-60--tan-hoa,Tân Hòa,Gia Nghĩa,"Xã Dăk Rmoan, Thị xã Gia Nghĩa, tỉnh Đăk Nông",tên,,patron founded mass,
+icath:thanh-linh-gia-nghia-ban-me-thuot,Thánh Linh,Gia Nghĩa,"Xã Quảng Tín, Tỉnh Lâm Đồng",thanh-linh-gn-95,Thánh Linh,Gia Nghĩa,"Xã Đăk Ru, huyện Đăk R'Lấp, tỉnh Đăk Nông",tên,,patron founded,
+icath:thien-an-gia-nghia-ban-me-thuot,Thiên Ân,Gia Nghĩa,"Xã Đăk Tih, Xã Tuy Đức, Tỉnh Lâm Đồng",thien-an-94,Thiên Ân,Gia Nghĩa,"Xã Đăk R'Tih, huyện Tuy Đức, tỉnh Đăk Nông",tên,,patron,yes
+icath:thien-hoa-gia-nghia-ban-me-thuot,Thiên Hoa,Gia Nghĩa,"Xã Quảng Tín, Tỉnh Lâm Đồng",thien-hoa-93,Thiên Hoa,Gia Nghĩa,"Xã Quảng Tín, huyện Đăk R'Lấp, tỉnh Đăk Nông",tên,,patron founded,
+icath:thien-phuoc-gia-nghia-ban-me-thuot,Thiên Phước,Gia Nghĩa,"Xã Quảng Sơn, Tỉnh Lâm Đồng",thien-phuoc-92,Thiên Phước,Gia Nghĩa,"Bon N' Ting, Xã Quảng Sơn, tỉnh Lâm Đồng",tên,,patron founded,yes
+icath:thien-tam-gia-nghia-ban-me-thuot,Thiện Tâm,Gia Nghĩa,,thien-an-94--thien-tam,Thiện Tâm,Gia Nghĩa,"Xã Quảng Tâm, huyện Tuy Đức, tỉnh Đăk Nông",tên,,icath_parish_address patron founded mass,
+icath:trung-nghia-gia-nghia-ban-me-thuot,Trung Nghĩa,Gia Nghĩa,"Xã Kiến Đức, Tỉnh Lâm Đồng",trung-nghia-91,Trung Nghĩa,Gia Nghĩa,"thôn Quảng Tiến, xã Kiến Đức, tỉnh Lâm Đồng",tên,,patron founded,yes
+icath:truong-xuan-gia-nghia-ban-me-thuot,Trường Xuân,Gia Nghĩa,"Xã Trường Xuân, Tỉnh Lâm Đồng",truong-xuan-90,Trường Xuân,Gia Nghĩa,"Xã Trường Xuân, huyện Đăk Song, tỉnh Đăk Nông",tên,,patron founded,
+icath:buon-le-giang-son-ban-me-thuot,Buôn Lê,Giang Sơn,,,,,,không thấy,0 ứng viên,,
+icath:dong-son-giang-son-ban-me-thuot,Đông Sơn,Giang Sơn,"Xã Dray Bhăng, Tỉnh Đắk Lắk",dong-son-15,Đông Sơn,Giang Sơn,"Xã Hòa Hiệp, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,yes
+icath:ea-kmar-giang-son-ban-me-thuot,Ea Kmar,Giang Sơn,"Xã Dray Bhăng, Tỉnh Đắk Lắk",ea-kmar-59,Ea Kmar,Giang Sơn,"Xã Ea Bhôk, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,
+icath:giang-son-giang-son-ban-me-thuot,Giang Sơn,Giang Sơn,"Xã Dray Bhăng, Tỉnh Đắk Lắk",giang-son-17,Giang Sơn,Giang Sơn,"Xã Hòa Hiệp, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron founded,
+icath:hoa-binh-giang-son-ban-me-thuot,Hòa Bình,Giang Sơn,"đường Nguyễn Lương Bằng, Phường Tân Lập, Tỉnh Đắk Lắk",hoa-binh-16,Hòa Bình,Giang Sơn,"Xã Hòa Thắng, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:hra-ea-hning-giang-son-ban-me-thuot,Hra Êa Hning,Giang Sơn,"QL19, Hra, Gia Lai, Việt Nam",kim-phat-14--hra-ea-hning,Hra Ea Hning,Giang Sơn,,tên,,icath_parish_address mass,
+icath:khue-ngoc-dien-giang-son-ban-me-thuot,Khuê Ngọc Điền,Giang Sơn,"ĐT9 Krông Bông, Đắk Lắk, Việt Nam",dong-son-15--khue-ngoc-dien,Khuê Ngọc Điền,Giang Sơn,,tên,,mass,
+icath:kim-chau-giang-son-ban-me-thuot,Kim Châu,Giang Sơn,"Xã Dray Bhăng, Tỉnh Đắk Lắk",kim-chau-58,Kim Châu,Giang Sơn,"Xã Dray Bhăng, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,yes
+icath:kim-hoa-giang-son-ban-me-thuot,Kim Hòa,Giang Sơn,"Lô 13, Xã Dray Bhăng, Tỉnh Đắk Lắk",kim-hoa-57,Kim Hòa,Giang Sơn,"Xã Dray Bhăng, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,
+icath:kim-phat-giang-son-ban-me-thuot,Kim Phát,Giang Sơn,"Xã Dray Bhăng, Tỉnh Đắk Lắk",kim-phat-14,Kim Phát,Giang Sơn,"Xã Hòa Hiệp, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron founded,
+icath:kim-son-giang-son-ban-me-thuot,Kim Sơn,Giang Sơn,"Thôn 3, Hòa Sơn, Dak Lak",giang-son-17--kim-son,Kim Sơn,Giang Sơn,"Xã Yang Réh, huyện Krông Bông, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:kim-tan-giang-son-ban-me-thuot,Kim Tân,Giang Sơn,"QL27, Dray Bhăng, Đắk Lắk, Việt Nam",kim-chau-58--kim-tan,Kim Tân,Giang Sơn,"Xã Ea Bhốk, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:kim-thanh-giang-son-ban-me-thuot,Kim Thành,Giang Sơn,,kim-thanh-126,Kim Thành,Giang Sơn,,tên,,mass,
+icath:krong-no-giang-son-ban-me-thuot,Krông Nô,Giang Sơn,,giang-son-17--krong-no,Krông Nô,Giang Sơn,"Buôn Đăk R'mứt, xã Krông Nô, huyện Lăk, tỉnh Đăk Lăk",tên,,icath_parish_address patron founded mass,
+icath:lac-thien-giang-son-ban-me-thuot,Lạc Thiện,Giang Sơn,"Xã Đăk Nuê, huyện Lăk, tỉnh Đăk Lăk",lac-thien-129,Lạc Thiện,Giang Sơn,"Xã Đăk Nuê, huyện Lăk, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:tan-hoa-giang-son-ban-me-thuot,Tân Hòa,Giang Sơn,"Xã Ea Ktur, Tỉnh Đắk Lắk",tan-hoa-56,Tân Hòa,Giang Sơn,"Xã Ea Tiêu, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,
+icath:vinh-hoa-giang-son-ban-me-thuot,Vinh Hòa,Giang Sơn,"Ea tur, Xã Ea Ktur, Tỉnh Đắk Lắk",vinh-hoa-55,Vinh Hòa,Giang Sơn,"Xã Ea Ktur, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,yes
+icath:vinh-trung-giang-son-ban-me-thuot,Vinh Trung,Giang Sơn,"X.Cư Ewi, Xã Ea Ning, Tỉnh Đắk Lắk",vinh-trung-54,Vinh Trung,Giang Sơn,"Xã Êwi, huyện Cư Kuin, tỉnh Đăk Lăk",tên,,patron,
+icath:chau-son-mau-tam-ban-me-thuot,Châu Sơn,Mẫu Tâm,"Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",chau-son-13,Châu Sơn,Mẫu Tâm,"Xã Cư Êbur, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:chi-lang-mau-tam-ban-me-thuot,Chi Lăng,Mẫu Tâm,"Phường Thành Nhất, Tỉnh Đắk Lắk",chi-lang-45,Chi Lăng,Mẫu Tâm,"Phường Khánh Xuân, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:chinh-nghia-mau-tam-ban-me-thuot,Chính Nghĩa,Mẫu Tâm,"52/36 Hồ Tùng Mậu, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",chinh-nghia-46,Chính Nghĩa,Mẫu Tâm,"52/36 Hồ Tùng Mậu, phường Tân Tiến, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:duy-hoa-mau-tam-ban-me-thuot,Duy Hòa,Mẫu Tâm,"51 Võ Văn Kiệt, Phường Thành Nhất, Tỉnh Đắk Lắk",duy-hoa-47,Duy Hòa,Mẫu Tâm,"51 Võ Văn Kiệt, phường Khánh Xuân, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,
+icath:doan-ket-mau-tam-ban-me-thuot,Đoàn Kết,Mẫu Tâm,"QL14, Hoà Khánh, Xã Hòa Phú, Tỉnh Đắk Lắk",doan-ket-12,Đoàn Kết,Mẫu Tâm,"Xã Hòa Khánh, Tp. BMT, tỉnh Đăk Lăk",tên,,patron,
+icath:dong-tam-mau-tam-ban-me-thuot,Đồng Tâm,Mẫu Tâm,,duy-hoa-47--dong-tam,Đồng Tâm,Mẫu Tâm,,tên,,,
+icath:ea-le-mau-tam-ban-me-thuot,Ea Lê,Mẫu Tâm,"Ea Súp, Đắk Lắk, Việt Nam",ea-le-138,Ea Lê,Mẫu Tâm,"thôn 8, xã Ea Súp, tỉnh Đăk Lăk",tên,,patron founded mass,
+icath:hoa-nam-mau-tam-ban-me-thuot,Hòa Nam,Mẫu Tâm,"Xã Ea Nuôl, Tỉnh Đắk Lắk",hoa-nam-11,Hòa Nam,Mẫu Tâm,"Xã Ea Nuôl, huyện Buôn Đôn, tỉnh Đăk Lăk",tên,,patron founded,
+icath:hung-dao-mau-tam-ban-me-thuot,Hưng Đạo,Mẫu Tâm,"59 Nguyễn Du, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",hung-dao-48,Hưng Đạo,Mẫu Tâm,"59 Nguyễn Du, phường Tự An, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:kim-mai-mau-tam-ban-me-thuot,Kim Mai,Mẫu Tâm,"254 Lê Duẩn, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",kim-mai-10,Kim Mai,Mẫu Tâm,"254 Lê Duẩn, phường Tân Thành, Tp. BMT, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:mau-tam-mau-tam-ban-me-thuot,Mẫu Tâm,Mẫu Tâm,"70Y Ngông, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",mau-tam-49,Mẫu Tâm,Mẫu Tâm,"70 Y Ngông, phường Tân Tiến, Tp. BMT, tỉnh Đăk Lăk",tên,,founded,
+icath:quynh-ngoc-mau-tam-ban-me-thuot,Quỳnh Ngọc,Mẫu Tâm,"Thôn Quỳnh Ngọc, Xã Ea Na, Tỉnh Đắk Lắk",quynh-ngoc-50,Quỳnh Ngọc,Mẫu Tâm,"Xã Ea Na, huyện Krông Ana, tỉnh Đăk Lăk",tên,,patron,yes
+icath:tan-chau-mau-tam-ban-me-thuot,Tân Châu,Mẫu Tâm,"Xã Ea Bar, huyện Buôn Đôn, tỉnh Đăk Lăk",tan-chau-132,Tân Châu,Mẫu Tâm,"Xã Ea Bar, huyện Buôn Đôn, tỉnh Đăk Lăk",tên,,founded,
+icath:tan-hien-mau-tam-ban-me-thuot,Tận Hiến,Mẫu Tâm,"Hòa Phú, Đắk Lắk, Việt Nam",tho-thanh-53--tan-hien,Tận Hiến,Mẫu Tâm,,tên,,mass,
+icath:tan-hoa-mau-tam-ban-me-thuot,Tân Hoà,Mẫu Tâm,"Ea Ktur, Đắk Lắk, Việt Nam",tan-loi-51--tan-hoa,Tân Hòa,Mẫu Tâm,"Xã Tân Hòa, huyện Buôn Đôn, tỉnh Đăk Lăk",tên,,icath_parish_address patron founded mass,
+icath:tan-loi-mau-tam-ban-me-thuot,Tân Lợi,Mẫu Tâm,"Xã Ea Nuôl, Tỉnh Đắk Lắk",tan-loi-51,Tân Lợi,Mẫu Tâm,"Xã Cuôr Knia, huyện Buôn Đôn, tỉnh Đăk Lăk",tên,,patron founded,
+icath:tan-vinh-mau-tam-ban-me-thuot,Tân Vĩnh,Mẫu Tâm,"Buôn Ma Thuột, Đắk Lắk, Việt Nam",tan-vinh-chau-son-127,Tân Vĩnh – Châu Sơn,Mẫu Tâm,,tên,,mass,
+icath:thanh-linh-mau-tam-ban-me-thuot,Thánh Linh,Mẫu Tâm,"103 Nơ Trang Gưh, Phường Buôn Ma Thuột, Tỉnh Đắk Lắk",thanh-linh-52,Thánh Linh,Mẫu Tâm,"103 Nơ Trang Gưh, phường Buôn Ma Thuột, tỉnh Đăk Lăk",tên,,patron founded,yes
+icath:tho-thanh-mau-tam-ban-me-thuot,Thọ Thành,Mẫu Tâm,"QL 14, Xã Hòa Phú, Tỉnh Đắk Lắk",tho-thanh-53,Thọ Thành,Mẫu Tâm,"Xã Hòa Phú, Tp. BMT, tỉnh Đăk Lăk",tên,,patron,
+icath:an-binh-phuoc-long-ban-me-thuot,An Bình,Phước Long,"Thôn 2, Xã Bù Gia Mập, Tỉnh Đồng Nai",an-binh-89,An Bình,Phước Long,"Xã Đăk Kia, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,icath_parish_address founded,
+icath:binh-hung-phuoc-long-ban-me-thuot,Bình Hưng,Phước Long,"Phước Long, Đồng Nai, Việt Nam",phuoc-qua-22--binh-hung,Bình Hưng,Phước Long,"Xã Phước Tín, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,yes
+icath:bu-nho-phuoc-long-ban-me-thuot,Bù Nho,Phước Long,"ĐT 741, Thôn Tân Long, Xã Phú Riềng, Tỉnh Đồng Nai",bu-nho-88,Bù Nho,Phước Long,"Xã Bù Nho, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron,
+icath:chau-ninh-phuoc-long-ban-me-thuot,Châu Ninh,Phước Long,"Xã Thiện Hưng, Tỉnh Đồng Nai",chau-ninh-87,Châu Ninh,Phước Long,"Xã Thiện Hưng, huyện Bù Đốp, tỉnh Bình Phước",tên,,patron founded,
+icath:dak-an-phuoc-long-ban-me-thuot,Đăk Ân,Phước Long,"Xã Đăk Ơ, Tỉnh Đồng Nai",dak-an-86,Đăk Ân,Phước Long,"Xã Đăk Ơ, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded,
+icath:duc-hanh-phuoc-long-ban-me-thuot,Đức Hạnh,Phước Long,"Xã Phú Nghĩa, Tỉnh Đồng Nai",duc-hanh-74,Đức Hạnh,Phước Long,"Xã Đức Hạnh, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded,
+icath:giuse-phuoc-long-ban-me-thuot,Giuse,Phước Long,"ĐT 741, Xã Phú Riềng, Tỉnh Đồng Nai",giuse-85,Giuse,Phước Long,"Xã Bù Nho, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded,
+icath:long-dien-phuoc-long-ban-me-thuot,Long Điền,Phước Long,"Thôn Long Điền, Phường Phước Bình, Tỉnh Đồng Nai",long-dien-24,Long Điền,Phước Long,"Phường Long Phước, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,yes
+icath:long-ha-phuoc-long-ban-me-thuot,Long Hà,Phước Long,"Xã Long Hà, Tỉnh Đồng Nai",long-ha-84,Long Hà,Phước Long,"Xã Long Hà, huyện Phú Riềng, tỉnh Bình Phước",tên,,patron founded,
+icath:long-tan-phuoc-long-ban-me-thuot,Long Tân,Phước Long,"Long Hà, Đồng Nai, Việt Nam",bu-nho-88--long-tan,Long Tân,Phước Long,"Xã Long Tân, huyện Phú Riềng, tỉnh Bình Phước",tên,,patron founded mass,
+icath:nhon-hoa-phuoc-long-ban-me-thuot,Nhơn Hòa,Phước Long,"Đường Tôn Đức Thắng, Thôn Nhơn Hòa 1, Phường Phước Bình, Tỉnh Đồng Nai",nhon-hoa-83,Nhơn Hòa,Phước Long,"Xã Long Giang, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,yes
+icath:phu-nghia-phuoc-long-ban-me-thuot,Phú Nghĩa,Phước Long,"Xã Phú Nghĩa, huyện Bù Gia Mập, tỉnh Bình Phước",phu-nghia-135,Phú Nghĩa,Phước Long,"Xã Phú Nghĩa, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,founded,
+icath:phu-van-phuoc-long-ban-me-thuot,Phú Văn,Phước Long,"Xã Phú Nghĩa, Tỉnh Đồng Nai",phu-van-78,Phú Văn,Phước Long,"Xã Phú Văn, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded,
+icath:phuoc-binh-phuoc-long-ban-me-thuot,Phước Bình,Phước Long,"Phường Phước Bình, Tỉnh Đồng Nai",phuoc-binh-23,Phước Bình,Phước Long,"Phường Long Phước, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,
+icath:phuoc-long-phuoc-long-ban-me-thuot,Phước Long,Phước Long,"Phường Phước Long, Tỉnh Đồng Nai",phuoc-long-77,Phước Long,Phước Long,"Phường Thác Mơ, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,
+icath:phuoc-qua-phuoc-long-ban-me-thuot,Phước Quả,Phước Long,"Phường Phước Long, Tỉnh Đồng Nai",phuoc-qua-22,Phước Quả,Phước Long,"Xã Phước Tín, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,
+icath:phuoc-son-phuoc-long-ban-me-thuot,Phước Sơn,Phước Long,"Khu Vinh Phước, Phường Phước Bình, Tỉnh Đồng Nai",phuoc-son-76,Phước Sơn,Phước Long,"Phường Phước Bình, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,
+icath:phuoc-vinh-phuoc-long-ban-me-thuot,Phước Vĩnh,Phước Long,"ĐT 759, Phường Phước Bình, Tỉnh Đồng Nai",phuoc-vinh-75,Phước Vĩnh,Phước Long,"Phường Phước Bình, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,
+icath:song-be-phuoc-long-ban-me-thuot,Sông Bé,Phước Long,"Khu phố An Lương, Phường Phước Bình, Tỉnh Đồng Nai",song-be-80,Sông Bé,Phước Long,"Xã Long Giang, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,yes
+icath:son-giang-phuoc-long-ban-me-thuot,Sơn Giang,Phước Long,"4a Đường tỉnh 741, Long Phước, Tx. Phước Long, Bình Phước 77000 ĐT741, Phước Long, Đồng Nai 77000, Việt Nam",nhon-hoa-83--son-giang,Sơn Giang,Phước Long,"Phường Sơn Giang, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded mass,
+icath:son-long-phuoc-long-ban-me-thuot,Sơn Long,Phước Long,"Phường Phước Long, Tỉnh Đồng Nai",son-long-79,Sơn Long,Phước Long,"Phường Sơn Giang, Thị xã Phước Long, tỉnh Bình Phước",tên,,patron founded,
+icath:tan-tien-phuoc-long-ban-me-thuot,Tân Tiến,Phước Long,"Xã Tân Tiến, Tỉnh Đồng Nai",tan-tien-82,Tân Tiến,Phước Long,"Xã Tân Tiến, huyện Bù Đốp, tỉnh Bình Phước",tên,,patron founded,yes
+icath:thanh-hoa-phuoc-long-ban-me-thuot,Thanh Hòa,Phước Long,"Xã Thiện Hưng, Tỉnh Đồng Nai",thanh-hoa-81,Thanh Hòa,Phước Long,"Thị trấn Thanh Bình, huyện Bù Đốp, tỉnh Bình Phước",tên,,patron founded,
+icath:thien-an-phuoc-long-ban-me-thuot,Thiên Ân,Phước Long,"xã Bù Gia Mập, huyện Bù Gia Mập, tỉnh Bình Phước",dak-an-86--thien-an,Thiên Ân,Phước Long,"Xã Bù Gia Mập, huyện Bù Gia Mập, tỉnh Bình Phước",tên,,patron founded mass,
+icath:gp-ban-me-thuot-gh-phuoc-long-tt-hanh-huong-duc-me-thac-mo,Trung Tâm Hành Hương Đức Mẹ Thác Mơ,Phước Long,"R2J6+XM3 Phước Long, Bình Phước, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:dong-duc-maria-nu-vuong-hoa-binh,Dòng Đức Maria Nữ Vương Hòa Bình,,"254 XVNT, Tp. Buôn Ma Thuột, Tỉnh Daklak, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:dan-vien-bien-duc-thien-hoa,Đan Viện Biển Đức Thiên Hòa,,"Đan Viện Thiên Hòa, Thôn 5, Xã Tân Tiến, Huyện Krong Pak, Tỉnh Đắc Lắc, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:dan-vien-cat-minh-ban-me-thuoc,Đan viện Cát Minh Chúa Thánh Thần (Buôn Mê Thuột),,"Tổ 2 – Buôn M’ Duk – Hẻm 30 – Đường 19/5, Phường Ea Kao, Tỉnh Đắk Lắk",,,,,không thấy,0 ứng viên,,
+icath:gia-phuc-ban-me-thuot,Gia Phúc,,"Đông Gia Nghĩa, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:ha-trung-ban-me-thuot,Hà Trung,,"Số 20 Phạm Ngũ Lão, xã Krông Ana, tỉnh Đắk Lắk.",buon-trap-128,Hà Trung,Mẫu Tâm,"Thị trấn Buôn Trấp, huyện Krông Ana, tỉnh Đăk Lăk",tên (khác hạt),,patron founded deanery_name,
+icath:gx-thuan-thanh,Thuận Thành,,"R78C+MCQ, Cư Bao, Đắk Lắk, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:nhan-hoa-ban-me-thuot,Nhân Hoà,,"Phước Bình, Đồng Nai, Việt Nam",,,,,không thấy,0 ứng viên,icath_parish_address,
+icath:quang-truc-ban-me-thuot,Quảng Trực,,"Quảng Trực, Lâm Đồng, Việt Nam",,,,,không thấy,0 ứng viên,,
+icath:tho-son-ban-me-thuot,Thọ Sơn,,"Xã Thọ Sơn, huyện Bù Đăng, tỉnh Bình Phước",,,,,không thấy,0 ứng viên,,
+icath:toa-giam-muc-gp-ban-me-thuot,Tòa Giám Mục GP Ban Mê Thuột,,"104 Phan Chu Trinh, thành phố Buôn Ma Thuột, tỉnh Đắk Lắk",thanh-tam-4--nha-nguyen-toa-giam-muc,Nhà nguyện Tòa Giám Mục,Chính Tòa,,tay,nhà nguyện trong Tòa Giám mục,deanery_name mass,
+icath:trung-tam-muc-vu-giao-phan-ban-me-thuot,Trung Tâm Mục Vụ Giáo Phận Ban Mê Thuột,,"Phường Thành Công, Tỉnh Đắk Lắk",,,,,không thấy,0 ứng viên,,
+icath:vinh-son-ban-me-thuot,Vinh Sơn,,"96 Đường Liên Thôn, buôn Trum, Đắk Wil, Lâm Đồng, Việt Nam",phuc-thanh-68--vinh-son,Vinh Sơn,Đăk Mil,"Xã Dăk Win, huyện Cư Jut, tỉnh Đăk Nông",tên (khác hạt),,patron founded deanery_name mass,
+icath:vo-nhiem-ban-me-thuot,Vô Nhiễm,,"Buôn Kao, Ea Kao, Đắk Lắk, Việt Nam",kim-mai-10--vo-nhiem,Vô Nhiễm,Mẫu Tâm,,tay,"Ea Kao, TP Buôn Ma Thuột; Vô Nhiễm còn lại ở Cư Jút",patron deanery_name mass,
+gpbmt:buon-hang-26--ea-uy,,,,buon-hang-26--ea-uy,Ea Uy,Chính Tòa,"Xã Ea Uy, huyện Krông Păk, tỉnh Đăk Lăk",thêm mới,thuộc giáo xứ Buôn Hằng,,
+gpbmt:buon-hang-26--hoa-thanh,,,,buon-hang-26--hoa-thanh,Hòa Thành,Chính Tòa,"Xã Hòa Thành, huyện Krông Păk, tỉnh Đăk Lăk",thêm mới,thuộc giáo xứ Buôn Hằng,,
+gpbmt:buon-hang-26--dang-kang,,,,buon-hang-26--dang-kang,Dang Kang,Chính Tòa,"Xã Dang Kang, huyện Krông Bông, tỉnh Đăk Lăk",thêm mới,thuộc giáo xứ Buôn Hằng,,
+gpbmt:buon-hang-26--duc-me-vo-nhiem,,,,buon-hang-26--duc-me-vo-nhiem,Đức Mẹ Vô Nhiễm,Chính Tòa,,thêm mới,thuộc giáo xứ Buôn Hằng,,
+gpbmt:thuan-tam-30--cu-prao,,,,thuan-tam-30--cu-prao,Cư Prao,Chính Tòa,,thêm mới,thuộc giáo xứ Thuận Tâm,,
+gpbmt:thuan-tam-30--thuan-khanh,,,,thuan-tam-30--thuan-khanh,Thuận Khánh,Chính Tòa,,thêm mới,thuộc giáo xứ Thuận Tâm,,
+gpbmt:pong-drang-34--tan-lap,,,,pong-drang-34--tan-lap,Tân Lập,Buôn Hô,,thêm mới,thuộc giáo xứ Pơng Drang,,
+gpbmt:vinh-ha-41--da-minh,,,,vinh-ha-41--da-minh,Đa Minh,Buôn Hô,,thêm mới,thuộc giáo xứ Vinh Hà,,
+gpbmt:vinh-ha-41--phanxico,,,,vinh-ha-41--phanxico,Phanxicô,Buôn Hô,,thêm mới,thuộc giáo xứ Vinh Hà,,
+gpbmt:vinh-ha-41--giuse,,,,vinh-ha-41--giuse,Giuse,Buôn Hô,,thêm mới,thuộc giáo xứ Vinh Hà,,
+gpbmt:vinh-ha-41--gioan-baotixita,,,,vinh-ha-41--gioan-baotixita,Gioan Baotixita,Buôn Hô,,thêm mới,thuộc giáo xứ Vinh Hà,,
+gpbmt:vinh-quang-43--man-coi,,,,vinh-quang-43--man-coi,Mân Côi,Buôn Hô,"Xã Bình Thuận, thị xã Buôn Hồ, tỉnh Đăk Lăk",thêm mới,thuộc giáo xứ Vinh Quang,,
+gpbmt:chau-son-13--phanxico,,,,chau-son-13--phanxico,Phanxicô,Mẫu Tâm,,thêm mới,thuộc giáo xứ Châu Sơn,,
+gpbmt:tan-loi-51--man-coi,,,,tan-loi-51--man-coi,Mân Côi,Mẫu Tâm,"Thôn 18A, Xã Ea Bar, huyện Buôn Đôn, tỉnh Đăk Lăk",thêm mới,thuộc giáo xứ Tân Lợi,,
+gpbmt:tan-loi-51--tan-xa,,,,tan-loi-51--tan-xa,Tân Xá,Mẫu Tâm,,thêm mới,thuộc giáo xứ Tân Lợi,,
+gpbmt:tan-loi-51--buon-don,,,,tan-loi-51--buon-don,Buôn Đôn,Mẫu Tâm,,thêm mới,thuộc giáo xứ Tân Lợi,,
+gpbmt:tan-loi-51--phanxico,,,,tan-loi-51--phanxico,Phanxicô,Mẫu Tâm,,thêm mới,thuộc giáo xứ Tân Lợi,,
+gpbmt:tan-loi-51--ea-rok,,,,tan-loi-51--ea-rok,Ea Rok,Mẫu Tâm,,thêm mới,thuộc giáo xứ Tân Lợi,,
+gpbmt:tan-loi-51--ea-bung,,,,tan-loi-51--ea-bung,Ea Bung,Mẫu Tâm,,thêm mới,thuộc giáo xứ Tân Lợi,,
+gpbmt:kim-phat-14--ea-tla,,,,kim-phat-14--ea-tla,Ea Tla,Giang Sơn,,thêm mới,thuộc giáo xứ Kim Phát,,
+gpbmt:vinh-trung-54--me-len-troi,,,,vinh-trung-54--me-len-troi,Mẹ Lên Trời,Giang Sơn,,thêm mới,thuộc giáo xứ Vinh Trung,,
+gpbmt:duc-hanh-72--hung-an,,,,duc-hanh-72--hung-an,Hưng An,Đăk Mil,,thêm mới,thuộc giáo xứ Đức Hạnh (Đăk Mil),,
+gpbmt:phuc-binh-70--vo-nhiem,,,,phuc-binh-70--vo-nhiem,Vô Nhiễm,Đăk Mil,"Xã Trúc Sơn, huyện Cư Jút, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Phúc Bình,,
+gpbmt:phuc-thanh-68--giuse,,,,phuc-thanh-68--giuse,Giuse,Đăk Mil,,thêm mới,thuộc giáo xứ Phúc Thành,,
+gpbmt:quang-da-19--giuse,,,,quang-da-19--giuse,Giuse,Đăk Mil,,thêm mới,thuộc giáo xứ Quảng Đà,,
+gpbmt:vinh-an-21--xuan-thanh,,,,vinh-an-21--xuan-thanh,Xuân Thành,Đăk Mil,,thêm mới,thuộc giáo xứ Vinh An,,
+gpbmt:vinh-huong-64--phaolo,,,,vinh-huong-64--phaolo,Phaolô,Đăk Mil,,thêm mới,thuộc giáo xứ Vinh Hương,,
+gpbmt:an-binh-89--bu-ha,,,,an-binh-89--bu-ha,Bù Ha,Phước Long,"Xã Bình Thắng, huyện Bù Gia Mập, tỉnh Bình Phước",thêm mới,thuộc giáo xứ An Bình,,
+gpbmt:an-binh-89--bu-tam,,,,an-binh-89--bu-tam,Bù Tam,Phước Long,"Xã Phước Minh, huyện Bù Gia Mập, tỉnh Bình Phước",thêm mới,thuộc giáo xứ An Bình,,
+gpbmt:bu-nho-88--long-hung,,,,bu-nho-88--long-hung,Long Hưng,Phước Long,"Xã Long Hưng, huyện Phú Riềng, tỉnh Bình Phước",thêm mới,thuộc giáo xứ Bù Nho,,
+gpbmt:duc-hanh-74--khac-khoan,,,,duc-hanh-74--khac-khoan,Khắc Khoan,Phước Long,"Thị trấn Phú Nghĩa, huyện Bù Gia Mập, tỉnh Bình Phước",thêm mới,thuộc giáo xứ Đức Hạnh,,
+gpbmt:long-dien-24--suoi-minh,,,,long-dien-24--suoi-minh,Suối Minh,Phước Long,"Xã Bình Sơn, huyện Bù Gia Mập, tỉnh Bình Phước",thêm mới,thuộc giáo xứ Long Điền,,
+gpbmt:phu-van-78--trung-kien,,,,phu-van-78--trung-kien,Trung Kiên,Phước Long,"Xã Phú Văn, huyện Bù Gia Mập, tỉnh Bình Phước",thêm mới,thuộc giáo xứ Phú Văn,,
+gpbmt:phuoc-binh-23--binh-tam,,,,phuoc-binh-23--binh-tam,Bình Tâm,Phước Long,"Phường Long Phước, Thị xã Phước Long, tỉnh Bình Phước",thêm mới,thuộc giáo xứ Phước Bình,,
+gpbmt:phuoc-qua-22--nhan-ly-bau-nghe,,,,phuoc-qua-22--nhan-ly-bau-nghe,Nhân Lý (Bàu Nghé),Phước Long,,thêm mới,thuộc giáo xứ Phước Quả,,
+gpbmt:thien-phuoc-92--an-phuoc,,,,thien-phuoc-92--an-phuoc,An Phước,Gia Nghĩa,,thêm mới,thuộc giáo xứ Thiên Phước,,
+gpbmt:gia-nghia-60--dak-nia,,,,gia-nghia-60--dak-nia,Đăk Nia,Gia Nghĩa,"Xã Đăk Nia, Thị xã Gia Nghĩa, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Gia Nghĩa,,
+gpbmt:gia-nghia-60--dong-tien,,,,gia-nghia-60--dong-tien,Đồng Tiến,Gia Nghĩa,"Xã Đăk Na, Thị xã Gia Nghĩa, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Gia Nghĩa,,
+gpbmt:hoa-an-104--huong-lam,,,,hoa-an-104--huong-lam,Hương Lâm,Gia Nghĩa,,thêm mới,thuộc giáo xứ Hòa An,,
+gpbmt:thien-an-94--dieng-du,,,,thien-an-94--dieng-du,Điêng Đu,Gia Nghĩa,"Xã Đăk Ngo, huyện Tuy Đức, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Thiên Ân,,
+gpbmt:thien-an-94--tan-phuc,,,,thien-an-94--tan-phuc,Tân Phúc,Gia Nghĩa,"Xã Quảng Trực, huyện Tuy Đức, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Thiên Ân,,
+gpbmt:thien-an-94--mau-tam,,,,thien-an-94--mau-tam,Mẫu Tâm,Gia Nghĩa,,thêm mới,thuộc giáo xứ Thiên Ân,,
+gpbmt:thien-hoa-93--an-hoa,,,,thien-hoa-93--an-hoa,An Hòa,Gia Nghĩa,"Xã Quảng Tín, huyện Đăk R'Lấp, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Thiên Hoa,,
+gpbmt:thien-hoa-93--hoa-thuan,,,,thien-hoa-93--hoa-thuan,Hòa Thuận,Gia Nghĩa,"Xã Đăk Ru, huyện Đăk R'Lấp, tỉnh Đăk Nông",thêm mới,thuộc giáo xứ Thiên Hoa,,
+gpbmt:trung-nghia-91--nhan-dao,,,,trung-nghia-91--nhan-dao,Nhân Đạo,Gia Nghĩa,,thêm mới,thuộc giáo xứ Trung Nghĩa,,
+gpbmt:trung-nghia-91--bon-pinao,,,,trung-nghia-91--bon-pinao,Bon Pinao,Gia Nghĩa,,thêm mới,thuộc giáo xứ Trung Nghĩa,,
+gpbmt:trung-nghia-91--bon-bu-yarah,,,,trung-nghia-91--bon-bu-yarah,Bon Bù Yarah,Gia Nghĩa,,thêm mới,thuộc giáo xứ Trung Nghĩa,,
+gpbmt:binh-minh-123--bom-bo-1,,,,binh-minh-123--bom-bo-1,Bom Bo 1,Đồng Xoài,,thêm mới,thuộc giáo xứ Bình Minh,,
+gpbmt:bu-dang-122--bu-sray,,,,bu-dang-122--bu-sray,Bù Srây,Đồng Xoài,,thêm mới,thuộc giáo xứ Bù Đăng,,
+gpbmt:dak-nhau-121--bu-oai,,,,dak-nhau-121--bu-oai,Bù Oai,Đồng Xoài,,thêm mới,thuộc giáo xứ Đăk Nhau,,
+gpbmt:tan-lap-110--tan-dien,,,,tan-lap-110--tan-dien,Tân Điền,Đồng Xoài,,thêm mới,thuộc giáo xứ Tân Lập,,
+gpbmt:thong-nhat-109--dang-ha,,,,thong-nhat-109--dang-ha,Đăng Hà,Đồng Xoài,"Xã Thống Nhất, huyện Bù Đăng, tỉnh Bình Phước",thêm mới,thuộc giáo xứ Thống Nhất,,

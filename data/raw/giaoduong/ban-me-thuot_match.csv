@@ -1,0 +1,99 @@
+﻿church_id,display_name,deanery_name,gd_slug,gd_name,gd_match
+icath:ea-wy-buon-ho-ban-me-thuot,Nhà thờ Ea Wy,Buôn Hô,nha-tho-ea-wy-ban-me-thuot,Nhà Thờ Giáo Xứ Ea Wy,ten+toa-do (0.0 km)
+icath:nghia-thien-buon-ho-ban-me-thuot,Nhà thờ Nghĩa Thiên,Buôn Hô,,,
+icath:vinh-phuc-buon-ho-ban-me-thuot,Nhà thờ Vinh Phúc,Buôn Hô,nha-tho-vinh-phuc-ban-me-thuot,Nhà Thờ Giáo Xứ Vinh Phúc,ten+hat (không có tọa độ)
+icath:thuan-hoa-chinh-toa-ban-me-thuot,Nhà thờ Thuận Hòa,Chính Tòa,nha-tho-thuan-hoa-ban-me-thuot,Nhà Thờ Giáo Xứ Thuận Hòa,ten+hat (không có tọa độ)
+icath:thuan-tam-chinh-toa-ban-me-thuot,Nhà thờ Thuận Tâm,Chính Tòa,nha-tho-thuan-tam-ban-me-thuot,Nhà Thờ Giáo Xứ Thuận Tâm,ten+hat (không có tọa độ)
+icath:vu-bon-chinh-toa-ban-me-thuot,Nhà thờ Vụ Bổn,Chính Tòa,nha-tho-vu-bon-ban-me-thuot,Nhà Thờ Giáo Xứ Vụ Bổn,ten+toa-do (0.1 km)
+icath:dak-sak-dak-mil-ban-me-thuot,Nhà thờ Đắk Sắk,Đăk Mil,nha-tho-dak-sak-ban-me-thuot,Nhà Thờ Giáo Xứ Đắk Sắk,ten+toa-do (0.0 km)
+icath:my-yen-dak-mil-ban-me-thuot,Nhà thờ Mỹ Yên,Đăk Mil,nha-tho-ghbl-my-yen-ban-me-thuot,Nhà Thờ Giáo Họ Mỹ Yên,ten+toa-do (0.1 km)
+icath:nam-nung-dak-mil-ban-me-thuot,Nhà thờ Nam Nung,Đăk Mil,,,
+icath:nam-thanh-dak-mil-ban-me-thuot,Nhà thờ Nam Thành,Đăk Mil,nha-tho-nam-thanh-ban-me-thuot,Nhà Thờ Giáo Xứ Nam Thành,ten+hat (4.5 km)
+icath:nam-xuan-dak-mil-ban-me-thuot,Nhà thờ Nam Xuân,Đăk Mil,nha-tho-ghbl-nam-xuan-ban-me-thuot,Nhà Thờ Giáo Họ Nam Xuân,ten+hat (không có tọa độ)
+icath:phuc-son-dak-mil-ban-me-thuot,Nhà thờ Phúc Sơn,Đăk Mil,nha-tho-ghbl-phuc-son-ban-me-thuot,Nhà Thờ Giáo Họ Phúc Sơn,ten+hat (không có tọa độ)
+icath:tan-lap-dak-mil-ban-me-thuot,Nhà thờ Tân Lập,Đăk Mil,nha-tho-gh-tan-lap-ban-me-thuot,Nhà Thờ Giáo Họ Tân Lập,ten+hat (không có tọa độ)
+icath:thanh-mau-dak-mil-ban-me-thuot,Nhà thờ Thánh Mẫu,Đăk Mil,nha-tho-ghbl-thanh-mau-ban-me-thuot,Nhà Thờ Giáo Họ Thánh Mẫu,ten+hat (không có tọa độ)
+icath:thanh-son-dak-mil-ban-me-thuot,Nhà thờ Thanh Sơn,Đăk Mil,nha-tho-ghbl-thanh-son-ban-me-thuot,Nhà Thờ Giáo Họ Thanh Sơn,ten+toa-do (0.3 km)
+icath:vinh-xuan-dak-mil-ban-me-thuot,Nhà thờ Vinh Xuân,Đăk Mil,nha-tho-vinh-xuan-ban-me-thuot,Nhà Thờ Giáo Xứ Vinh Xuân,ten+hat (không có tọa độ)
+icath:xuan-ky-dak-mil-ban-me-thuot,Nhà thờ Xuân Kỳ,Đăk Mil,nha-tho-ghbl-xuan-ky-ban-me-thuot,Nhà Thờ Giáo Họ Xuân Kỳ,ten+toa-do (0.0 km)
+icath:xuan-tinh-dak-mil-ban-me-thuot,Nhà thờ Xuân Tình,Đăk Mil,nha-tho-xuan-tinh-ban-me-thuot,Nhà Thờ Giáo Xứ Xuân Tình,ten+toa-do (0.2 km)
+icath:nghia-trung-dong-xoai-ban-me-thuot,Nhà thờ Nghĩa Trung,Đồng Xoài,nha-tho-nghia-trung-ban-me-thuot,Nhà Thờ Giáo Xứ Nghĩa Trung,ten+hat (không có tọa độ)
+icath:tan-hoa-dong-xoai-ban-me-thuot,Nhà thờ Tân Hoà,Đồng Xoài,,,
+icath:tan-loi-dong-xoai-ban-me-thuot,Nhà thờ Tân Lợi,Đồng Xoài,,,
+icath:tan-thanh-dong-xoai-ban-me-thuot,Nhà thờ Tân Thành,Đồng Xoài,nha-tho-tan-thanh-ban-me-thuot,Nhà Thờ Giáo Xứ Tân Thành,ten+hat (không có tọa độ)
+icath:binh-an-gia-nghia-ban-me-thuot,Nhà thờ Bình An,Gia Nghĩa,nha-tho-gh-binh-an-ban-me-thuot,Nhà Thờ Giáo Họ Bình An,ten+hat (không có tọa độ)
+icath:kim-ngoc-gia-nghia-ban-me-thuot,Nhà thờ Kim Ngọc,Gia Nghĩa,nha-tho-ghbl-kim-ngoc-ban-me-thuot,Nhà Thờ Giáo Họ Kim Ngọc,ten+toa-do (0.1 km)
+icath:phuc-lam-gia-nghia-ban-me-thuot,Nhà thờ Phúc Lâm,Gia Nghĩa,,,
+icath:thanh-linh-gia-nghia-ban-me-thuot,Nhà thờ Thánh Linh,Gia Nghĩa,,,
+icath:thien-an-gia-nghia-ban-me-thuot,Nhà thờ Thiên Ân,Gia Nghĩa,nha-tho-thien-an-ban-me-thuot,Nhà Thờ Giáo Xứ Thiên Ân,ten+hat (không có tọa độ)
+icath:buon-le-giang-son-ban-me-thuot,Nhà thờ Buôn Lê,Giang Sơn,nha-tho-gh-buon-le-ban-me-thuot,Nhà Thờ Giáo Họ Buôn Lê,ten+hat (không có tọa độ)
+icath:hra-ea-hning-giang-son-ban-me-thuot,Nhà thờ Hra Êa Hning,Giang Sơn,,,
+icath:kim-thanh-giang-son-ban-me-thuot,Nhà thờ Kim Thành,Giang Sơn,,,
+icath:dong-tam-mau-tam-ban-me-thuot,Nhà thờ Đồng Tâm,Mẫu Tâm,nha-tho-ghbl-dong-tam-ban-me-thuot,Nhà Thờ Giáo Họ Đồng Tâm,ten+hat (không có tọa độ)
+icath:tan-chau-mau-tam-ban-me-thuot,Nhà thờ Tân Châu,Mẫu Tâm,,,
+icath:tan-hoa-mau-tam-ban-me-thuot,Nhà thờ Tân Hoà,Mẫu Tâm,,,
+icath:an-binh-phuoc-long-ban-me-thuot,Nhà thờ An Bình,Phước Long,nha-tho-an-binh-ban-me-thuot,Nhà Thờ Giáo Xứ An Bình,ten+hat (không có tọa độ)
+icath:long-ha-phuoc-long-ban-me-thuot,Nhà thờ Long Hà,Phước Long,nha-tho-long-ha-ban-me-thuot,Nhà Thờ Giáo Xứ Long Hà,ten+hat (4.0 km)
+icath:phu-nghia-phuoc-long-ban-me-thuot,Nhà thờ Phú Nghĩa,Phước Long,,,
+icath:phu-van-phuoc-long-ban-me-thuot,Nhà thờ Phú Văn,Phước Long,nha-tho-phu-van-ban-me-thuot,Nhà Thờ Giáo Xứ Phú Văn,ten+hat (không có tọa độ)
+icath:song-be-phuoc-long-ban-me-thuot,Nhà thờ Sông Bé,Phước Long,nha-tho-song-be-ban-me-thuot,Nhà Thờ Giáo Xứ Sông Bé,ten+hat (không có tọa độ)
+icath:thien-an-phuoc-long-ban-me-thuot,Nhà thờ Thiên Ân,Phước Long,,,
+icath:dong-duc-maria-nu-vuong-hoa-binh,Dòng Đức Maria Nữ Vương Hòa Bình,,,,
+icath:dan-vien-bien-duc-thien-hoa,Đan Viện Biển Đức Thiên Hòa,,,,
+icath:dan-vien-cat-minh-ban-me-thuoc,Đan viện Cát Minh Chúa Thánh Thần (Buôn Mê Thuột),,,,
+icath:gia-phuc-ban-me-thuot,Nhà thờ Gia Phúc,,,,
+icath:nhan-hoa-ban-me-thuot,Nhà thờ Nhân Hoà,,nha-tho-nhan-hoa-ban-me-thuot,Nhà Thờ Giáo Xứ Nhân Hoà,ten+toa-do (0.0 km)
+icath:quang-truc-ban-me-thuot,Nhà thờ Quảng Trực,,nha-tho-quang-truc-ban-me-thuot,Nhà Thờ Giáo Xứ Quảng Trực,ten+toa-do (0.3 km)
+icath:tho-son-ban-me-thuot,Nhà thờ Thọ Sơn,,nha-tho-ghbl-tho-son-ban-me-thuot,Nhà Thờ Giáo Họ Thọ Sơn,ten+toa-do (0.0 km)
+icath:trung-tam-muc-vu-giao-phan-ban-me-thuot,Trung Tâm Mục Vụ Giáo Phận Ban Mê Thuột,,,,
+gpbmt:buon-hang-26--ea-uy,Nhà thờ Ea Uy,Chính Tòa,nha-tho-ea-uy-ban-me-thuot,Nhà Thờ Giáo Xứ Ea Uy,ten+hat (không có tọa độ)
+gpbmt:buon-hang-26--hoa-thanh,Nhà thờ Hòa Thành,Chính Tòa,nha-tho-ghbl-hoa-thanh-ban-me-thuot,Nhà Thờ Giáo Họ Hoà Thành,ten+hat (không có tọa độ)
+gpbmt:buon-hang-26--dang-kang,Nhà thờ Dang Kang,Chính Tòa,nha-tho-gh-dang-kang-ban-me-thuot,Nhà Thờ Giáo Họ Dang Kang,ten+hat (không có tọa độ)
+gpbmt:buon-hang-26--duc-me-vo-nhiem,Nhà thờ Đức Mẹ Vô Nhiễm,Chính Tòa,,,
+gpbmt:thuan-tam-30--cu-prao,Nhà thờ Cư Prao,Chính Tòa,,,
+gpbmt:thuan-tam-30--thuan-khanh,Nhà thờ Thuận Khánh,Chính Tòa,,,
+gpbmt:pong-drang-34--tan-lap,Nhà thờ Tân Lập,Buôn Hô,,,
+gpbmt:vinh-ha-41--da-minh,Nhà thờ Đa Minh,Buôn Hô,,,
+gpbmt:vinh-ha-41--phanxico,Nhà thờ Phanxicô,Buôn Hô,,,
+gpbmt:vinh-ha-41--giuse,Nhà thờ Giuse,Buôn Hô,,,
+gpbmt:vinh-ha-41--gioan-baotixita,Nhà thờ Gioan Baotixita,Buôn Hô,,,
+gpbmt:vinh-quang-43--man-coi,Nhà thờ Mân Côi,Buôn Hô,,,
+gpbmt:chau-son-13--phanxico,Nhà thờ Phanxicô,Mẫu Tâm,,,
+gpbmt:tan-loi-51--man-coi,Nhà thờ Mân Côi,Mẫu Tâm,,,
+gpbmt:tan-loi-51--tan-xa,Nhà thờ Tân Xá,Mẫu Tâm,,,
+gpbmt:tan-loi-51--buon-don,Nhà thờ Buôn Đôn,Mẫu Tâm,,,
+gpbmt:tan-loi-51--phanxico,Nhà thờ Phanxicô,Mẫu Tâm,,,
+gpbmt:tan-loi-51--ea-rok,Nhà thờ Ea Rok,Mẫu Tâm,,,
+gpbmt:tan-loi-51--ea-bung,Nhà thờ Ea Bung,Mẫu Tâm,,,
+gpbmt:kim-phat-14--ea-tla,Nhà thờ Ea Tla,Giang Sơn,,,
+gpbmt:vinh-trung-54--me-len-troi,Nhà thờ Mẹ Lên Trời,Giang Sơn,,,
+gpbmt:duc-hanh-72--hung-an,Nhà thờ Hưng An,Đăk Mil,,,
+gpbmt:phuc-binh-70--vo-nhiem,Nhà thờ Vô Nhiễm,Đăk Mil,,,
+gpbmt:phuc-thanh-68--giuse,Nhà thờ Giuse,Đăk Mil,,,
+gpbmt:quang-da-19--giuse,Nhà thờ Giuse,Đăk Mil,,,
+gpbmt:vinh-an-21--xuan-thanh,Nhà thờ Xuân Thành,Đăk Mil,nha-tho-ghbl-xuan-thanh-ban-me-thuot,Nhà Thờ Giáo Họ Xuân Thành,ten+hat (không có tọa độ)
+gpbmt:vinh-huong-64--phaolo,Nhà thờ Phaolô,Đăk Mil,,,
+gpbmt:an-binh-89--bu-ha,Nhà thờ Bù Ha,Phước Long,nha-tho-gh-bu-ha-ban-me-thuot,Nhà Thờ Giáo Họ Bù Ha,ten+hat (không có tọa độ)
+gpbmt:an-binh-89--bu-tam,Nhà thờ Bù Tam,Phước Long,,,
+gpbmt:bu-nho-88--long-hung,Nhà thờ Long Hưng,Phước Long,,,
+gpbmt:duc-hanh-74--khac-khoan,Nhà thờ Khắc Khoan,Phước Long,,,
+gpbmt:phu-van-78--trung-kien,Nhà thờ Trung Kiên,Phước Long,nha-tho-ghbl-trung-kien-ban-me-thuot,Nhà Thờ Giáo Họ Trung Kiên,ten+hat (không có tọa độ)
+gpbmt:phuoc-binh-23--binh-tam,Nhà thờ Bình Tâm,Phước Long,,,
+gpbmt:phuoc-qua-22--nhan-ly-bau-nghe,Nhà thờ Nhân Lý (Bàu Nghé),Phước Long,,,
+gpbmt:thien-phuoc-92--an-phuoc,Nhà thờ An Phước,Gia Nghĩa,,,
+gpbmt:gia-nghia-60--dak-nia,Nhà thờ Đăk Nia,Gia Nghĩa,,,
+gpbmt:gia-nghia-60--dong-tien,Nhà thờ Đồng Tiến,Gia Nghĩa,nha-tho-ghbl-dong-tien-ban-me-thuot,Nhà Thờ Giáo Họ Đồng Tiến,ten+hat (không có tọa độ)
+gpbmt:hoa-an-104--huong-lam,Nhà thờ Hương Lâm,Gia Nghĩa,nha-tho-ghbl-huong-lam-ban-me-thuot,Nhà Thờ Giáo Họ Hương Lâm,ten+hat (không có tọa độ)
+gpbmt:thien-an-94--dieng-du,Nhà thờ Điêng Đu,Gia Nghĩa,,,
+gpbmt:thien-an-94--tan-phuc,Nhà thờ Tân Phúc,Gia Nghĩa,,,
+gpbmt:thien-an-94--mau-tam,Nhà thờ Mẫu Tâm,Gia Nghĩa,,,
+gpbmt:thien-hoa-93--an-hoa,Nhà thờ An Hòa,Gia Nghĩa,,,
+gpbmt:thien-hoa-93--hoa-thuan,Nhà thờ Hòa Thuận,Gia Nghĩa,nha-tho-hoa-thuan-ban-me-thuot,Nhà Thờ Giáo Xứ Hòa Thuận,ten+toa-do (0.0 km)
+gpbmt:trung-nghia-91--nhan-dao,Nhà thờ Nhân Đạo,Gia Nghĩa,,,
+gpbmt:trung-nghia-91--bon-pinao,Nhà thờ Bon Pinao,Gia Nghĩa,,,
+gpbmt:trung-nghia-91--bon-bu-yarah,Nhà thờ Bon Bù Yarah,Gia Nghĩa,,,
+gpbmt:binh-minh-123--bom-bo-1,Nhà thờ Bom Bo 1,Đồng Xoài,,,
+gpbmt:bu-dang-122--bu-sray,Nhà thờ Bù Srây,Đồng Xoài,,,
+gpbmt:dak-nhau-121--bu-oai,Nhà thờ Bù Oai,Đồng Xoài,,,
+gpbmt:tan-lap-110--tan-dien,Nhà thờ Tân Điền,Đồng Xoài,,,
+gpbmt:thong-nhat-109--dang-ha,Nhà thờ Đăng Hà,Đồng Xoài,,,
