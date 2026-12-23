@@ -1,0 +1,119 @@
+﻿church_id,icath_name,icath_deanery,icath_address,gpnt_id,gpnt_name,gpnt_deanery,gpnt_address,match,note,changed,coord_note,mass_differs,gpnt_updated
+icath:bac-vinh-cam-lam-nha-trang,Bắc Vĩnh,Cam Lâm,"Xã Cam Lâm, Tỉnh Khánh Hòa",bac-vinh,Bắc Vĩnh,Cam Lâm,,tên,,patron founded,,,2026-12-22
+icath:hoa-binh-cam-lam-nha-trang,Hòa Bình,Cam Lâm,"51 Đường Trần Đại Nghĩa, Xã Cam Lâm, Tỉnh Khánh Hòa",hoa-binh,Hòa Bình,Cam Lâm,"Nguyễn Văn Trỗi, Cam Lâm, Khánh Hòa",tên,,patron founded mass,,yes,2026-07-08
+icath:hoa-nghia-cam-lam-nha-trang,Hòa Nghĩa,Cam Lâm,"44 Hoàng Văn Thụ, Xã Cam Lâm, Tỉnh Khánh Hòa",hoa-nghia,Hòa Nghĩa,Cam Lâm,,tên,,patron founded,,,2026-12-10
+icath:hoa-tan-cam-lam-nha-trang,Hòa Tân,Cam Lâm,"Cửu Lợi, Xã Cam Lâm, Tỉnh Khánh Hòa",hoa-tan,Hòa Tân,Cam Lâm,"thôn Cửu Lợi, xã Cam Hòa, huyện Cam Lâm, tỉnh Khánh Hòa",tên,,patron,,,2026-12-13
+icath:hoa-yen-cam-lam-nha-trang,Hòa Yên,Cam Lâm,"đường Nguyễn Khuyến, Xã Cam Lâm, Tỉnh Khánh Hòa",hoa-yen,Hòa Yên,Cam Lâm,"16 Nguyễn Thiện Thuật, Xã Cam Lâm, Khánh Hòa",tên,,patron founded mass,,yes,2026-12-22
+icath:suoi-cat-cam-lam-nha-trang,Suối Cát,Cam Lâm,,suoi-cat,Suối Cát,Cam Lâm,,tên,,,,,2026-12-13
+icath:suoi-dau-cam-lam-nha-trang,Suối Dầu,Cam Lâm,"Xã Suối Dầu, Tỉnh Khánh Hòa",suoi-dau,Suối Dầu,Cam Lâm,"Suối Dầu, Khánh Hòa",tên,,patron founded,,,2026-07-08
+icath:suoi-hoa-cam-lam-nha-trang,Suối Hòa,Cam Lâm,"Thôn Lập Định - Suối Môn, Xã Cam Hiệp, Tỉnh Khánh Hòa",suoi-hoa,Suối Hòa,Cam Lâm,,tên,,latitude founded,"lệch 0,65 km; giáo phận, giaoduong và OSM trùng nhau",,2026-12-22
+icath:tan-binh-cam-lam-nha-trang,Tân Bình,Cam Lâm,"Thôn Văn Tứ Tây, Xã Cam Lâm, Tỉnh Khánh Hòa",tan-binh,Tân Bình,Cam Lâm,"Thôn Văn Tứ Tây, Cam Lâm, Khánh Hòa",tên,,patron founded mass,,yes,2026-11-27
+icath:vinh-an-cam-lam-nha-trang,Vĩnh An,Cam Lâm,"Thôn Triệu Hải, Xã Cam An, Tỉnh Khánh Hòa",vinh-an,Vĩnh An,Cam Lâm,,tên,,patron founded,,,
+icath:vinh-binh-cam-lam-nha-trang,Vĩnh Bình,Cam Lâm,"Xã Cam An, Tỉnh Khánh Hòa",vinh-binh,Vĩnh Bình,Cam Lâm,"Cam An, Khánh Hòa",tên,,patron founded mass,,yes,2026-12-10
+icath:vinh-hoa-cam-lam-nha-trang,Vĩnh Hòa,Cam Lâm,"Xã Cam Lâm, Tỉnh Khánh Hòa",vinh-hoa,Vĩnh Hòa,Cam Lâm,"xã Cam Hải Tây, Cam Lâm, Khánh Hòa",tên,,founded mass,,yes,2026-12-04
+icath:vinh-thai-cam-lam-nha-trang,Vĩnh Thái,Cam Lâm,"Thôn Vĩnh Thái, Xã Cam Lâm, Tỉnh Khánh Hòa",vinh-thai,Vĩnh Thái,Cam Lâm,"Cam Lâm, Khánh Hòa",tên,,patron founded,,,2026-12-21
+icath:vinh-trang-cam-lam-nha-trang,Vinh Trang,Cam Lâm,"Nguyễn Công Trứ, Xã Cam An, Tỉnh Khánh Hòa",vinh-trang,Vinh Trang,Cam Lâm,,tên,,patron founded mass,,yes,2026-12-10
+icath:ba-ngoi-cam-ranh-nha-trang,Ba Ngòi,Cam Ranh,"Đường 3/4, Phường Cam Linh, Tỉnh Khánh Hòa",ba-ngoi,Ba Ngòi,Cam Ranh,,tên,,founded mass,,yes,2026-12-20
+icath:cu-hin-cam-ranh-nha-trang,Cù Hin,Cam Ranh,"Xã Cam Lâm, Tỉnh Khánh Hòa",cu-hin,Cù Hin,Cam Lâm,"Cam Hải Đông, Cam Lâm",tên (khác hạt),,mass,,yes,2026-12-10
+icath:hoa-do-cam-ranh-nha-trang,Hòa Do,Cam Ranh,"1043 Hùng Vương, Phường Bắc Cam Ranh, Tỉnh Khánh Hòa",hoa-do,Hòa Do,Cam Ranh,,tên,,patron mass,,yes,2026-07-08
+icath:khanh-son-cam-ranh-nha-trang,Khánh Sơn,Cam Ranh,"Nguyễn Du, Xã Đông Khánh Sơn, Tỉnh Khánh Hòa",khanh-son,Khánh Sơn,Cam Ranh,,tên,,patron,,,2026-12-10
+icath:my-thanh-cam-ranh-nha-trang,Mỹ Thanh,Cam Ranh,"Mỹ Thanh, Xã Nam Cam Ranh, Tỉnh Khánh Hòa",my-thanh,Mỹ Thanh,Cam Ranh,Phường Bắc Cam Ranh,tên,,patron founded,,,2026-12-10
+icath:nghia-phu-cam-ranh-nha-trang,Nghĩa Phú,Cam Ranh,"Thôn Nghĩa Phú, Phường Bắc Cam Ranh, Tỉnh Khánh Hòa",nghia-phu,Nghĩa Phú,Cam Ranh,Phường Bắc Cam Ranh,tên,,patron founded,,,2026-12-18
+icath:phu-duc-cam-ranh-nha-trang,Phú Đức,Cam Ranh,"ĐT656, Cam Phước Tây, Xã Cam An, Tỉnh Khánh Hòa",phu-duc,Phú Đức (Tà Rục),Cam Ranh,"thôn Phú Đức, xã Cam Phước Tây, huyện Cam Lâm",tên,,founded,,,2026-12-10
+icath:phu-nhon-cam-ranh-nha-trang,Phú Nhơn,Cam Ranh,"Phường Ba Ngòi, Tỉnh Khánh Hòa",phu-nhon,Phú Nhơn,Cam Ranh,,tên,,patron founded,,,2026-12-18
+icath:phu-phong-cam-ranh-nha-trang,Phú Phong,Cam Ranh,"Phường Ba Ngòi, Tỉnh Khánh Hòa",phu-phong,Phú Phong,Cam Ranh,,tên,,patron founded,,,2026-12-10
+icath:song-cau-cam-ranh-nha-trang,Sông Cầu,Cam Ranh,,song-cau,Sông Cầu (Antôn),Cam Ranh,,tên,,,,,2026-07-05
+icath:xuan-ninh-cam-ranh-nha-trang,Xuân Ninh,Cam Ranh,"1314 Hùng Vương, Phường Cam Ranh, Tỉnh Khánh Hòa",xuan-ninh,Xuân Ninh,Cam Ranh,,tên,,patron founded mass,,yes,2026-12-03
+icath:cay-vong-dien-khanh-nha-trang,Cây Vông,Diên Khánh,"Xã Diên Điền, Tỉnh Khánh Hòa",cay-vong,Cây Vông,Diên Khánh,,tên,,patron founded mass,,yes,2026-12-03
+icath:cu-thinh-dien-khanh-nha-trang,Cư Thịnh,Diên Khánh,"Cư thịnh, Xã Suối Hiệp, Tỉnh Khánh Hòa",cu-thinh,Cư Thịnh,Diên Khánh,,tên,,patron founded mass,,yes,2026-07-05
+icath:dien-dong-dien-khanh-nha-trang,Diên Đồng,Diên Khánh,"Xã Diên Lâm, Tỉnh Khánh Hòa",dien-dong,Diên Đồng,Diên Khánh,"Xã Diên Lâm, Diên Khánh",tên,,patron founded,,,2026-07-08
+icath:dai-dien-dien-khanh-nha-trang,Đại Điền,Diên Khánh,"Xã Diên Điền, Tỉnh Khánh Hòa",dai-dien,Đại Điền,Diên Khánh,,tên,,patron founded mass,,yes,2026-12-10
+icath:dat-set-dien-khanh-nha-trang,Đất Sét,Diên Khánh,"Xuân Nam, Xã Diên Lâm, Tỉnh Khánh Hòa",dat-set,Đất Sét,Diên Khánh,"Xuân Nam, Diên Lâm, Khánh Hòa",tên,,patron founded,,,2026-12-19
+icath:dong-dai-dien-khanh-nha-trang,Đồng Dài,Diên Khánh,"Xã Diên Lâm, Tỉnh Khánh Hòa",dong-dai,Đồng Dài,Diên Khánh,,tên,,patron founded,,,2026-12-19
+icath:dong-ho-dien-khanh-nha-trang,Đồng Hộ,Diên Khánh,"Xuân Phú, Xã Suối Hiệp, Tỉnh Khánh Hòa",dong-ho,Đồng Hộ,Diên Khánh,,tên,,patron founded mass,,yes,2026-12-06
+icath:dong-trang-dien-khanh-nha-trang,Đồng Trăng,Diên Khánh,"Thôn 5, Xã Diên Lâm, Tỉnh Khánh Hòa",dong-trang,Đồng Trăng,Diên Khánh,,tên,,patron founded,,,
+icath:ha-dua-dien-khanh-nha-trang,Hà Dừa,Diên Khánh,"TL2, Diên Thạnh, Xã Diên Lạc, Tỉnh Khánh Hòa",ha-dua,Hà Dừa,Diên Khánh,"TL2, Diên Lạc, Khánh Hòa",tên,,patron founded mass,,yes,2026-11-29
+icath:khanh-vinh-dien-khanh-nha-trang,Khánh Vĩnh,Diên Khánh,"Tổ 3, Khánh Vinh, Xã Khánh Vĩnh, Tỉnh Khánh Hòa",khanh-vinh,Khánh Vĩnh (Đền thánh Mẹ Nhân Lành),Diên Khánh,Huyện Khánh Vĩnh,tên,,latitude patron founded,"lệch 0,75 km; giáo phận và giaoduong trùng nhau",,2026-12-10
+icath:ba-lang-nha-trang-nha-trang,Ba Làng,Nha Trang,"5 Hiến Quyền, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",ba-lang,Ba Làng,Nha Trang,05 Hiến Quyền,tên,,patron founded,,,2026-12-12
+icath:bac-thanh-nha-trang-nha-trang,Bắc Thành,Nha Trang,"38 Lê Thánh Tôn, Phường Nha Trang, Tỉnh Khánh Hòa",bac-thanh,Bắc Thành,Nha Trang,38 Lê Thánh Tôn,tên,,patron founded,,,2026-12-20
+icath:binh-cang-nha-trang-nha-trang,Bình Cang,Nha Trang,"846 Lương Định Của, Phường Tây Nha Trang, Tỉnh Khánh Hòa",binh-cang,Bình Cang,Nha Trang,,tên,,patron founded mass,,yes,2026-11-22
+icath:cau-ke-nha-trang-nha-trang,Cầu Ké,Nha Trang,"Vĩnh Điềm Thượng, Phường Tây Nha Trang, Tỉnh Khánh Hòa",cau-ke,Cầu Ké,Nha Trang,,tên,,patron founded,,,2026-07-08
+icath:chinh-toa-nha-trang-kito-vua-nui-nha-trang-nha-trang,Chính Tòa Nha Trang (Kitô Vua),Nha Trang,"31 A Thái Nguyên, Phường Nha Trang, Tỉnh Khánh Hòa",chanh-toa,Chánh Tòa,Nha Trang,"1 Thái Nguyên, Nha Trang",tay,Chính Tòa / Chánh Tòa,patron,,,2026-12-16
+icath:cho-moi-nha-trang-nha-trang,Chợ Mới,Nha Trang,"296 Lương Định Của, Phường Tây Nha Trang, Tỉnh Khánh Hòa",cho-moi,Chợ Mới,Nha Trang,296 Lương Định Của,tên,,patron founded mass,,yes,2026-12-05
+icath:giuse-quan-tran-nha-trang-nha-trang,Giuse (Quân Trấn),Nha Trang,"75 Hùng Vương, Phường Nha Trang, Tỉnh Khánh Hòa",giuse,Giuse (Quân Trấn),Nha Trang,"phường Lộc Thọ, trung tâm thành phố Nha Trang",tên,,patron founded mass,,yes,2026-12-21
+icath:hoa-thuan-nha-trang-nha-trang,Hòa Thuận,Nha Trang,"49 Nguyễn Bỉnh Khiêm, Phường Nha Trang, Tỉnh Khánh Hòa",hoa-thuan,Hòa Thuận,Nha Trang,,tên,,patron founded,,,2026-12-16
+icath:khiet-tam-nha-trang-nha-trang,Khiết Tâm,Nha Trang,"14 Hoàng Diệu, Phường Nha Trang, Tỉnh Khánh Hòa",khiet-tam,Khiết Tâm,Nha Trang,17/41 Hoàng Diệu,tên,,patron founded mass,,yes,2026-12-21
+icath:luong-son-nha-trang-nha-trang,Lương Sơn,Nha Trang,"Văn Đăng, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",luong-son,Lương Sơn,Nha Trang,,tên,,patron founded mass,,yes,2026-12-20
+icath:ngoc-thanh-nha-trang-nha-trang,Ngọc Thanh,Nha Trang,"230 Hai Tháng Tư, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",ngoc-thanh,Ngọc Thanh,Nha Trang,"923 Đ. 2/4, Xóm Bóng, Bắc Nha Trang",tên,,patron founded mass,,yes,2026-12-10
+icath:ngoc-thuy-nha-trang-nha-trang,Ngọc Thuỷ,Nha Trang,"Khóm Ngọc Thảo, Phường Tây Nha Trang, Tỉnh Khánh Hòa",ngoc-thuy,Ngọc Thủy,Nha Trang,,tên,,patron founded mass,,yes,2026-12-22
+icath:nui-san-nha-trang-nha-trang,Núi Sạn,Nha Trang,"89 Nguyễn Khuyến, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",nui-san,Núi Sạn,Nha Trang,"87 Nguyễn Khuyến, phường Vĩnh Hải, TP. Nha Trang, tỉnh Khánh Hòa",tên,,patron founded mass,,yes,2026-12-10
+icath:phu-sa-nha-trang-nha-trang,Phù Sa,Nha Trang,"Xuân Ngọc, Phường Nha Trang, Tỉnh Khánh Hòa",phu-sa,Phù Sa,Nha Trang,"Xuân Ngọc, Tây Nha Trang, Khánh Hòa",tên,,latitude icath_parish_address patron founded mass,"điểm ở trung tâm Nha Trang, nhà thờ ở Xuân Ngọc, cách 5,5 km",yes,2026-12-22
+icath:phuoc-dong-nha-trang-nha-trang,Phước Đồng,Nha Trang,"Nguyễn Tất Thành, Phường Nam Nha Trang, Tỉnh Khánh Hòa",phuoc-dong,Phước Đồng,Nha Trang,"đại lộ Nguyễn Tất Thành, xã Phước Đồng, TP. Nha Trang, tỉnh Khánh Hòa",tên,,latitude patron founded,"lệch 2,8 km; giáo phận và giaoduong trùng nhau",,2026-12-10
+icath:phuoc-hai-nha-trang-nha-trang,Phước Hải,Nha Trang,"30 Trương Định, Phường Nha Trang, Tỉnh Khánh Hòa",phuoc-hai,Phước Hải,Nha Trang,"30 Trương Định, phường Phước Hòa, TP. Nha Trang, tỉnh Khánh Hòa",tên,,patron founded,,,2026-12-10
+icath:phuoc-hoa-nha-trang-nha-trang,Phước Hòa,Nha Trang,"256 Lê Hồng Phong, Phường Nam Nha Trang, Tỉnh Khánh Hòa",phuoc-hoa,Phước Hòa,Nha Trang,80 Lê Hồng Phong,tên,,patron founded,,,2026-12-22
+icath:thanh-gia-nha-trang-nha-trang,Thánh Gia,Nha Trang,"Phường Tây Nha Trang, Tỉnh Khánh Hòa",thanh-gia,Thánh Gia (Vĩnh Trung),Nha Trang,"thôn Võ Cạnh, xã Vĩnh Trung, TP. Nha Trang, tỉnh Khánh Hòa",tay,cùng tọa độ Thánh Gia (Vĩnh Trung),patron founded,,,2026-12-10
+icath:thanh-hai-nha-trang-nha-trang,Thanh Hải,Nha Trang,"33-35 Bắc Sơn, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",thanh-hai,Thanh Hải,Nha Trang,25/6 Bắc Sơn,tên,,patron founded,,,2026-12-10
+icath:vinh-phuoc-nha-trang-nha-trang,Vĩnh Phước,Nha Trang,"752 đường 2/4, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",vinh-phuoc,Vĩnh Phước,Nha Trang,"752 đường 2/4, phường Vĩnh Phước, TP. Nha Trang, tỉnh Khánh Hòa",tên,,latitude patron founded mass,"lệch 0,3 km; giáo phận và giaoduong trùng nhau",yes,2026-12-10
+icath:ba-rau-ninh-hai-nha-trang,Bà Râu,Ninh Hải,"Xã Thuận Bắc, Tỉnh Khánh Hòa",ba-rau,Bà Râu,Ninh Hải,,tên,,patron founded,,,2026-11-22
+icath:binh-chinh-ninh-hai-nha-trang,Bình Chính,Ninh Hải,"ĐT702, Tân An, Xã Vĩnh Hải, Tỉnh Khánh Hòa",binh-chinh,Bình Chính,Ninh Hải,,tên,,latitude icath_parish_address patron founded mass,"điểm ở Vĩnh Hải; nhà thờ bên Đầm Nại, dưới chân Núi Đinh, cách 17 km",yes,2026-07-05
+icath:go-den-ninh-hai-nha-trang,Gò Đền,Ninh Hải,"Gò Đền, Xã Xuân Hải, Tỉnh Khánh Hòa",go-den,Gò Đền,Ninh Hải,,tên,,patron founded mass,,yes,2026-12-04
+icath:go-san-ninh-hai-nha-trang,Gò Sạn,Ninh Hải,"xóm Sạn, Xã Thuận Bắc, Tỉnh Khánh Hòa",go-san,Gò Sạn,Ninh Hải,,tên,,patron founded,,,2026-12-10
+icath:go-thao-ninh-hai-nha-trang,Gò Thao,Ninh Hải,"thôn Gò Thao, Xã Xuân Hải, Tỉnh Khánh Hòa",go-thao,Gò Thao,Ninh Hải,,tên,,patron founded,,,2026-12-22
+icath:hon-thien-ninh-hai-nha-trang,Hòn Thiên,Ninh Hải,"thôn Hòn Thiên, Xã Xuân Hải, Tỉnh Khánh Hòa",hon-thien,Hòn Thiên,Ninh Hải,,tên,,patron founded,,,2026-12-10
+icath:ho-diem-ninh-hai-nha-trang,Hộ Diêm,Ninh Hải,"Hộ Diêm, Xã Xuân Hải, Tỉnh Khánh Hòa",ho-diem,Hộ Diêm,Ninh Hải,"Huyện Ninh Hải, Ninh Thuận",tên,,patron founded mass,,yes,2026-11-22
+icath:ninh-can-ninh-hai-nha-trang,Ninh Căn,Ninh Hải,"thôn Ninh Căn, Xã Xuân Hải, Tỉnh Khánh Hòa",ninh-can,Ninh Căn,Ninh Hải,Huyện Ninh Hải,tên,,patron founded,,,2026-12-10
+icath:thai-hoa-ninh-hai-nha-trang,Thái Hòa,Ninh Hải,"QL1A, Hộ Hải, Xã Xuân Hải, Tỉnh Khánh Hòa",thai-hoa,Thái Hòa,Ninh Hải,,tên,,patron founded,,,
+icath:thanh-dien-ninh-hai-nha-trang,Thanh Điền,Ninh Hải,"QL1A, Hộ Hải, Xã Xuân Hải, Tỉnh Khánh Hòa",thanh-dien,Thanh Điền,Ninh Hải,,tên,,patron founded mass,,yes,2026-12-10
+icath:thuy-loi-ninh-hai-nha-trang,Thủy Lợi,Ninh Hải,"QL1A, Tân Hải, Xã Xuân Hải, Tỉnh Khánh Hòa",thuy-loi,Thủy Lợi,Ninh Hải,"Xuân Hải, Ninh Hải",tên,,patron founded,,,2026-12-10
+icath:go-muong-van-ninh-nha-trang,Gò Muồng,Ninh Hòa,"Phường Ninh Hòa, Tỉnh Khánh Hòa",go-muong,Gò Muồng,Ninh Hòa,"Ninh Hòa, Khánh Hòa",tên,,patron founded mass,,yes,2026-12-22
+icath:bao-vinh-ninh-phuoc-nha-trang,Bảo Vinh,Ninh Phước,"Xã Phước Hậu, Tỉnh Khánh Hòa",bao-vinh,Bảo Vinh,Phan Rang,"Phước Hậu, Khánh Hòa",tên (khác hạt),,latitude patron founded,"lệch 0,3 km; giáo phận và giaoduong trùng nhau",,2026-12-04
+icath:binh-quy-ninh-phuoc-nha-trang,Bình Quý,Ninh Phước,,binh-quy,Bình Quý,Ninh Phước,,tên,,patron founded,,yes,2026-11-29
+icath:ca-na-ninh-phuoc-nha-trang,Cà Ná,Ninh Phước,"QL1A, Phước Minh, Xã Cà Ná, Tỉnh Khánh Hòa",ca-na,Cà Ná,Ninh Phước,,tên,,patron founded,,,2026-12-10
+icath:da-han-ninh-phuoc-nha-trang,Đá Hàn,Ninh Phước,"Xã Phước Hậu, Tỉnh Khánh Hòa",da-han,Đá Hàn,Ninh Phước,"Ninh Quý, Phước Hậu, Khánh Hòa",tên,,patron founded mass,,,2026-12-21
+icath:da-trang-ninh-phuoc-nha-trang,Đá Trắng,Ninh Phước,"Bình Trữ, Xã Phước Hữu, Tỉnh Khánh Hòa",da-trang,Đá Trắng,Ninh Phước,"Bình Trữ, Phước Hữu, Khánh Hòa",tên,,patron founded,,,2026-11-22
+icath:lien-son-ninh-phuoc-nha-trang,Liên Sơn,Ninh Phước,"Xã Phước Hậu, Tỉnh Khánh Hòa",lien-son,Liên Sơn,Ninh Phước,"thôn Liên Sơn, xã Phước Vinh, huyện Ninh Phước, tỉnh Ninh Thuận",tên,,patron founded mass,,yes,2026-12-10
+icath:nhi-ha-ninh-phuoc-nha-trang,Nhị Hà,Ninh Phước,"Xã Phước Hà, Tỉnh Khánh Hòa",nhi-ha,Nhị Hà,Ninh Phước,"thôn Nhị Hà 1, xã Nhị Hà, huyện Thuận Nam, tỉnh Ninh Thuận",tên,,latitude patron founded,điểm cách làng Nhị Hà 6 km; giaoduong ghi ở làng Nhị Hà,,
+icath:phu-quy-ninh-phuoc-nha-trang,Phú Quý,Ninh Phước,"Xã Ninh Phước, Tỉnh Khánh Hòa",nha-mon-phu-quy,Nha Mơn Phú Quý,Ninh Phước,"209 Đ. Huỳnh Phước, Mông Đức, Ninh Phước, Khánh Hòa",tay,Nha Mơn là tên cũ của giáo xứ Phú Quý,latitude icath_parish_address patron founded mass,"lệch 1,4 km; Google Maps ghi 'Nhà thờ Nha Mơn' ở điểm giáo phận",yes,2026-12-11
+icath:phuoc-an-ninh-phuoc-nha-trang,Phước An,Ninh Phước,"Xã Phước Hậu, Tỉnh Khánh Hòa",phuoc-an,Phước An,Ninh Phước,"thôn Phước An, xã Phước Vinh, huyện Ninh Phước, tỉnh Ninh Thuận",tên,,patron,,,
+icath:phuoc-thien-ninh-phuoc-nha-trang,Phước Thiện,Ninh Phước,"Xã Phước Hậu, Tỉnh Khánh Hòa",phuoc-thien,Phước Thiện,Ninh Phước,"Phước Hậu, Khánh Hòa",tên,,patron founded mass,,yes,2026-12-12
+icath:dong-me-ninh-son-nha-trang,Đồng Mé,Ninh Sơn,"QL27, Mỹ Sơn, Xã Mỹ Sơn, Tỉnh Khánh Hòa",dong-me,Đồng Mé,Ninh Sơn,"QL27, Mỹ Sơn, Khánh Hòa",tên,,patron founded,,,2026-11-22
+icath:hanh-tri-ninh-son-nha-trang,Hạnh Trí,Ninh Sơn,"QL27, Quảng Sơn, Xã Ninh Sơn, Tỉnh Khánh Hòa",hanh-tri,Hạnh Trí,Ninh Sơn,"thôn Hạnh Trí, xã Quảng Sơn, huyện Ninh Sơn, tỉnh Ninh Thuận",tên,,patron founded mass,,yes,2026-12-10
+icath:quang-thuan-ninh-son-nha-trang,Quảng Thuận,Ninh Sơn,"QL27, La Vang, Xã Ninh Sơn, Tỉnh Khánh Hòa",quang-thuan,Quảng Thuận,Ninh Sơn,,tên,,patron founded mass,,yes,2026-12-10
+icath:song-my-ninh-son-nha-trang,Song Mỹ,Ninh Sơn,"Xã Ninh Sơn, Tỉnh Khánh Hòa",song-my,Song Mỹ,Ninh Sơn,"số 01 Nguyễn Du, Khu phố 1, thị trấn Tân Sơn, huyện Ninh Sơn, tỉnh Ninh Thuận",tên,,patron founded,,,2026-12-10
+icath:song-pha-ninh-son-nha-trang,Sông Pha,Ninh Sơn,"QL27, Lâm Phú, Xã Lâm Sơn, Tỉnh Khánh Hòa",song-pha,Sông Pha,Ninh Sơn,"thôn Lâm Phú, xã Lâm Sơn, huyện Ninh Sơn",tên,,patron founded,,,
+icath:tam-ngan-ninh-son-nha-trang,Tầm Ngân,Ninh Sơn,"thôn Tầm Ngân, Xã Lâm Sơn, Tỉnh Khánh Hòa",tam-ngan,Tầm Ngân,Ninh Sơn,"thôn Tầm Ngân 1, xã Lâm Sơn, huyện Ninh Sơn, tỉnh Ninh Thuận",tên,,patron founded,,,2026-12-10
+icath:thach-ha-ninh-son-nha-trang,Thạch Hà,Ninh Sơn,"QL27, Quảng Sơn, Xã Ninh Sơn, Tỉnh Khánh Hòa",thach-ha,Thạch Hà,Ninh Sơn,"thôn Thạch Hà, xã Quảng Sơn, huyện Ninh Sơn, tỉnh Ninh Thuận",tên,,patron founded,,,2026-12-10
+icath:tra-giang-ninh-son-nha-trang,Trà Giang,Ninh Sơn,"Trà Giang 4, Xã Lâm Sơn, Tỉnh Khánh Hòa",tra-giang,Trà Giang,Ninh Sơn,"thôn Trà Giang, xã Lương Sơn, huyện Ninh Sơn, tỉnh Ninh Thuận",tên,,patron founded,,,2026-07-08
+icath:trieu-phong-ninh-son-nha-trang,Triệu Phong,Ninh Sơn,"146 Triệu Phong 2, Xã Ninh Sơn, Tỉnh Khánh Hòa",trieu-phong,Triệu Phong,Ninh Sơn,"thôn Triệu Phong 2, xã Quảng Sơn, huyện Ninh Sơn, tỉnh Ninh Thuận",tên,,latitude patron founded,điểm gần thôn Thạch Hà; điểm giáo phận ở thôn Triệu Phong,,2026-12-17
+icath:cau-bao-phan-rang-nha-trang,Cầu Bảo,Phan Rang,"21 Tháng 8, Phường Bảo An, Tỉnh Khánh Hòa",cau-bao,Cầu Bảo,Phan Rang,"phường Bảo An, thành phố Phan Rang - Tháp Chàm, tỉnh Ninh Thuận",tên,,patron founded mass,,yes,2026-12-10
+icath:my-duc-phan-rang-nha-trang,Mỹ Đức,Phan Rang,"21 Tháng 8, Phường Bảo An, Tỉnh Khánh Hòa",my-duc,Mỹ Đức,Phan Rang,"phường Phước Mỹ, thành phố Phan Rang - Tháp Chàm, tỉnh Ninh Thuận",tên,,patron founded mass,,yes,2026-12-20
+icath:phan-rang-phan-rang-nha-trang,Phan Rang,Phan Rang,"498 Thống Nhất, Phường Phan Rang, Tỉnh Khánh Hòa",phan-rang,Phan Rang,Phan Rang,"489 Thống Nhất, Phan Rang",tên,,patron founded,,,2026-12-10
+icath:tan-hoi-phan-rang-nha-trang,Tân Hội,Phan Rang,"Lê Duẩn, Phường Bảo An, Tỉnh Khánh Hòa",tan-hoi,Tân Hội,Phan Rang,"xã Thành Hải, thành phố Phan Rang - Tháp Chàm, tỉnh Ninh Thuận",tên,,patron founded,,,2026-12-10
+icath:tan-tai-phan-rang-nha-trang,Tấn Tài,Phan Rang,"Trần Thi, Phường Phan Rang, Tỉnh Khánh Hòa",tan-tai,Tấn Tài,Phan Rang,Phường Phan Rang,tên,,patron founded,,,2026-12-19
+icath:tan-xuan-phan-rang-nha-trang,Tân Xuân,Phan Rang,"Hải Thượng Lãn Ông, Phường Đông Hải, Tỉnh Khánh Hòa",tan-xuan,Tân Xuân,Phan Rang,"phường Đông Hải, thành phố Phan Rang - Tháp Chàm, tỉnh Ninh Thuận",tên,,patron founded,,,2026-12-10
+icath:diem-dien-van-ninh-nha-trang,Diêm Điền,Vạn Ninh,"Thôn Diêm Điền, Xã Tu Bông, Tỉnh Khánh Hòa",diem-dien,Diêm Điền,Vạn Ninh,"Thôn Diêm Điền, Tu Bông, Khánh Hòa",tên,,patron founded mass,,yes,2026-12-21
+icath:duc-my-van-ninh-nha-trang,Dục Mỹ,Vạn Ninh,"Thôn Tân Trang, Xã Tây Ninh Hòa, Tỉnh Khánh Hòa",duc-my,Dục Mỹ,Vạn Ninh,"thôn Tân Khánh 2, xã Ninh Sim, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,patron founded mass,,yes,2026-11-27
+icath:dinh-hoa-van-ninh-nha-trang,Định Hòa,Vạn Ninh,"Xã Vạn Thắng, Tỉnh Khánh Hòa",dinh-hoa,Định Hòa,Vạn Ninh,"Vạn Thắng, Khánh Hòa",tên,,latitude patron founded mass,lệch 8 km; giáo phận và giaoduong trùng nhau,yes,2026-12-20
+icath:hoa-thanh-van-ninh-nha-trang,Hòa Thanh,Vạn Ninh,"ĐT7, Ninh An, Xã Bắc Ninh Hòa, Tỉnh Khánh Hòa",hoa-thanh,Hòa Thanh,Vạn Ninh,"thôn Gia Mỹ, xã Ninh An, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,patron founded,,,
+icath:hon-khoi-van-ninh-nha-trang,Hòn Khói,Vạn Ninh,,hon-khoi,Hòn Khói,Vạn Ninh,"thôn Phú Thạnh, phường Ninh Thủy, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,icath_parish_address patron founded,,,2026-12-10
+icath:my-hoan-van-ninh-nha-trang,Mỹ Hoán,Vạn Ninh,"Thôn Mỹ Hoán, Xã Hòa Trí, Tỉnh Khánh Hòa",my-hoan,Mỹ Hoán,Vạn Ninh,"thôn Mỹ Hoán, xã Ninh Thân, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,patron founded,,,2026-12-10
+icath:ninh-hoa-van-ninh-nha-trang,Ninh Hòa,Vạn Ninh,"62 Nguyễn Huệ, Phường Ninh Hòa, Tỉnh Khánh Hòa",ninh-hoa,Ninh Hòa,Vạn Ninh,"số 62 Nguyễn Huệ, phường Ninh Hiệp, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,patron mass,,yes,2026-07-05
+icath:ninh-ma-van-ninh-nha-trang,Ninh Mã,Vạn Ninh,"Thôn Ninh Mã, Xã Đại Lãnh, Tỉnh Khánh Hòa",ninh-ma,Ninh Mã,Vạn Ninh,"thôn Ninh Mã, xã Vạn Thọ, huyện Vạn Ninh, tỉnh Khánh Hòa",tên,,patron founded,,,
+icath:ninh-trang-van-ninh-nha-trang,Ninh Trang,Vạn Ninh,"ĐT6, thôn Ninh Trang, Xã Hòa Trí, Tỉnh Khánh Hòa",ninh-trang,Ninh Trang,Vạn Ninh,"thôn 1, xã Ninh Thượng, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,patron founded,,,
+icath:thach-dinh-van-ninh-nha-trang,Thạch Định,Vạn Ninh,"Thôn Thạch Định, Xã Hòa Trí, Tỉnh Khánh Hòa",thach-dinh,Thạch Định,Vạn Ninh,"thôn Thạch Định, xã Ninh Trung, thị xã Ninh Hòa, tỉnh Khánh Hòa",tên,,patron founded,,,
+icath:van-gia-van-ninh-nha-trang,Vạn Giã,Vạn Ninh,"175 Hai Bà Trưng, Xã Vạn Ninh, Tỉnh Khánh Hòa",van-gia,Vạn Giã,Vạn Ninh,"thị trấn Vạn Giã, huyện Vạn Ninh, tỉnh Khánh Hòa",tên,,patron founded,,,2026-07-05
+icath:van-xuan-van-ninh-nha-trang,Vạn Xuân,Vạn Ninh,"Xã Vạn Hưng, Tỉnh Khánh Hòa",van-xuan,Vạn Xuân,Vạn Ninh,"thôn Xuân Tự, xã Vạn Hưng, huyện Vạn Ninh, tỉnh Khánh Hòa",tên,,latitude patron founded,"lệch 1,1 km; Google Maps ghi 'Nhà Thờ Vạn Xuân' ở điểm giáo phận",,2026-12-10
+icath:xuan-son-van-ninh-nha-trang,Xuân Sơn,Vạn Ninh,"Thôn Xuân Trang, Xã Vạn Hưng, Tỉnh Khánh Hòa",xuan-son,Xuân Sơn,Vạn Ninh,"thôn Xuân Trang, xã Xuân Sơn, huyện Vạn Ninh, tỉnh Khánh Hòa",tên,,patron founded,,,2026-07-05
+icath:dong-khiet-tam-duc-me-nha-trang,Dòng Khiết Tâm Đức Mẹ Nha Trang,,"Dòng Khiết Tâm Đức Mẹ Nha Trang, Võ Cang, Vĩnh Trung, Nha Trang, Khánh Hòa, Việt Nam",,,,,không thấy,0 ứng viên,,,,
+icath:dong-ngoi-loi,Dòng Ngôi Lời,,"10 Võ Thị Sáu, Phước Long, Nha Trang, Khánh Hòa",,,,,không thấy,0 ứng viên,,,,
+icath:dai-chung-vien-sao-bien-nha-trang,Đại Chủng Viện Sao Biển Nha Trang,,"60 Lý Nam Đế, Phường Nam Nha Trang, Tỉnh Khánh Hòa",,,,,không thấy,0 ứng viên,,,,
+icath:dan-vien-cat-minh-nha-trang,Đan viện Cát Minh Chúa Ki-tô Vua,,"2 Bắc Sơn, Phường Bắc Nha Trang, Tỉnh Khánh Hòa",,,,,không thấy,0 ứng viên,,,,
+icath:dan-vien-xito-thanh-mau-my-ca,Đan Viện Xitô Thánh Mẫu Mỹ Ca,,"Thôn Lập Định, Xã Cam Hòa, Huyện Cam Lâm, Tỉnh Khánh Hòa, Việt Nam",,,,,không thấy,0 ứng viên,,,,
+icath:hoi-dong-men-thanh-gia-nha-trang,Hội dòng Mến Thánh Giá Nha Trang,,"Hộp thư 25 Cam Hòa, Cam Lâm, Khánh Hòa, Việt Nam",,,,,không thấy,0 ứng viên,,,,
+icath:toa-giam-muc-nha-trang,Tòa Giám Mục Nha Trang,,"22 Trần Phú, Phường Nha Trang, Tỉnh Khánh Hòa",toa-giam-muc-nha-trang,Tòa Giám Mục Nha Trang,Nha Trang,"22 Trần Phú, Nha Trang, Khánh Hòa",tên (khác hạt),,deanery_name mass,,,2026-12-21
+icath:tu-doan-thua-sai-chua-giesu,Tu Đoàn Thừa Sai Chúa Giêsu,,"Nhà thờ Phú Quý, TT Phước Dân, Ninh Phước, Ninh Thuận, Việt Nam",,,,,không thấy,0 ứng viên,,,,
+gpnt:xuan-lap,,,,xuan-lap,Xuân Lập,Cam Lâm,"Xuân Lập, Cam Hiệp, Khánh Hòa",thêm mới,,,,,2026-12-16
+gpnt:dien-tan,,,,dien-tan,Diên Tân,Diên Khánh,,thêm mới,,,,,
+gpnt:thanh-gia-phuoc-long,,,,thanh-gia-phuoc-long,Thánh Gia (Phước Long),Nha Trang,"48 Võ Thị Sáu, phường Phước Long, TP. Nha Trang, tỉnh Khánh Hòa",thêm mới,,,,,
+gpnt:anna,,,,anna,Anna,Vạn Ninh,"thôn Đống Đa, xã Ninh Sim, thị xã Ninh Hòa, tỉnh Khánh Hòa",thêm mới,,,,,
+gpnt:dai-lanh,,,,dai-lanh,Đại Lãnh,Vạn Ninh,"xã Đại Lãnh, huyện Vạn Ninh, tỉnh Khánh Hòa",thêm mới,,,,,

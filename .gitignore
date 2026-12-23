@@ -43,3 +43,6 @@ data/interim/*gmaps_cache.json
 
 # Chỗ cất tạm CSV cũ (cá nhân)
 data/interim/.nore/
+
+# JSON gốc từ API giaophannhatrang.com, có nguyên văn bài lịch sử (tạo lại bằng scripts/scrape_gpnhatrang.py)
+data/raw/gpnhatrang/*.json
