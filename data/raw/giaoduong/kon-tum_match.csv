@@ -1,0 +1,58 @@
+﻿church_id,display_name,deanery_name,gd_slug,gd_name,gd_match
+icath:an-son-an-khe-kom-tum,Nhà thờ An Sơn,An Khê,nha-tho-an-son-kon-tum,Nhà Thờ Giáo Xứ An Sơn,ten+toa-do (0.0 km)
+icath:cho-don-an-khe-kom-tum,Nhà thờ Chợ Đồn,An Khê,nha-tho-cho-don-kon-tum,Nhà Thờ Giáo Xứ Chợ Đồn,ten+hat (15.8 km)
+icath:kbang-son-lang-an-khe-kom-tum,Nhà thờ K’Bang – Sơn Lang,An Khê,,,
+icath:tam-an-an-khe-kom-tum,Nhà thờ Tam An,An Khê,nha-tho-tam-an-kon-tum,Nhà Thờ Giáo Xứ Tam An,ten+toa-do (0.0 km)
+icath:phu-tam-po-to-ayunpa-kom-tum,Nhà thờ Phú Tâm (Pờ Tó),Ayunpa,nha-tho-phu-tam-kon-tum,Nhà Thờ Giáo Xứ Phú Tâm,ten+toa-do (0.0 km)
+icath:chu-dang-ya-chu-pah-kom-tum,Nhà thờ Chư Đang Ya,Chư Păh,nha-tho-chu-dang-ya-kon-tum,Nhà Thờ Giáo Xứ Chư Đang Ya,ten+toa-do (0.0 km)
+icath:chu-san-chu-pah-kom-tum,Nhà thờ Chư San,Chư Păh,nha-tho-chu-san-kon-tum,Nhà Thờ Giáo Xứ Chư San,ten+toa-do (0.0 km)
+icath:duc-ba-bien-ho-chu-pah-kom-tum,Nhà thờ Đức Bà Biển Hồ,Chư Păh,nha-tho-duc-ba-bien-ho-kon-tum,Nhà Thờ Giáo Xứ Đức Bà Biển Hồ,ten+toa-do (0.0 km)
+icath:kon-mah-chu-pah-kom-tum,Nhà thờ Kon Măh,Chư Păh,nha-tho-kon-mah-kon-tum,Nhà Thờ Giáo Xứ Kon Măh,ten+toa-do (0.0 km)
+icath:mau-tam-chu-pah-kom-tum,Nhà thờ Mẫu Tâm,Chư Păh,nha-tho-mau-tam-kon-tum,Nhà Thờ Giáo Xứ Mẫu Tâm,ten+toa-do (0.0 km)
+icath:chu-ty-chu-prong-kom-tum,Nhà thờ Chư Ty,Chư Prông,nha-tho-chu-ty-kon-tum,Nhà Thờ Giáo Xứ Chư Ty,ten+toa-do (0.0 km)
+icath:ia-lau-chu-prong-kom-tum,Nhà thờ Ia Lâu,Chư Prông,,,
+icath:phu-my-chu-prong-kom-tum,Nhà thờ Phú Mỹ,Chư Prông,nha-tho-phu-my-kon-tum,Nhà Thờ Giáo Xứ Phú Mỹ,ten+toa-do (0.0 km)
+icath:ia-h-lop-chu-se-kom-tum,Nhà thờ Ia H'Lốp,Chư Sê,,,
+icath:tao-roong-chu-se-kom-tum,Nhà thờ Tao Roong,Chư Sê,nha-tho-tao-roong-kon-tum,Nhà Thờ Giáo Xứ Tao Roong,ten+toa-do (0.0 km)
+icath:kon-gu-dak-ha-kom-tum,Nhà thờ Kon Gu,Đăk Hà,nha-tho-kon-gu-kon-tum,Nhà Thờ Giáo Xứ Kon Gu,ten+toa-do (0.0 km)
+icath:kon-trang-long-loi-dak-ha-kom-tum,Nhà thờ Kon Trang Long Loi,Đăk Hà,nha-tho-kon-trang-long-loi-kon-tum,Nhà Thờ Giáo Xứ Kon Trang Long Loi,ten+toa-do (0.0 km)
+icath:kon-trang-monei-dak-ha-kom-tum,Nhà thờ Kon Trang Mơnei,Đăk Hà,nha-tho-kon-trang-monei-kon-tum,Nhà Thờ Giáo Xứ Kon Trang Mơnei,ten+toa-do (0.0 km)
+icath:dak-giac-dak-mot-kom-tum,Nhà thờ Đăk Giấc,Đăk Mót,nha-tho-dak-giac-kon-tum,Nhà Thờ Giáo Xứ Đăk Giấc,ten+toa-do (0.0 km)
+icath:dak-glay-dak-choong-dak-mot-kom-tum,Nhà thờ Đăk Glây (Đăk Choong),Đăk Mót,,,
+icath:dak-tuk-dak-mot-kom-tum,Nhà thờ Đăk Tuk,Đăk Mót,nha-tho-dak-tuk-kon-tum,Nhà Thờ Giáo Xứ Đăk Tuk,ten+toa-do (0.0 km)
+icath:dak-cho-dak-to-kom-tum,Nhà thờ Đắk Chô,Đăk Tô,nha-tho-dak-cho-kon-tum,Nhà Thờ Giáo Xứ Đăk Chô,ten+toa-do (0.0 km)
+icath:dak-manh-dak-to-kom-tum,Nhà thờ Đăk Manh,Đăk Tô,nha-tho-dak-manh-kon-tum,Nhà Thờ Giáo Xứ Đăk Manh,ten+hat (7.9 km)
+icath:kon-hring-dak-to-kom-tum,Nhà thờ Kon Hring,Đăk Tô,nha-tho-kon-hring-kon-tum,Nhà Thờ Giáo Xứ Kon Hring,ten+toa-do (0.0 km)
+icath:kon-pia-dak-to-kom-tum,Nhà thờ Kon Pia,Đăk Tô,nha-tho-kon-pia-kon-tum,Nhà Thờ Giáo Xứ Kon Pia,ten+toa-do (0.0 km)
+icath:tri-le-dak-to-kom-tum,Nhà thờ Tri Lễ,Đăk Tô,nha-tho-tri-le-kon-tum,Nhà Thờ Giáo Xứ Tri Lễ,ten+toa-do (0.0 km)
+icath:dak-rowa-kom-tum-kom-tum,Nhà thờ Đăk Rơwa,Kon Tum,,,
+icath:kon-xomluh-kon-tum-kom-tum,Nhà thờ Kon Xơmluh,Kon Tum,nha-tho-kon-xomluh-kon-tum,Nhà Thờ Giáo Xứ Kon Xơmluh,ten+toa-do (0.0 km)
+icath:plei-don-kom-tum-kom-tum,Nhà thờ Plei Don,Kon Tum,,,
+icath:tthh-duc-me-mang-den-kom-tum-kom-tum,Trung tâm hành hương Đức Mẹ Măng Đen,Kon Tum,,,
+icath:de-tul-mang-yang-kom-tum,Nhà thờ De Tul,Mang Yang,nha-tho-de-tul-kon-tum,Nhà Thờ Giáo Xứ De Tul,ten+toa-do (0.0 km)
+icath:kon-jot-mang-yang-kom-tum,Nhà thờ Kon Jôt,Mang Yang,nha-tho-kon-jot-kon-tum,Nhà Thờ Giáo Xứ Kon Jôt,ten+toa-do (2.4 km)
+icath:kon-rong-mang-yang-kom-tum,Nhà thờ Kon Rơng,Mang Yang,nha-tho-kon-rong-kon-tum,Nhà Thờ Giáo Xứ Kon Rơng,ten+toa-do (0.0 km)
+icath:vinh-son-mang-yang-kom-tum,Nhà thờ Vinh Sơn,Mang Yang,nha-tho-vinh-son-kon-tum,Nhà Thờ Giáo Xứ Vinh Sơn,ten+toa-do (0.0 km)
+icath:kobei-homoong-sa-thay-kom-tum,Nhà thờ Kơbei Hơmoong,Sa Thầy,nha-tho-kobei-homoong-kon-tum,Nhà Thờ Giáo Xứ Kơbei Hơmoong,ten+toa-do (0.0 km)
+icath:dan-vien-cat-minh-kon-tum,Đan viện Cát Minh Kon Tum,,,,
+icath:toa-giam-muc-kon-tum,Nhà thờ Tòa Giám Mục Kon Tum,,,,
+gpkt:giao-xu-dak-lung,Nhà thờ Đăk Lung,Đăk Tô,nha-tho-dak-lung-kon-tum,Nhà Thờ Giáo Xứ Đăk Lung,ten+toa-do (0.0 km)
+gpkt:giao-xu-ho-vinh-son-ho-bi,Nhà thờ Vinh Sơn – Hố Bi,Chư Sê,nha-tho-vinh-son-ho-bi-kon-tum,Nhà Thờ Giáo Xứ Vinh Sơn – Hố Bi,ten+toa-do (0.0 km)
+gpkt:giao-xu-ho-terexa-bar-maih,Nhà thờ Têrêxa Bar Măih,Chư Sê,nha-tho-terexa-bar-maih-kon-tum,Nhà Thờ Giáo Xứ Têrêxa Bar Măih,ten+toa-do (2.4 km)
+gpkt:giao-xu-ho-ama-drung,Nhà thờ Ama Drung,Ayunpa,nha-tho-ama-drung-kon-tum,Nhà Thờ Giáo Xứ Ama Drung,ten+toa-do (0.0 km)
+gpkt:giao-xu-ho-dong-tam,Nhà thờ Đồng Tâm,Chư Prông,nha-tho-dong-tam-kon-tum,Nhà Thờ Giáo Xứ Đồng Tâm,ten+toa-do (0.0 km)
+gpkt:giao-xu-ho-ploi-ba,Nhà thờ Plơi Ba,Chư Prông,nha-tho-ploi-ba-kon-tum,Nhà Thờ Giáo Xứ Plơi Ba,ten+toa-do (2.5 km)
+gpkt:giao-xu-ho-dak-tieng-kotu,Nhà thờ Đăk Tiêng Kơtu,Đăk Hà,nha-tho-dak-tieng-kotu-kon-tum,Nhà Thờ Giáo Xứ Đăk Tiêng Kơtu,ten+toa-do (0.0 km)
+gpkt:giao-ho-ya-tun,Nhà thờ Ya Tun,Đăk Mót,nha-tho-ya-tun,Nhà Thờ Giáo Xứ Ya Tun,ten+toa-do (0.0 km)
+gpkt:giao-ho-dak-xu,Nhà thờ Đăk Xú,Đăk Mót,nha-tho-dak-xu,Nhà Thờ Giáo Xứ Đăk Xú,ten+toa-do (0.0 km)
+gpkt:giao-ho-po-ko,Nhà thờ Pô Kô,Đăk Tô,nha-tho-po-ko,Nhà Thờ Giáo Xứ Pô Kô,ten+toa-do (0.0 km)
+gpkt:giao-ho-kon-hnong,Nhà thờ Kon Hnong,Đăk Tô,,,
+gpkt:giao-ho-kon-hia-3,Nhà thờ Kon Hia 3,Đăk Tô,nha-tho-kon-hia-3,Nhà Thờ Giáo Xứ Kon Hia 3,ten+toa-do (0.0 km)
+gpkt:giao-ho-dak-kroong,Nhà thờ Đăk Kroong,Đăk Hà,,,
+gpkt:giao-xu-plei-groi,Nhà thờ Plei Groi,Mang Yang,,,
+gpkt:giao-ho-giuse-se-san,Nhà thờ Giuse Sê San,Chư Păh,nha-tho-giuse-se-san,Nhà Thờ Giáo Xứ Giuse Sê San,ten+hat (không có tọa độ)
+gpkt:giao-ho-ea-luh,Nhà thờ Ea Luh,Chư Păh,nha-tho-ea-luh,Nhà Thờ Giáo Xứ Ea Luh,ten+toa-do (0.0 km)
+gpkt:giao-ho-thanh-thien,Nhà thờ Thanh Thiên,Chư Prông,,,
+gpkt:giao-xu-ia-rsai,Nhà thờ Ia Rsai,Ayunpa,nha-tho-ia-rsai,Nhà Thờ Giáo Xứ Ia Rsai,ten+toa-do (0.0 km)
+gpkt:giao-ho-dien-phu,Nhà thờ Diên Phú,Pleiku,nha-tho-dien-phu,Nhà Thờ Giáo Xứ Diên Phú,ten+toa-do (0.0 km)
+gpkt:giao-ho-plei-chor,Nhà thờ Plei Chor,Kon Tum,nha-tho-plei-chor,Nhà Thờ Giáo Xứ Plei Chor,ten+toa-do (0.0 km)
