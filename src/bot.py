@@ -11,7 +11,7 @@ from .db import ChurchHit, Filters, churches, search, suggest_names
 from .extract import extract
 from .faith import FAITH_FAIL, FAITH_NOTE, faith_answer
 from .geo import haversine_km, within_radius
-from .normalize import norm
+from .normalize import norm, strip_accents
 
 
 @dataclass
@@ -24,8 +24,9 @@ class BotResponse:
     context: Context | None = None   # truyền lại vào answer() ở lượt sau
 
 
-SCOPE_NOTE = ("Dữ liệu hiện có 2006 nhà thờ thuộc Tổng Giáo phận Sài Gòn và các giáo phận Long Xuyên, Cần Thơ, "
-              "Vĩnh Long, Xuân Lộc, Bà Rịa, Phú Cường, Mỹ Tho, Phan Thiết, Đà Lạt, Ban Mê Thuột, Nha Trang.")
+SCOPE_NOTE = ("Dữ liệu hiện có 2308 nhà thờ thuộc Tổng Giáo phận Sài Gòn và các giáo phận Long Xuyên, Cần Thơ, "
+              "Vĩnh Long, Xuân Lộc, Bà Rịa, Phú Cường, Mỹ Tho, Phan Thiết, Đà Lạt, Ban Mê Thuột, Nha Trang, "
+              "Qui Nhơn, Kon Tum, Đà Nẵng.")
 
 NEAR_RADIUS_KM = 3.0  # mặc định khi giao diện không gửi bán kính người dùng đang chọn
 # "gần tôi", "gần đây", "gần nhất", "quanh đây"...
@@ -76,6 +77,9 @@ def answer(question: str, use_llm_intro: bool = False, model: str = GEMINI_MODEL
         f.church_ids, f.name = found
         history_note = f"_Hiểu theo các câu trước: {f.name}._"
         f.name = None
+    # Người dùng gõ không dấu mà Gemini tự thêm dấu ("nhon" -> "Nhơn") thì bỏ, để tìm theo mọi cách đặt dấu.
+    if f.name and strip_accents(question) == question:
+        f.name = strip_accents(f.name)
 
     asks_near = bool(_NEAR_RE.search(norm(question)))
     if asks_near:

@@ -4,7 +4,7 @@ Web tìm nhà thờ Công giáo gần vị trí người dùng (bản đồ Leaf
 
 ## Cấu trúc
 - `server/`: FastAPI (`main.py` là app, `nominatim.py` tìm địa chỉ). Server không lưu phiên chat: ngữ cảnh do trình duyệt giữ và gửi lại
-- `src/`: logic chatbot và truy vấn (`bot.py`, `llm.py` gọi Gemini, `db.py` SQLite, `nearby.py`, `schedule.py` giờ lễ, `geo.py`)
+- `src/`: logic chatbot và truy vấn (`bot.py`, `llm.py` gọi Gemini, `db.py` SQLite, `nearby.py`, `schedule.py` giờ lễ, `geo.py`, `aliases.py` tên gọi quen thuộc như "nhà thờ Con Gà")
 - `static/`: frontend thuần HTML/CSS/JS, không có bước build
 - `scripts/`: scraper (`scrape_*.py`), gộp dữ liệu (`merge_complete.py`), tạo DB (`build_db.py`)
 - `tests/`: pytest, mỗi module một file `test_*.py`

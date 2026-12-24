@@ -10,8 +10,9 @@ from pathlib import Path
 
 from rapidfuzz import fuzz
 
+from .aliases import match_alias
 from .config import DB_PATH
-from .normalize import norm, norm_district, norm_name, norm_ward
+from .normalize import accent_key, norm, norm_district, norm_name, norm_ward, strip_accents
 
 NAME_THRESHOLD = 85
 LOC_THRESHOLD = 88
@@ -210,6 +211,14 @@ def _fuzzy_eq(a: str, b: str) -> bool:
 
 
 def _match_location(church: dict, raw: str, kind: str) -> bool:
+    # Địa chỉ ghi "Quy Nhơn", giáo phận ghi "Qui Nhơn": hỏi kiểu nào cũng tìm cả hai.
+    if re.search(r"\bqu[iy] nhon\b", norm(raw)):
+        return any(_match_spelling(church, norm(raw).replace(a, b), kind)
+                   for a, b in (("qui nhon", "quy nhon"), ("quy nhon", "qui nhon")))
+    return _match_spelling(church, raw, kind)
+
+
+def _match_spelling(church: dict, raw: str, kind: str) -> bool:
     if kind == "district":
         q = norm_district(raw)
         return any(_fuzzy_eq(q, d) for d in church["districts_set"]) or (
@@ -237,7 +246,12 @@ def _match_name(churches: list[dict], raw: str) -> list[tuple[dict, str, float]]
         return []
     exact = [(c, "exact", 100.0) for c in churches if c["name_norm"] == q]
     if exact:
-        return exact
+        # Gõ đủ dấu "Tân Định" thì không kèm "Tân Dinh"; gõ không dấu hoặc sai dấu thì trả cả hai.
+        if strip_accents(raw) == raw:
+            return exact
+        return [m for m in exact if accent_key(m[0]["name"]) == accent_key(raw)] or exact
+    if alias := match_alias(churches, raw)[1]:
+        return [(c, "exact", 100.0) for c in alias]
     # "Vinh Sơn" -> cả "Vinh Sơn - Ông Tạ" và "Vinh Sơn Phaolô"
     prefix = [(c, "approx", 95.0) for c in churches if c["name_norm"].startswith(q + " ")]
     if prefix:
@@ -313,6 +327,10 @@ def search(f: Filters) -> SearchResult:
         if not matched:
             unknown.append(f"nhà thờ/giáo xứ “{f.name}”")
             return SearchResult([], unknown, notes, name_missing=True)
+        alias, _ = match_alias(candidates, f.name)
+        # Tên trong dữ liệu khác hẳn tên người dùng hỏi thì nói rõ vì sao ra nhà thờ này.
+        if alias and not any(c["name_norm"].startswith(norm(alias)) for c, _, _ in matched):
+            notes.append(f"“Nhà thờ {alias}” là tên gọi quen thuộc của {', '.join(c['name'] for c, _, _ in matched)}.")
 
     masses = _masses([c["id"] for c, _, _ in matched], f)
     has_time_filter = bool(f.days) or f.time_from is not None or f.time_to is not None

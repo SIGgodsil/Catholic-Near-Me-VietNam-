@@ -2,6 +2,7 @@
 import pytest
 
 from src.db import Filters, churches, diocese_key, search
+from src.normalize import accent_key
 
 
 def test_diocese_key_variants():
@@ -46,3 +47,16 @@ def test_name_within_diocese():
     res = search(Filters(diocese="Mỹ Tho", name="Cái Bè"))
     assert res.hits and all(next(c for c in churches() if c["id"] == h.id)["diocese"] == "Giáo phận Mỹ Tho"
                             for h in res.hits)
+
+
+@pytest.mark.parametrize("raw, want", [
+    ("Tân Định", {"Nhà thờ Tân Định"}), ("nhà thờ Tân Dinh", {"Nhà thờ Tân Dinh"}),
+    ("tan dinh", {"Nhà thờ Tân Định", "Nhà thờ Tân Dinh"}),   # không dấu: trả cả hai
+    ("Tấn Đinh", {"Nhà thờ Tân Định", "Nhà thờ Tân Dinh"}),   # sai dấu: trả cả hai
+])
+def test_name_with_accents_excludes_other_accents(raw, want):
+    assert {h.name for h in search(Filters(intent="gio_le", name=raw)).hits} == want
+
+
+def test_accent_key_ignores_tone_position():
+    assert accent_key("Giáo xứ Hoà Bình") == accent_key("Hòa Bình") != accent_key("Hoa Bình")

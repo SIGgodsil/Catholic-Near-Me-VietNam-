@@ -30,6 +30,20 @@ def norm_name(s: str | None) -> str:
     return _NAME_PREFIX.sub("", norm(s))
 
 
+_TONES = "\u0300\u0301\u0303\u0309\u0323"
+
+
+def accent_key(s: str | None) -> tuple[tuple[str, str], ...]:
+    """Tên còn đủ dấu, bỏ 'nhà thờ/giáo xứ' ở đầu, để phân biệt Tân Định / Tân Dinh. Vị trí dấu thanh không tính: Hoà = Hòa."""
+    words = re.findall(r"[^\W_]+", unicodedata.normalize("NFC", s or "").lower())
+    words = words[len(words) - len(norm_name(s).split()):]
+    out = []
+    for w in words:
+        d = unicodedata.normalize("NFD", w)
+        out.append(("".join(c for c in d if c not in _TONES), "".join(c for c in d if c in _TONES)))
+    return tuple(out)
+
+
 def norm_district(s: str | None) -> str:
     s = re.sub(r"\s+cu$", "", norm(s))
     return _DISTRICT_PREFIX.sub("", s) if re.match(r"^(?:quan\s|q\s*\d)", s) else s
