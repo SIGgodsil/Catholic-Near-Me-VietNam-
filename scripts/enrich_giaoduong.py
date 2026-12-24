@@ -56,6 +56,9 @@ DIOCESES = {
     "da-lat": ("giao-tinh-sai-gon", "gp-da-lat", "icatholic_da-lat_churches_enriched"),
     "ban-me-thuot": ("giao-tinh-hue", "gp-ban-me-thuot", "icatholic_ban-me-thuot_churches_enriched"),
     "nha-trang": ("giao-tinh-hue", "gp-nha-trang", "icatholic_nha-trang_churches_enriched"),
+    "qui-nhon": ("giao-tinh-hue", "gp-quy-nhon", "icatholic_qui-nhon_churches_enriched"),
+    "kon-tum": ("giao-tinh-hue", "gp-kon-tum", "icatholic_kon-tum_churches_enriched"),
+    "da-nang": ("giao-tinh-hue", "gp-da-nang", "icatholic_da-nang_churches_enriched"),
 }
 XLSX_EXTRA = ["gd_url"]  # cột thêm vào xlsx (gd_match chỉ ghi ra CSV để rà soát)
 DAYS = {d: d for d in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")}

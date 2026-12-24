@@ -204,7 +204,7 @@ function welcomeHtml() {
   const chips = suggestions()
     .map((q) => `<button type="button" class="chat-chip fx-ripple">${esc(q)}</button>`)
     .join("");
-  return `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 11 giáo phận từ Nha Trang tới Cà Mau (theo dữ liệu có sẵn).</p>
+  return `<p>Xin chào! Mình giúp tra cứu nhà thờ và giờ lễ ở Sài Gòn và 14 giáo phận từ Đà Nẵng tới Cà Mau (theo dữ liệu có sẵn).</p>
      <p class="chat-hint">Chat có thể trả lời các thông tin khác về Công giáo.</p>
      <p>Bạn có thể hỏi:</p><div class="chat-chips">${chips}</div>`;
 }

@@ -41,6 +41,9 @@ DIOCESE_NAMES = {
     "da-lat": "Giáo phận Đà Lạt",
     "ban-me-thuot": "Giáo phận Ban Mê Thuột",
     "nha-trang": "Giáo phận Nha Trang",
+    "qui-nhon": "Giáo phận Qui Nhơn",
+    "kon-tum": "Giáo phận Kon Tum",
+    "da-nang": "Giáo phận Đà Nẵng",
 }
 PARISH_COLS = ("parish_name", "parish_address", "parish_url")
 

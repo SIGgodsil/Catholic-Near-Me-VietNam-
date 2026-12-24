@@ -1,9 +1,14 @@
 from fastapi.testclient import TestClient
 
 from server.main import app
-from src.db import churches
+from src.db import all_masses, churches
 
 client = TestClient(app)
+
+
+def church_with_masses():
+    """Nhà thờ đầu danh sách có thể chưa có giờ lễ."""
+    return next(c for c in churches() if c["id"] in all_masses())
 
 
 def test_nearby_returns_church_at_its_own_location_first():
@@ -43,11 +48,10 @@ def test_nearby_rejects_invalid_coordinates():
 def test_next_mass_marked_in_nearby():
     import datetime as dt
 
-    from src.db import all_masses
     from src.nearby import find_nearby
     from src.schedule import TZ
 
-    c = churches()[0]
+    c = church_with_masses()
     dow, minutes, _ = all_masses()[c["id"]][0]
     # Chọn thời điểm 30 phút trước lễ đầu tiên của nhà thờ này, đúng thứ trong tuần.
     day = dt.date(2026, 10, 19) + dt.timedelta(days=dow)  # 19/10/2026 là Thứ Hai
@@ -59,7 +63,7 @@ def test_next_mass_marked_in_nearby():
 
 
 def test_schedule_times_are_hh_mm():
-    c = churches()[0]
+    c = church_with_masses()
     body = client.get("/api/churches/nearby", params={"lat": c["latitude"], "lon": c["longitude"]}).json()
     times = [t for ch in body["churches"] for g in ch.get("summary", []) for t in g["times"]]
     assert times and all(len(t) == 5 and t[2] == ":" for t in times)

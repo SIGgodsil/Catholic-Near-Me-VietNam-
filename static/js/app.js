@@ -356,7 +356,7 @@ async function searchAround(lat, lon, { label, accuracyM, warning, pinned = fals
         "warn",
         `Không có nhà thờ nào trong bán kính ${radiusText()}.`,
         radiusKm < Math.max(...RADIUS_CHOICES_KM) ? "Chọn bán kính lớn hơn ở phía trên để tìm rộng hơn." : null,
-        "Dữ liệu hiện có nhà thờ của Sài Gòn và 11 giáo phận từ Nha Trang tới Cà Mau. Bấm “Ghim vị trí” để chọn một điểm khác.",
+        "Dữ liệu hiện có nhà thờ của Sài Gòn và 14 giáo phận từ Đà Nẵng tới Cà Mau. Bấm “Ghim vị trí” để chọn một điểm khác.",
         warning,
       );
     } else {
